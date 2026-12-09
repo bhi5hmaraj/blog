@@ -74,4 +74,4 @@ From my experience, `P(EA | rat) >= P(rat | EA)`, because EA seems to have a hig
   - Dustin Moskovitz, a Facebook cofounder, and Cari Tuna established Good Ventures. It became the main philanthropic partner behind what is now [Coefficient Giving](https://coefficientgiving.org/our-history/).
   - Jaan Tallinn, a Skype cofounder, has supported FLI, FHI, and MIRI. FLI's [2015 conference biography](https://futureoflife.org/PDF/attendees.pdf) describes this funding.
 
-Related: [How do we understand the current AI safety landscape?](/writing/current-ai-safety-landscape/).
+Related: [How I understand the current AI safety landscape](/writing/current-ai-safety-landscape/).

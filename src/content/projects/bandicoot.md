@@ -4,6 +4,7 @@ description: An open-source RMAB system for prioritizing vaccination outreach in
 date: 2026-03-20
 tags: [health, reinforcement-learning, open-source]
 draft: false
+status: archived
 ---
 
 > AI-powered vaccination adherence for maternal and child health programs

@@ -4,6 +4,7 @@ description: A browser-based reading workflow combining Hypothesis annotations w
 date: 2025-08-02
 tags: [browser-extension, annotations, llms]
 draft: false
+status: archived
 ---
 
 Hypothes.is with collaboration with LLMs, superseded by RIO

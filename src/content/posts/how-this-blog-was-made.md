@@ -1,5 +1,5 @@
 ---
-title: How this blog was made
+title: How I built this blog
 description: The influences behind this site.
 date: 2026-08-16
 tags:

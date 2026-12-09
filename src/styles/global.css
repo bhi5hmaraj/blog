@@ -298,6 +298,8 @@ article {
 .projects-page { width: min(100%, 68rem); }
 .project-filters { flex-wrap: wrap; margin: 2rem 0 1.5rem; gap: .45rem 1rem; }
 .project-filters a { font-family: "Caveat Variable", cursive; font-size: 1.15rem; }
+.project-section + .project-section { margin-top: 2.75rem; }
+.project-section > h2 { margin: 0 0 1rem; color: var(--ink-soft); font-size: 1.3rem; }
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -312,7 +314,7 @@ article {
   border: 1px solid var(--line);
   background: var(--paper-soft);
 }
-.project-card h2 { margin: .2rem 0 .65rem; font-size: 1.55rem; }
+.project-card h3 { margin: .2rem 0 .65rem; font-size: 1.55rem; }
 .project-card p { margin: 0; color: var(--ink-soft); font-size: 1rem; line-height: 1.5; }
 .project-card time { color: var(--muted); font-family: "Caveat Variable", cursive; font-size: 1.15rem; }
 .project-card .post-tags { margin-top: 1rem; }
@@ -426,6 +428,22 @@ td { padding: .55rem .7rem; border: 1px solid var(--line); text-align: left; ver
 figure { margin: 2.5rem 0; }
 figure img { display: block; max-width: 100%; height: auto; }
 .article-body img { max-width: 100%; height: auto; }
+.project-links { font-size: 1rem; }
+.project-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.project-shots figure { margin: 0; }
+@media (min-width: 48rem) { .project-shots { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.project-shots.wide { grid-template-columns: 1fr; }
+.project-shots img,
+.project-shots video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .75rem; }
+.project-shots figcaption,
+.project-embed figcaption { margin-top: .5rem; color: var(--muted); font-size: .92rem; line-height: 1.4; }
+.project-embed { margin: 1.5rem 0; }
+.project-embed iframe { display: block; width: 100%; height: 44rem; border: 1px solid var(--line); background: #111318; }
 [data-entry="superposition"] .article-body img { display: block; width: min(100%, 40rem); margin-inline: auto; }
 figcaption { margin-top: .5rem; color: var(--muted); font-size: .84rem; line-height: 1.4; }
 .figure-wide,

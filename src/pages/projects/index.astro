@@ -2,11 +2,15 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getPublishedProjects } from "../../lib/projects";
 
-const projectOrder = new Map(["simulacra", "babelback", "ai-risk-demo", "rio", "bandicoot"].map((id, index) => [id, index]));
+const projectOrder = new Map(["simulacra", "babelback", "talkito", "egre", "ai-risk-demo", "superposition", "rio", "hyperthesis", "bandicoot"].map((id, index) => [id, index]));
 const projects = (await getPublishedProjects()).sort((a, b) =>
   (projectOrder.get(a.id) ?? Infinity) - (projectOrder.get(b.id) ?? Infinity)
 );
 const tags = [...new Set(projects.flatMap((project) => project.data.tags))].sort();
+const sections = [
+  { id: "live", title: "Live", projects: projects.filter((project) => project.data.status === "live") },
+  { id: "archived", title: "Archived", projects: projects.filter((project) => project.data.status === "archived") },
+].filter((section) => section.projects.length > 0);
 const formatDate = (date: Date) =>
   date.toLocaleDateString("en-GB", { month: "short", year: "numeric" });
 ---
@@ -21,25 +25,30 @@ const formatDate = (date: Date) =>
       {tags.map((tag) => <a href={`/projects/?tag=${encodeURIComponent(tag)}`} data-tag={tag}>{tag}</a>)}
     </nav>
 
-    <ol class="project-grid">
-      {projects.map((project) => (
-        <li data-project-tags={JSON.stringify(project.data.tags)}>
-          <article class="project-card">
-            <time datetime={project.data.date.toISOString()}>{formatDate(project.data.date)}</time>
-            <h2><a href={`/projects/${project.id}/`}>{project.data.title}</a></h2>
-            <p>{project.data.description ?? "Details forthcoming."}</p>
-            {(project.data.draft || project.data.tags.length > 0) && (
-              <ul class="post-tags" aria-label="Tags">
-                {project.data.draft && <li><span class="draft-badge">draft</span></li>}
-                {project.data.tags.map((tag) => (
-                  <li><a class:list={{ "ai-badge": tag === "ai-assisted" }} href={`/projects/?tag=${encodeURIComponent(tag)}`}>{tag}</a></li>
-                ))}
-              </ul>
-            )}
-          </article>
-        </li>
-      ))}
-    </ol>
+    {sections.map((section) => (
+      <section class="project-section" data-project-section aria-labelledby={`projects-${section.id}`}>
+        <h2 id={`projects-${section.id}`}>{section.title}</h2>
+        <ol class="project-grid">
+          {section.projects.map((project) => (
+            <li data-project-tags={JSON.stringify(project.data.tags)}>
+              <article class="project-card">
+                <time datetime={project.data.date.toISOString()}>{formatDate(project.data.date)}</time>
+                <h3><a href={`/projects/${project.id}/`}>{project.data.title}</a></h3>
+                <p>{project.data.description ?? "Details forthcoming."}</p>
+                {(project.data.draft || project.data.tags.length > 0) && (
+                  <ul class="post-tags" aria-label="Tags">
+                    {project.data.draft && <li><span class="draft-badge">draft</span></li>}
+                    {project.data.tags.map((tag) => (
+                      <li><a class:list={{ "ai-badge": tag === "ai-assisted" }} href={`/projects/?tag=${encodeURIComponent(tag)}`}>{tag}</a></li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
   </section>
 </BaseLayout>
 
@@ -49,6 +58,9 @@ const formatDate = (date: Date) =>
     if (!tag) return;
     document.querySelectorAll("[data-project-tags]").forEach((item) => {
       if (item instanceof HTMLElement) item.hidden = !JSON.parse(item.dataset.projectTags || "[]").includes(tag);
+    });
+    document.querySelectorAll("[data-project-section]").forEach((section) => {
+      if (section instanceof HTMLElement) section.hidden = !section.querySelector("[data-project-tags]:not([hidden])");
     });
     document.querySelector(`[data-tag="${CSS.escape(tag)}"]`)?.setAttribute("aria-current", "page");
   })();

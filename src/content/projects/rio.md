@@ -4,6 +4,7 @@ description: An open-source browser copilot for analyzing claims, bias, and conv
 date: 2025-11-01
 tags: [browser-extension, annotations, llms]
 draft: false
+status: archived
 ---
 
 ## Overview & Vision
