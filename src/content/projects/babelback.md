@@ -6,7 +6,7 @@ tags: [multimodal-ai, translation, music]
 draft: false
 ---
 
-<p class="project-links"><strong>Try it:</strong> <a href="https://web-production-8e59e.up.railway.app/">babelback on Railway</a> · <strong>Code:</strong> private repo</p>
+<p class="project-links"><strong>Try it:</strong> <a href="https://web-production-8e59e.up.railway.app/">the BabelBack app</a> · <strong>Code:</strong> private repo</p>
 
 ## What it does
 
@@ -33,14 +33,14 @@ BabelBack explains songs in languages you don't speak. You pick a song, and Babe
   </figure>
 </div>
 
-## How it works
+## Features
 
-- **Gemini** listens to the song and writes timed lyrics, a translation and the meaning of each line.
-- **The player** pairs each sung word with its meaning words, using the model's attention weights.
-- **Karaoke** splits the song into instrumental and vocal tracks and judges your pitch live in the browser.
-- **You** can add any song from YouTube, after signing in.
-
-The app runs on Next.js and a Hono API, with PostgreSQL, Inngest for the analysis jobs and Modal GPUs for splitting audio.
+- **Line-by-line meaning**: each sung line appears with its translation and what it means.
+- **Word highlighting**: the word you hear lights up together with the English word that carries its meaning.
+- **Verse stories**: each verse comes with a short account of what it says.
+- **Karaoke**: you sing along, and your syllables glow gold when you sing in tune.
+- **Your own songs**: you can add any song from YouTube after signing in.
+- **Discover**: you can see what other people are listening to.
 
 ## Status
 

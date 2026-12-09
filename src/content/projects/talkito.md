@@ -14,14 +14,13 @@ Talkito lets people give feedback by speaking instead of filling in a form, in t
 
 Clinics use the same idea for paperwork. A doctor records a consultation or a dictation, and Talkito fills in a draft document for the doctor to review and finalise.
 
-## How it works
+## Features
 
-- **Customers** speak or type on a public page, with no app to install.
-- **Gemini** transcribes, translates and analyses each note in a durable pipeline on Inngest, so a failed step is retried, not lost.
-- **Owners** see totals and trends on an Insights dashboard, and can point happy customers to a Google review.
-- **OpenFGA** decides who can see what. Webhooks are signed, and phone numbers are stored only as HMACs.
-
-The app runs on TypeScript, Next.js and a Hono API with PostgreSQL, on Railway. It also has web and Android SDKs and an MCP server.
+- **Voice feedback**: customers scan a QR code and speak or type in their own language, with no app to install.
+- **Summaries**: each note becomes a short summary with its mood and language.
+- **Insights**: owners see what people say across all their places, and how it changes over time.
+- **Google reviews**: owners can point happy customers to leave a review.
+- **Clinic documents**: doctors record a consultation and review the draft document Talkito fills in.
 
 ## Status
 
