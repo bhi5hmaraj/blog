@@ -477,250 +477,282 @@ search   r37 w1 fact       lib/money/round.ts         roundHalfEven is the share
   <section id="runs">
     <h2><span class="n">B</span>Appendix: twelve meld runs</h2>
 
-    <p>The twelve runs below are every run that delivered a change between 25 November and 10 December 2026, on meld 0.10. All are the author's own work on five repositories: an agent product, a lab simulation, a business-simulation benchmark and two evaluation libraries. Three more runs stopped before their agents planned, and are left out. Each run had one to four Claude workers. Together they finished 75 tasks for 63M tokens. The numbers come from the archive of each run (Section 4.2), so they use the definitions of Table 1. There is no single-agent baseline. The runs show how meld behaves, not how much faster it is than one agent.</p>
+    <p>The twelve runs below are every run that delivered a change between 25 November and 10 December 2026, on meld 0.10. All are the author's own work on five repositories: an agent product, a lab simulation, a business-simulation benchmark and two evaluation libraries. Three more runs stopped before their agents planned, and are left out. Each run had one to four Claude workers. Together they finished 75 tasks for 63M tokens. The numbers come from the archive of each run (Section 4.2). Each run is measured from its start to its final commit: the wait for the developer to deliver it is cut, since it says when the developer came back, not how meld worked. An agent counts as working while its session runs, from the event that starts or resumes it to the one that marks it idle. There is no single-agent baseline. The runs show how meld behaves, not how much faster it is than one agent.</p>
     <figure class="wide">
-  <div class="runs-grid"><div><svg class="dia" viewBox="0 0 600 122" role="img" aria-label="Run 1 timeline: Agent architecture, step 1, 4 agents, 38 min.">
-<defs><pattern id="zz1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
+  <div class="runs-grid"><div><svg class="dia" viewBox="0 0 600 122" role="img" aria-label="Run 1 timeline: Agent architecture, step 1, 4 agents, 31 min.">
+<defs><pattern id="zz" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
 <text class="nm" x="0" y="14">1. Agent architecture, step 1</text>
-<text class="sub" x="0" y="28">25 Nov · 4 agents · 38 min · 5 tasks · 1.3 at work on average</text>
+<text class="sub" x="0" y="28">25 Nov · 4 agents · 31 min · 5 tasks · 1.8 at work on average</text>
 <text class="tick" x="0" y="45">w1</text>
-<rect x="34.0" y="39.0" width="168.0" height="3" fill="#E4E3DF"/>
-<rect x="202.0" y="34.0" width="186.7" height="13" fill="var(--meld)"/>
-<rect x="388.7" y="39.0" width="205.3" height="3" fill="#E4E3DF"/>
+<rect x="34" y="39.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.3" y="34" width="19.0" height="13" fill="var(--meld)"/>
+<rect x="240.5" y="34" width="229.1" height="13" fill="var(--meld)"/>
+<rect x="560.6" y="34" width="33.4" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="63">w2</text>
-<rect x="34.0" y="57.0" width="168.0" height="3" fill="#E4E3DF"/>
-<rect x="202.0" y="52.0" width="261.3" height="13" fill="var(--meld)"/>
-<rect x="463.3" y="57.0" width="130.7" height="3" fill="#E4E3DF"/>
+<rect x="34" y="57.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.3" y="52" width="19.6" height="13" fill="var(--meld)"/>
+<rect x="240.5" y="52" width="159.7" height="13" fill="var(--meld)"/>
+<rect x="400.5" y="52" width="1.0" height="13" fill="var(--meld)"/>
+<rect x="400.5" y="52" width="159.9" height="13" fill="var(--meld)"/>
+<rect x="560.6" y="52" width="1.0" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="81">w3</text>
-<rect x="34.0" y="75.0" width="168.0" height="3" fill="#E4E3DF"/>
-<rect x="202.0" y="70.0" width="149.3" height="13" fill="var(--meld)"/>
-<rect x="351.3" y="75.0" width="242.7" height="3" fill="#E4E3DF"/>
+<rect x="34" y="75.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.4" y="70" width="25.9" height="13" fill="var(--meld)"/>
+<rect x="240.5" y="70" width="181.4" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="99">w4</text>
-<rect x="34.0" y="93.0" width="18.7" height="3" fill="#E4E3DF"/>
-<rect x="52.7" y="88.0" width="149.3" height="13" fill="var(--meld)"/>
-<rect x="202.0" y="93.0" width="37.3" height="3" fill="#E4E3DF"/>
-<rect x="239.3" y="88.0" width="93.3" height="13" fill="var(--local)"/>
-<rect x="332.7" y="93.0" width="261.3" height="3" fill="#E4E3DF"/>
-<text class="tick" x="34" y="116">0</text><text class="tick end" x="594" y="116">38 min</text></svg></div><div><svg class="dia" viewBox="0 0 600 122" role="img" aria-label="Run 2 timeline: Test clock and simulator, 4 agents, 11 h 48 min.">
-<defs><pattern id="zz2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
+<rect x="34" y="93.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.4" y="88" width="205.7" height="13" fill="var(--meld)"/>
+<rect x="240.5" y="88" width="1.0" height="13" fill="var(--meld)"/>
+<text class="tick" x="34" y="116">0</text><text class="tick end" x="594" y="116">31 min</text></svg></div><div><svg class="dia" viewBox="0 0 600 122" role="img" aria-label="Run 2 timeline: Test clock and simulator, 4 agents, 9 h 50 min.">
+<defs><pattern id="zz" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
 <text class="nm" x="0" y="14">2. Test clock and simulator</text>
-<text class="sub" x="0" y="28">25 Nov · 4 agents · 11 h 48 min · 10 tasks · 1.0 at work on average</text>
+<text class="sub" x="0" y="28">25 Nov · 4 agents · 9 h 50 min · 10 tasks · 1.3 at work on average</text>
 <text class="tick" x="0" y="45">w1</text>
-<rect x="34.0" y="39.0" width="130.7" height="3" fill="#E4E3DF"/>
-<rect x="164.7" y="34.0" width="130.7" height="13" fill="var(--meld)"/>
-<rect x="295.3" y="39.0" width="298.7" height="3" fill="#E4E3DF"/>
+<rect x="34" y="39.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.0" y="34" width="6.7" height="13" fill="var(--meld)"/>
+<rect x="40.7" y="34" width="1.0" height="13" fill="var(--meld)"/>
+<rect x="186.6" y="34" width="165.4" height="13" fill="var(--meld)"/>
+<rect x="352.1" y="34" width="29.4" height="13" fill="var(--meld)"/>
+<rect x="592.5" y="34" width="1.5" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="63">w2</text>
-<rect x="34.0" y="57.0" width="130.7" height="3" fill="#E4E3DF"/>
-<rect x="164.7" y="52.0" width="93.3" height="13" fill="var(--meld)"/>
-<rect x="258.0" y="57.0" width="336.0" height="3" fill="#E4E3DF"/>
+<rect x="34" y="57.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.0" y="52" width="1.0" height="13" fill="var(--meld)"/>
+<rect x="40.7" y="52" width="4.6" height="13" fill="var(--meld)"/>
+<rect x="45.4" y="52" width="1.0" height="13" fill="var(--meld)"/>
+<rect x="186.6" y="52" width="120.8" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="81">w3</text>
-<rect x="34.0" y="75.0" width="130.7" height="3" fill="#E4E3DF"/>
-<rect x="164.7" y="70.0" width="130.7" height="13" fill="var(--meld)"/>
-<rect x="295.3" y="75.0" width="298.7" height="3" fill="#E4E3DF"/>
+<rect x="34" y="75.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.0" y="70" width="1.0" height="13" fill="var(--meld)"/>
+<rect x="40.7" y="70" width="1.9" height="13" fill="var(--meld)"/>
+<rect x="45.4" y="70" width="4.6" height="13" fill="var(--meld)"/>
+<rect x="50.0" y="70" width="1.0" height="13" fill="var(--meld)"/>
+<rect x="186.6" y="70" width="165.6" height="13" fill="var(--meld)"/>
+<rect x="352.1" y="70" width="1.0" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="99">w4</text>
-<rect x="34.0" y="88.0" width="186.7" height="13" fill="var(--meld)"/>
-<rect x="220.7" y="93.0" width="373.3" height="3" fill="#E4E3DF"/>
-<text class="tick" x="34" y="116">0</text><text class="tick end" x="594" y="116">11 h 48 min</text></svg></div><div><svg class="dia" viewBox="0 0 600 104" role="img" aria-label="Run 3 timeline: Schedules as triggers, 3 agents, 19 min.">
-<defs><pattern id="zz3" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
+<rect x="34" y="93.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.0" y="88" width="7.7" height="13" fill="var(--meld)"/>
+<rect x="50.0" y="88" width="136.5" height="13" fill="var(--meld)"/>
+<rect x="186.6" y="88" width="1.0" height="13" fill="var(--meld)"/>
+<rect x="186.6" y="88" width="75.5" height="13" fill="var(--meld)"/>
+<text class="tick" x="34" y="116">0</text><text class="tick end" x="594" y="116">9 h 50 min</text></svg></div><div><svg class="dia" viewBox="0 0 600 104" role="img" aria-label="Run 3 timeline: Schedules as triggers, 3 agents, 16 min.">
+<defs><pattern id="zz" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
 <text class="nm" x="0" y="14">3. Schedules as triggers</text>
-<text class="sub" x="0" y="28">26 Nov · 3 agents · 19 min · 6 tasks · 2.0 at work on average</text>
+<text class="sub" x="0" y="28">26 Nov · 3 agents · 16 min · 6 tasks · 2.6 at work on average</text>
 <text class="tick" x="0" y="45">w1</text>
-<rect x="34.0" y="39.0" width="18.7" height="3" fill="#E4E3DF"/>
-<rect x="52.7" y="34.0" width="373.3" height="13" fill="var(--meld)"/>
-<rect x="426.0" y="39.0" width="168.0" height="3" fill="#E4E3DF"/>
+<rect x="34" y="39.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.5" y="34" width="236.0" height="13" fill="var(--meld)"/>
+<rect x="271.0" y="34" width="1.0" height="13" fill="var(--meld)"/>
+<rect x="271.1" y="34" width="91.8" height="13" fill="var(--meld)"/>
+<rect x="363.2" y="34" width="1.0" height="13" fill="var(--meld)"/>
+<rect x="363.3" y="34" width="144.5" height="13" fill="var(--meld)"/>
+<rect x="529.5" y="34" width="64.5" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="63">w2</text>
-<rect x="34.0" y="57.0" width="18.7" height="3" fill="#E4E3DF"/>
-<rect x="52.7" y="52.0" width="392.0" height="13" fill="var(--meld)"/>
-<rect x="444.7" y="57.0" width="149.3" height="3" fill="#E4E3DF"/>
+<rect x="34" y="57.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.5" y="52" width="494.6" height="13" fill="var(--meld)"/>
+<rect x="529.4" y="52" width="1.0" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="81">w3</text>
-<rect x="34.0" y="75.0" width="18.7" height="3" fill="#E4E3DF"/>
-<rect x="52.7" y="70.0" width="336.0" height="13" fill="var(--meld)"/>
-<rect x="388.7" y="75.0" width="205.3" height="3" fill="#E4E3DF"/>
-<text class="tick" x="34" y="98">0</text><text class="tick end" x="594" y="98">19 min</text></svg></div><div><svg class="dia" viewBox="0 0 600 104" role="img" aria-label="Run 4 timeline: Pressure in a lab simulation, 3 agents, 34 min.">
-<defs><pattern id="zz4" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
+<rect x="34" y="75.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.5" y="70" width="416.8" height="13" fill="var(--meld)"/>
+<text class="tick" x="34" y="98">0</text><text class="tick end" x="594" y="98">16 min</text></svg></div><div><svg class="dia" viewBox="0 0 600 104" role="img" aria-label="Run 4 timeline: Pressure in a lab simulation, 3 agents, 22 min.">
+<defs><pattern id="zz" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
 <text class="nm" x="0" y="14">4. Pressure in a lab simulation</text>
-<text class="sub" x="0" y="28">26 Nov · 3 agents · 34 min · 6 tasks · 0.9 at work on average</text>
+<text class="sub" x="0" y="28">26 Nov · 3 agents · 22 min · 6 tasks · 1.6 at work on average</text>
 <text class="tick" x="0" y="45">w1</text>
-<rect x="34.0" y="39.0" width="74.7" height="3" fill="#E4E3DF"/>
-<rect x="108.7" y="34.0" width="186.7" height="13" fill="var(--meld)"/>
-<rect x="295.3" y="39.0" width="298.7" height="3" fill="#E4E3DF"/>
+<rect x="34" y="39.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.3" y="34" width="31.4" height="13" fill="var(--meld)"/>
+<rect x="145.7" y="34" width="283.4" height="13" fill="var(--meld)"/>
+<rect x="429.4" y="34" width="1.0" height="13" fill="var(--meld)"/>
+<rect x="572.1" y="34" width="21.9" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="63">w2</text>
-<rect x="34.0" y="57.0" width="18.7" height="3" fill="#E4E3DF"/>
-<rect x="52.7" y="52.0" width="205.3" height="13" fill="var(--meld)"/>
-<rect x="258.0" y="57.0" width="37.3" height="3" fill="#E4E3DF"/>
-<rect x="295.3" y="52.0" width="56.0" height="13" fill="var(--meld)"/>
-<rect x="351.3" y="57.0" width="242.7" height="3" fill="#E4E3DF"/>
+<rect x="34" y="57.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.3" y="52" width="110.9" height="13" fill="var(--meld)"/>
+<rect x="145.6" y="52" width="1.0" height="13" fill="var(--meld)"/>
+<rect x="145.7" y="52" width="219.7" height="13" fill="var(--meld)"/>
+<rect x="429.5" y="52" width="92.1" height="13" fill="var(--meld)"/>
+<rect x="521.9" y="52" width="1.0" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="81">w3</text>
-<rect x="34.0" y="75.0" width="74.7" height="3" fill="#E4E3DF"/>
-<rect x="108.7" y="70.0" width="37.3" height="13" fill="var(--meld)"/>
-<rect x="146.0" y="75.0" width="205.3" height="3" fill="#E4E3DF"/>
-<rect x="351.3" y="70.0" width="37.3" height="13" fill="var(--meld)"/>
-<rect x="388.7" y="75.0" width="205.3" height="3" fill="#E4E3DF"/>
-<text class="tick" x="34" y="98">0</text><text class="tick end" x="594" y="98">34 min</text></svg></div><div><svg class="dia" viewBox="0 0 600 122" role="img" aria-label="Run 5 timeline: Attention gate, 4 agents, 1 h 8 min.">
-<defs><pattern id="zz5" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
+<rect x="34" y="75.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.3" y="70" width="31.4" height="13" fill="var(--meld)"/>
+<rect x="145.7" y="70" width="70.1" height="13" fill="var(--meld)"/>
+<rect x="522.0" y="70" width="49.6" height="13" fill="var(--meld)"/>
+<rect x="572.0" y="70" width="1.0" height="13" fill="var(--meld)"/>
+<text class="tick" x="34" y="98">0</text><text class="tick end" x="594" y="98">22 min</text></svg></div><div><svg class="dia" viewBox="0 0 600 122" role="img" aria-label="Run 5 timeline: Attention gate, 4 agents, 51 min.">
+<defs><pattern id="zz" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
 <text class="nm" x="0" y="14">5. Attention gate</text>
-<text class="sub" x="0" y="28">26 Nov · 4 agents · 1 h 8 min · 10 tasks · 1.2 at work on average</text>
+<text class="sub" x="0" y="28">26 Nov · 4 agents · 51 min · 10 tasks · 1.9 at work on average</text>
 <text class="tick" x="0" y="45">w1</text>
-<rect x="34.0" y="39.0" width="93.3" height="3" fill="#E4E3DF"/>
-<rect x="127.3" y="34.0" width="130.7" height="13" fill="var(--local)"/>
-<rect x="258.0" y="34.0" width="149.3" height="13" fill="var(--meld)"/>
-<rect x="407.3" y="39.0" width="186.7" height="3" fill="#E4E3DF"/>
+<rect x="34" y="39.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.2" y="34" width="18.5" height="13" fill="var(--meld)"/>
+<rect x="318.1" y="34" width="120.5" height="13" fill="var(--meld)"/>
+<rect x="440.1" y="34" width="91.6" height="13" fill="var(--meld)"/>
+<rect x="531.9" y="34" width="1.0" height="13" fill="var(--meld)"/>
+<rect x="569.4" y="34" width="24.6" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="63">w2</text>
-<rect x="34.0" y="57.0" width="93.3" height="3" fill="#E4E3DF"/>
-<rect x="127.3" y="52.0" width="112.0" height="13" fill="var(--local)"/>
-<rect x="239.3" y="52.0" width="93.3" height="13" fill="var(--meld)"/>
-<rect x="332.7" y="57.0" width="261.3" height="3" fill="#E4E3DF"/>
+<rect x="34" y="57.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.2" y="52" width="21.4" height="13" fill="var(--meld)"/>
+<rect x="318.1" y="52" width="122.0" height="13" fill="var(--meld)"/>
+<rect x="440.1" y="52" width="1.0" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="81">w3</text>
-<rect x="34.0" y="75.0" width="18.7" height="3" fill="#E4E3DF"/>
-<rect x="52.7" y="70.0" width="317.3" height="13" fill="var(--meld)"/>
-<rect x="370.0" y="75.0" width="37.3" height="3" fill="#E4E3DF"/>
-<rect x="407.3" y="70.0" width="18.7" height="13" fill="var(--meld)"/>
-<rect x="426.0" y="75.0" width="168.0" height="3" fill="#E4E3DF"/>
+<rect x="34" y="75.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.2" y="70" width="283.7" height="13" fill="var(--meld)"/>
+<rect x="318.1" y="70" width="1.0" height="13" fill="var(--meld)"/>
+<rect x="318.1" y="70" width="55.9" height="13" fill="var(--meld)"/>
+<rect x="374.2" y="70" width="1.0" height="13" fill="var(--meld)"/>
+<rect x="374.2" y="70" width="107.5" height="13" fill="var(--meld)"/>
+<rect x="531.9" y="70" width="37.3" height="13" fill="var(--meld)"/>
+<rect x="569.4" y="70" width="1.0" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="99">w4</text>
-<rect x="34.0" y="93.0" width="93.3" height="3" fill="#E4E3DF"/>
-<rect x="127.3" y="88.0" width="112.0" height="13" fill="var(--local)"/>
-<rect x="239.3" y="88.0" width="130.7" height="13" fill="var(--meld)"/>
-<rect x="370.0" y="93.0" width="224.0" height="3" fill="#E4E3DF"/>
-<text class="tick" x="34" y="116">0</text><text class="tick end" x="594" y="116">1 h 8 min</text></svg></div><div><svg class="dia" viewBox="0 0 600 104" role="img" aria-label="Run 6 timeline: CoffeeBench pipeline test, 3 agents, 8 min.">
-<defs><pattern id="zz6" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
+<rect x="34" y="93.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.2" y="88" width="23.6" height="13" fill="var(--meld)"/>
+<rect x="318.1" y="88" width="104.0" height="13" fill="var(--meld)"/>
+<rect x="440.1" y="88" width="35.7" height="13" fill="var(--meld)"/>
+<text class="tick" x="34" y="116">0</text><text class="tick end" x="594" y="116">51 min</text></svg></div><div><svg class="dia" viewBox="0 0 600 104" role="img" aria-label="Run 6 timeline: CoffeeBench pipeline test, 3 agents, 7 min.">
+<defs><pattern id="zz" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
 <text class="nm" x="0" y="14">6. CoffeeBench pipeline test</text>
-<text class="sub" x="0" y="28">5 Dec · 3 agents · 8 min · 4 tasks · 1.4 at work on average</text>
+<text class="sub" x="0" y="28">5 Dec · 3 agents · 7 min · 4 tasks · 1.6 at work on average</text>
 <text class="tick" x="0" y="45">w1</text>
-<rect x="71.3" y="39.0" width="18.7" height="3" fill="#E4E3DF"/>
-<rect x="90.0" y="34.0" width="448.0" height="13" fill="var(--meld)"/>
-<rect x="538.0" y="39.0" width="56.0" height="3" fill="#E4E3DF"/>
+<rect x="34" y="39.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="75.2" y="34" width="301.2" height="13" fill="var(--meld)"/>
+<rect x="377.0" y="34" width="179.4" height="13" fill="var(--meld)"/>
+<rect x="556.9" y="34" width="37.1" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="63">w2</text>
-<rect x="71.3" y="57.0" width="18.7" height="3" fill="#E4E3DF"/>
-<rect x="90.0" y="52.0" width="242.7" height="13" fill="var(--meld)"/>
-<rect x="332.7" y="57.0" width="261.3" height="3" fill="#E4E3DF"/>
+<rect x="34" y="57.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="75.3" y="52" width="258.3" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="81">w3</text>
-<rect x="71.3" y="75.0" width="18.7" height="3" fill="#E4E3DF"/>
-<rect x="90.0" y="70.0" width="130.7" height="13" fill="var(--meld)"/>
-<rect x="220.7" y="75.0" width="373.3" height="3" fill="#E4E3DF"/>
-<text class="tick" x="34" y="98">0</text><text class="tick end" x="594" y="98">8 min</text></svg></div><div><svg class="dia" viewBox="0 0 600 104" role="img" aria-label="Run 7 timeline: Transcript analysis, 3 agents, 40 min.">
-<defs><pattern id="zz7" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
+<rect x="34" y="75.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="75.4" y="70" width="146.1" height="13" fill="var(--meld)"/>
+<text class="tick" x="34" y="98">0</text><text class="tick end" x="594" y="98">7 min</text></svg></div><div><svg class="dia" viewBox="0 0 600 104" role="img" aria-label="Run 7 timeline: Transcript analysis, 3 agents, 39 min.">
+<defs><pattern id="zz" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
 <text class="nm" x="0" y="14">7. Transcript analysis</text>
-<text class="sub" x="0" y="28">8 Dec · 3 agents · 40 min · 4 tasks · 1.0 at work on average</text>
+<text class="sub" x="0" y="28">8 Dec · 3 agents · 39 min · 4 tasks · 1.0 at work on average</text>
 <text class="tick" x="0" y="45">w1</text>
-<rect x="164.7" y="34.0" width="93.3" height="13" fill="var(--meld)"/>
-<rect x="258.0" y="39.0" width="298.7" height="3" fill="#E4E3DF"/>
-<rect x="556.7" y="34.0" width="18.7" height="13" fill="var(--meld)"/>
-<rect x="575.3" y="39.0" width="18.7" height="3" fill="#E4E3DF"/>
+<rect x="34" y="39.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="175.7" y="34" width="84.8" height="13" fill="var(--meld)"/>
+<rect x="564.1" y="34" width="20.7" height="13" fill="var(--meld)"/>
+<rect x="584.9" y="34" width="9.1" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="63">w2</text>
-<rect x="164.7" y="52.0" width="74.7" height="13" fill="var(--meld)"/>
-<rect x="239.3" y="57.0" width="354.7" height="3" fill="#E4E3DF"/>
+<rect x="34" y="57.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="175.7" y="52" width="73.5" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="81">w3</text>
-<rect x="164.7" y="70.0" width="392.0" height="13" fill="var(--meld)"/>
-<rect x="556.7" y="75.0" width="37.3" height="3" fill="#E4E3DF"/>
-<text class="tick" x="34" y="98">0</text><text class="tick end" x="594" y="98">40 min</text></svg></div><div><svg class="dia" viewBox="0 0 600 122" role="img" aria-label="Run 8 timeline: Minimal Inspect eval, 4 agents, 18 min.">
-<defs><pattern id="zz8" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
+<rect x="34" y="75.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="175.7" y="70" width="388.3" height="13" fill="var(--meld)"/>
+<text class="tick" x="34" y="98">0</text><text class="tick end" x="594" y="98">39 min</text></svg></div><div><svg class="dia" viewBox="0 0 600 122" role="img" aria-label="Run 8 timeline: Minimal Inspect eval, 4 agents, 17 min.">
+<defs><pattern id="zz" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
 <text class="nm" x="0" y="14">8. Minimal Inspect eval</text>
-<text class="sub" x="0" y="28">8 Dec · 4 agents · 18 min · 9 tasks · 2.0 at work on average</text>
+<text class="sub" x="0" y="28">8 Dec · 4 agents · 17 min · 9 tasks · 2.2 at work on average</text>
 <text class="tick" x="0" y="45">w1</text>
-<rect x="34.0" y="34.0" width="280.0" height="13" fill="var(--meld)"/>
-<rect x="314.0" y="39.0" width="93.3" height="3" fill="#E4E3DF"/>
-<rect x="407.3" y="34.0" width="18.7" height="13" fill="var(--meld)"/>
-<rect x="426.0" y="39.0" width="37.3" height="3" fill="#E4E3DF"/>
-<rect x="463.3" y="34.0" width="18.7" height="13" fill="var(--meld)"/>
-<rect x="482.0" y="39.0" width="112.0" height="3" fill="#E4E3DF"/>
+<rect x="34" y="39.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="40.6" y="34" width="59.9" height="13" fill="var(--meld)"/>
+<rect x="100.7" y="34" width="157.3" height="13" fill="var(--meld)"/>
+<rect x="258.1" y="34" width="57.0" height="13" fill="var(--meld)"/>
+<rect x="412.4" y="34" width="25.1" height="13" fill="var(--meld)"/>
+<rect x="463.6" y="34" width="16.0" height="13" fill="var(--meld)"/>
+<rect x="565.0" y="34" width="29.0" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="63">w2</text>
-<rect x="34.0" y="57.0" width="74.7" height="3" fill="#E4E3DF"/>
-<rect x="108.7" y="52.0" width="298.7" height="13" fill="var(--meld)"/>
-<rect x="407.3" y="57.0" width="56.0" height="3" fill="#E4E3DF"/>
-<rect x="463.3" y="52.0" width="93.3" height="13" fill="var(--meld)"/>
-<rect x="556.7" y="57.0" width="37.3" height="3" fill="#E4E3DF"/>
+<rect x="34" y="57.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="40.6" y="52" width="371.6" height="13" fill="var(--meld)"/>
+<rect x="463.6" y="52" width="101.1" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="81">w3</text>
-<rect x="220.7" y="70.0" width="242.7" height="13" fill="var(--meld)"/>
-<rect x="463.3" y="75.0" width="130.7" height="3" fill="#E4E3DF"/>
+<rect x="34" y="75.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="234.3" y="70" width="229.2" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="99">w4</text>
-<rect x="220.7" y="88.0" width="18.7" height="13" fill="var(--local)"/>
-<rect x="239.3" y="88.0" width="168.0" height="13" fill="var(--meld)"/>
-<rect x="407.3" y="93.0" width="186.7" height="3" fill="#E4E3DF"/>
-<text class="tick" x="34" y="116">0</text><text class="tick end" x="594" y="116">18 min</text></svg></div><div><svg class="dia" viewBox="0 0 600 122" role="img" aria-label="Run 9 timeline: BorderBrew extension, 4 agents, 24 min.">
-<defs><pattern id="zz9" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
+<rect x="34" y="93.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="235.1" y="88" width="176.1" height="13" fill="var(--meld)"/>
+<text class="tick" x="34" y="116">0</text><text class="tick end" x="594" y="116">17 min</text></svg></div><div><svg class="dia" viewBox="0 0 600 122" role="img" aria-label="Run 9 timeline: BorderBrew extension, 4 agents, 17 min.">
+<defs><pattern id="zz" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
 <text class="nm" x="0" y="14">9. BorderBrew extension</text>
-<text class="sub" x="0" y="28">9 Dec · 4 agents · 24 min · 11 tasks · 1.7 at work on average</text>
+<text class="sub" x="0" y="28">9 Dec · 4 agents · 17 min · 11 tasks · 2.4 at work on average</text>
 <text class="tick" x="0" y="45">w1</text>
-<rect x="34.0" y="34.0" width="186.7" height="13" fill="var(--meld)"/>
-<rect x="220.7" y="39.0" width="37.3" height="3" fill="#E4E3DF"/>
-<rect x="258.0" y="34.0" width="56.0" height="13" fill="var(--meld)"/>
-<rect x="314.0" y="39.0" width="280.0" height="3" fill="#E4E3DF"/>
+<rect x="34" y="39.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.7" y="34" width="230.4" height="13" fill="var(--meld)"/>
+<rect x="265.3" y="34" width="17.3" height="13" fill="var(--meld)"/>
+<rect x="349.6" y="34" width="75.2" height="13" fill="var(--meld)"/>
+<rect x="564.5" y="34" width="29.5" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="63">w2</text>
-<rect x="34.0" y="52.0" width="112.0" height="13" fill="var(--meld)"/>
-<rect x="146.0" y="57.0" width="18.7" height="3" fill="#E4E3DF"/>
-<rect x="164.7" y="52.0" width="37.3" height="13" fill="var(--meld)"/>
-<rect x="202.0" y="57.0" width="56.0" height="3" fill="#E4E3DF"/>
-<rect x="258.0" y="52.0" width="168.0" height="13" fill="var(--meld)"/>
-<rect x="426.0" y="57.0" width="168.0" height="3" fill="#E4E3DF"/>
+<rect x="34" y="57.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.8" y="52" width="159.7" height="13" fill="var(--meld)"/>
+<rect x="219.0" y="52" width="18.9" height="13" fill="var(--meld)"/>
+<rect x="250.6" y="52" width="23.8" height="13" fill="var(--meld)"/>
+<rect x="349.7" y="52" width="214.6" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="81">w3</text>
-<rect x="34.0" y="70.0" width="130.7" height="13" fill="var(--meld)"/>
-<rect x="164.7" y="75.0" width="37.3" height="3" fill="#E4E3DF"/>
-<rect x="202.0" y="70.0" width="149.3" height="13" fill="var(--meld)"/>
-<rect x="351.3" y="75.0" width="242.7" height="3" fill="#E4E3DF"/>
+<rect x="34" y="75.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.8" y="70" width="184.0" height="13" fill="var(--meld)"/>
+<rect x="265.4" y="70" width="84.0" height="13" fill="var(--meld)"/>
+<rect x="349.7" y="70" width="110.4" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="99">w4</text>
-<rect x="34.0" y="88.0" width="149.3" height="13" fill="var(--meld)"/>
-<rect x="183.3" y="93.0" width="410.7" height="3" fill="#E4E3DF"/>
-<text class="tick" x="34" y="116">0</text><text class="tick end" x="594" y="116">24 min</text></svg></div><div><svg class="dia" viewBox="0 0 600 104" role="img" aria-label="Run 10 timeline: BorderBrew in an eval library, 3 agents, 17 h 44 min.">
-<defs><pattern id="zz10" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
+<rect x="34" y="93.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.9" y="88" width="215.6" height="13" fill="var(--meld)"/>
+<text class="tick" x="34" y="116">0</text><text class="tick end" x="594" y="116">17 min</text></svg></div><div><svg class="dia" viewBox="0 0 600 104" role="img" aria-label="Run 10 timeline: BorderBrew in an eval library, 3 agents, 37 min.">
+<defs><pattern id="zz" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
 <text class="nm" x="0" y="14">10. BorderBrew in an eval library</text>
-<text class="sub" x="0" y="28">9 Dec · 3 agents · 17 h 44 min · 4 tasks · 0.0 at work on average</text>
+<text class="sub" x="0" y="28">9 Dec · 3 agents · 37 min · 4 tasks · 2.0 at work on average</text>
 <text class="tick" x="0" y="45">w1</text>
-<rect x="34.0" y="34.0" width="560.0" height="13" fill="url(#zz10)"/>
+<rect x="34" y="39.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.3" y="34" width="236.3" height="13" fill="var(--meld)"/>
+<rect x="270.7" y="34" width="309.8" height="13" fill="var(--meld)"/>
+<rect x="580.6" y="34" width="13.4" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="63">w2</text>
-<rect x="34.0" y="52.0" width="560.0" height="13" fill="url(#zz10)"/>
+<rect x="34" y="57.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.3" y="52" width="276.8" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="81">w3</text>
-<rect x="34.0" y="70.0" width="560.0" height="13" fill="url(#zz10)"/>
-<text class="tick" x="34" y="98">0</text><text class="tick end" x="594" y="98">17 h 44 min</text></svg></div><div><svg class="dia" viewBox="0 0 600 68" role="img" aria-label="Run 11 timeline: Resume fix, 1 agents, 21 min.">
-<defs><pattern id="zz11" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
+<rect x="34" y="75.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.3" y="70" width="275.5" height="13" fill="var(--meld)"/>
+<text class="tick" x="34" y="98">0</text><text class="tick end" x="594" y="98">37 min</text></svg></div><div><svg class="dia" viewBox="0 0 600 68" role="img" aria-label="Run 11 timeline: Resume fix, 1 agents, 19 min.">
+<defs><pattern id="zz" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
 <text class="nm" x="0" y="14">11. Resume fix</text>
-<text class="sub" x="0" y="28">10 Dec · 1 agent · 21 min · 2 tasks · 0.7 at work on average</text>
+<text class="sub" x="0" y="28">10 Dec · 1 agent · 19 min · 2 tasks · 1.0 at work on average</text>
 <text class="tick" x="0" y="45">w1</text>
-<rect x="34.0" y="39.0" width="18.7" height="3" fill="#E4E3DF"/>
-<rect x="52.7" y="34.0" width="354.7" height="13" fill="var(--meld)"/>
-<rect x="407.3" y="34.0" width="37.3" height="13" fill="var(--local)"/>
-<rect x="444.7" y="34.0" width="18.7" height="13" fill="var(--meld)"/>
-<rect x="463.3" y="39.0" width="130.7" height="3" fill="#E4E3DF"/>
-<text class="tick" x="34" y="62">0</text><text class="tick end" x="594" y="62">21 min</text></svg></div><div><svg class="dia" viewBox="0 0 600 86" role="img" aria-label="Run 12 timeline: BorderBrew, round 2, 2 agents, 12 min.">
-<defs><pattern id="zz12" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
+<rect x="34" y="39.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.4" y="34" width="224.3" height="13" fill="var(--meld)"/>
+<rect x="258.8" y="34" width="117.0" height="13" fill="var(--meld)"/>
+<rect x="375.9" y="34" width="50.4" height="13" fill="var(--meld)"/>
+<rect x="426.4" y="34" width="59.5" height="13" fill="var(--meld)"/>
+<rect x="486.0" y="34" width="108.0" height="13" fill="var(--meld)"/>
+<text class="tick" x="34" y="62">0</text><text class="tick end" x="594" y="62">19 min</text></svg></div><div><svg class="dia" viewBox="0 0 600 86" role="img" aria-label="Run 12 timeline: BorderBrew, round 2, 2 agents, 10 min.">
+<defs><pattern id="zz" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFEFEC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A96" stroke-width="2"/></pattern></defs>
 <text class="nm" x="0" y="14">12. BorderBrew, round 2</text>
-<text class="sub" x="0" y="28">10 Dec · 2 agents · 12 min · 4 tasks · 1.1 at work on average</text>
+<text class="sub" x="0" y="28">10 Dec · 2 agents · 10 min · 4 tasks · 1.4 at work on average</text>
 <text class="tick" x="0" y="45">w1</text>
-<rect x="34.0" y="39.0" width="18.7" height="3" fill="#E4E3DF"/>
-<rect x="52.7" y="34.0" width="466.7" height="13" fill="var(--meld)"/>
-<rect x="519.3" y="39.0" width="74.7" height="3" fill="#E4E3DF"/>
+<rect x="34" y="39.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="34.9" y="34" width="403.1" height="13" fill="var(--meld)"/>
+<rect x="438.2" y="34" width="3.6" height="13" fill="var(--meld)"/>
+<rect x="442.0" y="34" width="3.7" height="13" fill="var(--meld)"/>
+<rect x="445.9" y="34" width="20.1" height="13" fill="var(--meld)"/>
+<rect x="466.3" y="34" width="108.7" height="13" fill="var(--meld)"/>
+<rect x="575.2" y="34" width="18.8" height="13" fill="var(--meld)"/>
 <text class="tick" x="0" y="63">w2</text>
-<rect x="34.0" y="57.0" width="18.7" height="3" fill="#E4E3DF"/>
-<rect x="52.7" y="52.0" width="168.0" height="13" fill="var(--meld)"/>
-<rect x="220.7" y="57.0" width="373.3" height="3" fill="#E4E3DF"/>
-<text class="tick" x="34" y="80">0</text><text class="tick end" x="594" y="80">12 min</text></svg></div></div>
-  <p class="legend"><span><i style="background:var(--meld)"></i>working</span><span><i style="background:var(--ink)"></i>merging</span><span><i style="background:var(--local)"></i>waiting on meld</span><span><i class="thin"></i>idle</span><span><i class="sleep"></i>machine asleep</span></p>
-  <figcaption><b>Figure 4:</b> What each agent did over each of the twelve runs, one lane per agent, from the timeline in each run's report. Each report cuts the run into 30 equal slices and marks the state that filled each slice, so short spells do not show. Time runs left to right, scaled to each run's own length. Run 10 spent all but 38 minutes with the machine asleep.</figcaption>
+<rect x="34" y="57.0" width="560" height="3" fill="#E4E3DF"/>
+<rect x="35.0" y="52" width="151.4" height="13" fill="var(--meld)"/>
+<rect x="186.7" y="52" width="55.7" height="13" fill="var(--meld)"/>
+<text class="tick" x="34" y="80">0</text><text class="tick end" x="594" y="80">10 min</text></svg></div></div>
+  <p class="legend"><span><i style="background:var(--meld)"></i>session running</span><span><i class="thin"></i>idle</span></p>
+  <figcaption><b>Figure 4:</b> When each agent worked in each of the twelve runs, one lane per agent, from the start and idle events in each run's log. Time runs left to right from the start of the run to its final commit, scaled to each run's own length. The time after the final commit, when the run waited for the developer to deliver it, is cut.</figcaption>
 </figure>
     <div class="flow2">
         <h3>B.1 What the runs show</h3>
         <ul>
-          <li><b>Parallelism stays low.</b> Runs with three or four agents had 1.3 agents at work on average, by the median, and never more than 2.0. Agents spent 25% to 69% of their time working.</li>
-          <li><b>One agent alone, at the start and the end.</b> In the median run with two or more agents, exactly one agent worked for 36% of the run. Figure 4 shows where. At the start, one agent reads the request and adds the tasks while the rest wait. At the end, one agent does the last task and the integration. These are the serial parts that Section 1.3 says bound the speedup.</li>
+          <li><b>About two agents at work.</b> Runs with three or four agents had 1.9 agents at work on average, by the median, and never more than 2.6. Each agent's session ran for 32% to 86% of the work time.</li>
+          <li><b>One agent alone, at the start and the end.</b> In the median run with two or more agents, exactly one agent worked for 51% of the run. Figure 4 shows where. In runs 1, 2, 5 and 8, one agent planned the tasks at the start while the rest waited. In most runs, one agent did the last task and the integration at the end while the rest sat idle. These are the serial parts that Section 1.3 says bound the speedup.</li>
           <li><b>Ready tasks sometimes wait.</b> In run 5 a ready task waited 16 minutes with no agent on it. meld restarts an idle Claude worker only at the end of a main-session turn (Table 2), so a task that becomes ready mid-turn can wait.</li>
           <li><b>The shared context reaches other agents.</b> Agents shared 168 learnings. 158 of them (94%) reached another agent, and later tasks cited 105 (62%).</li>
           <li><b>Few failures and conflicts.</b> 3 of 104 checks failed, all in run 2. Merges met 6 conflicts in total, all in runs 5, 8 and 9, where agents shared the most files.</li>
-          <li><b>A sleeping machine stops a run.</b> Run 10 lasted 17 h 44 min, and the machine slept for 17 h 6 min of it. meld logged 70 separate sleeps, most of 12 to 18 minutes each. meld holds off idle sleep while a run works, but it cannot stop a sleep that the developer starts, such as closing the lid.</li>
+          <li><b>Most of a run's clock is the wait to deliver.</b> The twelve runs took 14 h 22 min of work and 34 h 15 min until delivery. Run 10 finished its work in 37 min and then waited 17 h 6 min, with the machine asleep, for the developer to deliver it.</li>
         </ul>
     </div>
     <div class="tbl"><table>
-  <caption><b>Table 3:</b> The twelve runs, from the report meld wrote at the end of each.</caption>
-  <thead><tr><th>Run</th><th>Date</th><th>Agents</th><th>Tasks</th><th>Length</th><th>Busy</th><th>At work</th><th>Tokens</th><th>Learnings shared / used</th><th>Checks failed</th><th>Conflicts</th><th>Steers</th></tr></thead>
-  <tbody><tr><th>1. Agent architecture, step 1</th><td style="white-space:nowrap">25 Nov</td><td>4</td><td>5</td><td style="white-space:nowrap">38 min</td><td>33%</td><td>1.3</td><td>6.7M</td><td>15 / 10</td><td>0 of 7</td><td>0</td><td>2</td></tr><tr><th>2. Test clock and simulator</th><td style="white-space:nowrap">25 Nov</td><td>4</td><td>10</td><td style="white-space:nowrap">11 h 48 min</td><td>25%</td><td>1.0</td><td>15.7M</td><td>27 / 15</td><td>3 of 14</td><td>0</td><td>3</td></tr><tr><th>3. Schedules as triggers</th><td style="white-space:nowrap">26 Nov</td><td>3</td><td>6</td><td style="white-space:nowrap">19 min</td><td>65%</td><td>2.0</td><td>5.3M</td><td>12 / 6</td><td>0 of 8</td><td>0</td><td>3</td></tr><tr><th>4. Pressure in a lab simulation</th><td style="white-space:nowrap">26 Nov</td><td>3</td><td>6</td><td style="white-space:nowrap">34 min</td><td>31%</td><td>0.9</td><td>2.4M</td><td>16 / 10</td><td>0 of 7</td><td>0</td><td>0</td></tr><tr><th>5. Attention gate</th><td style="white-space:nowrap">26 Nov</td><td>4</td><td>10</td><td style="white-space:nowrap">1 h 8 min</td><td>31%</td><td>1.2</td><td>11.1M</td><td>20 / 12</td><td>0 of 12</td><td>1</td><td>1</td></tr><tr><th>6. CoffeeBench pipeline test</th><td style="white-space:nowrap">5 Dec</td><td>3</td><td>4</td><td style="white-space:nowrap">8 min</td><td>52%</td><td>1.4</td><td>1.3M</td><td>12 / 7</td><td>0 of 5</td><td>0</td><td>0</td></tr><tr><th>7. Transcript analysis</th><td style="white-space:nowrap">8 Dec</td><td>3</td><td>4</td><td style="white-space:nowrap">40 min</td><td>44%</td><td>1.0</td><td>2.9M</td><td>10 / 10</td><td>0 of 6</td><td>0</td><td>0</td></tr><tr><th>8. Minimal Inspect eval</th><td style="white-space:nowrap">8 Dec</td><td>4</td><td>9</td><td style="white-space:nowrap">18 min</td><td>60%</td><td>2.0</td><td>4.5M</td><td>14 / 10</td><td>0 of 13</td><td>2</td><td>1</td></tr><tr><th>9. BorderBrew extension</th><td style="white-space:nowrap">9 Dec</td><td>4</td><td>11</td><td style="white-space:nowrap">24 min</td><td>42%</td><td>1.7</td><td>6.2M</td><td>21 / 14</td><td>0 of 16</td><td>3</td><td>1</td></tr><tr><th>10. BorderBrew in an eval library</th><td style="white-space:nowrap">9 Dec</td><td>3</td><td>4</td><td style="white-space:nowrap">17 h 44 min</td><td>1%</td><td>0.0</td><td>3.8M</td><td>12 / 8</td><td>0 of 8</td><td>0</td><td>1</td></tr><tr><th>11. Resume fix</th><td style="white-space:nowrap">10 Dec</td><td>1</td><td>2</td><td style="white-space:nowrap">21 min</td><td>69%</td><td>0.7</td><td>863k</td><td>1 / 0</td><td>0 of 3</td><td>0</td><td>0</td></tr><tr><th>12. BorderBrew, round 2</th><td style="white-space:nowrap">10 Dec</td><td>2</td><td>4</td><td style="white-space:nowrap">12 min</td><td>57%</td><td>1.1</td><td>2.0M</td><td>8 / 3</td><td>0 of 5</td><td>0</td><td>0</td></tr></tbody></table>
-  <p class="tnote">Busy is the share of agent time spent working. At work is the agents at work on average. Learnings used counts the shared entries that a later task cited. Checks failed counts the checks that failed before a task was finished. Steers counts the times the developer steered.</p></div>
-    <figure class="wide"><div class="scroll"><svg class="dia" viewBox="0 0 1000 362" role="img" aria-label="Agents at work on average, against the number of agents, and the share of time one agent worked alone, for eleven runs."><text class="nm" x="240" y="16">Agents at work on average</text><text class="sub" x="240" y="32">light bar: agents in the run</text><text class="nm" x="660" y="16">Time one agent worked alone</text><text class="sub" x="660" y="32">share of the run</text><line class="grid" x1="240.0" y1="40" x2="240.0" y2="332"/><text class="tick mid" x="240.0" y="348">0</text><line class="grid" x1="322.5" y1="40" x2="322.5" y2="332"/><text class="tick mid" x="322.5" y="348">1</text><line class="grid" x1="405.0" y1="40" x2="405.0" y2="332"/><text class="tick mid" x="405.0" y="348">2</text><line class="grid" x1="487.5" y1="40" x2="487.5" y2="332"/><text class="tick mid" x="487.5" y="348">3</text><line class="grid" x1="570.0" y1="40" x2="570.0" y2="332"/><text class="tick mid" x="570.0" y="348">4</text><line class="grid" x1="660.0" y1="40" x2="660.0" y2="332"/><text class="tick mid" x="660.0" y="348">0%</text><line class="grid" x1="740.0" y1="40" x2="740.0" y2="332"/><text class="tick mid" x="740.0" y="348">25%</text><line class="grid" x1="820.0" y1="40" x2="820.0" y2="332"/><text class="tick mid" x="820.0" y="348">50%</text><line class="grid" x1="900.0" y1="40" x2="900.0" y2="332"/><text class="tick mid" x="900.0" y="348">75%</text><line class="grid" x1="980.0" y1="40" x2="980.0" y2="332"/><text class="tick mid" x="980.0" y="348">100%</text><text class="end" x="230" y="59">1. Agent architecture, step 1</text><rect x="240" y="48" width="330.0" height="14" fill="#E4E3DF"/><rect x="240" y="51" width="107.2" height="8" fill="var(--meld)"/><text class="tick" x="576.0" y="59">1.3 of 4</text><rect x="660" y="49" width="134.4" height="12" fill="var(--local)"/><text class="tick" x="800.4" y="59">42%</text><text class="end" x="230" y="85">2. Test clock and simulator</text><rect x="240" y="74" width="330.0" height="14" fill="#E4E3DF"/><rect x="240" y="77" width="82.5" height="8" fill="var(--meld)"/><text class="tick" x="576.0" y="85">1.0 of 4</text><rect x="660" y="75" width="67.2" height="12" fill="var(--local)"/><text class="tick" x="733.2" y="85">21%</text><text class="end" x="230" y="111">3. Schedules as triggers</text><rect x="240" y="100" width="247.5" height="14" fill="#E4E3DF"/><rect x="240" y="103" width="165.0" height="8" fill="var(--meld)"/><text class="tick" x="493.5" y="111">2.0 of 3</text><rect x="660" y="101" width="9.6" height="12" fill="var(--local)"/><text class="tick" x="675.6" y="111">3%</text><text class="end" x="230" y="137">4. Pressure in a lab simulation</text><rect x="240" y="126" width="247.5" height="14" fill="#E4E3DF"/><rect x="240" y="129" width="74.2" height="8" fill="var(--meld)"/><text class="tick" x="493.5" y="137">0.9 of 3</text><rect x="660" y="127" width="108.8" height="12" fill="var(--local)"/><text class="tick" x="774.8" y="137">34%</text><text class="end" x="230" y="163">5. Attention gate</text><rect x="240" y="152" width="330.0" height="14" fill="#E4E3DF"/><rect x="240" y="155" width="99.0" height="8" fill="var(--meld)"/><text class="tick" x="576.0" y="163">1.2 of 4</text><rect x="660" y="153" width="150.4" height="12" fill="var(--local)"/><text class="tick" x="816.4" y="163">47%</text><text class="end" x="230" y="189">6. CoffeeBench pipeline test</text><rect x="240" y="178" width="247.5" height="14" fill="#E4E3DF"/><rect x="240" y="181" width="115.5" height="8" fill="var(--meld)"/><text class="tick" x="493.5" y="189">1.4 of 3</text><rect x="660" y="179" width="118.4" height="12" fill="var(--local)"/><text class="tick" x="784.4" y="189">37%</text><text class="end" x="230" y="215">7. Transcript analysis</text><rect x="240" y="204" width="247.5" height="14" fill="#E4E3DF"/><rect x="240" y="207" width="82.5" height="8" fill="var(--meld)"/><text class="tick" x="493.5" y="215">1.0 of 3</text><rect x="660" y="205" width="182.4" height="12" fill="var(--local)"/><text class="tick" x="848.4" y="215">57%</text><text class="end" x="230" y="241">8. Minimal Inspect eval</text><rect x="240" y="230" width="330.0" height="14" fill="#E4E3DF"/><rect x="240" y="233" width="165.0" height="8" fill="var(--meld)"/><text class="tick" x="576.0" y="241">2.0 of 4</text><rect x="660" y="231" width="99.2" height="12" fill="var(--local)"/><text class="tick" x="765.2" y="241">31%</text><text class="end" x="230" y="267">9. BorderBrew extension</text><rect x="240" y="256" width="330.0" height="14" fill="#E4E3DF"/><rect x="240" y="259" width="140.2" height="8" fill="var(--meld)"/><text class="tick" x="576.0" y="267">1.7 of 4</text><rect x="660" y="257" width="73.6" height="12" fill="var(--local)"/><text class="tick" x="739.6" y="267">23%</text><text class="end" x="230" y="293">11. Resume fix</text><rect x="240" y="282" width="82.5" height="14" fill="#E4E3DF"/><rect x="240" y="285" width="57.7" height="8" fill="var(--meld)"/><text class="tick" x="328.5" y="293">0.7 of 1</text><text class="tick" x="660" y="293">one agent only</text><text class="end" x="230" y="319">12. BorderBrew, round 2</text><rect x="240" y="308" width="165.0" height="14" fill="#E4E3DF"/><rect x="240" y="311" width="90.8" height="8" fill="var(--meld)"/><text class="tick" x="411.0" y="319">1.1 of 2</text><rect x="660" y="309" width="169.6" height="12" fill="var(--local)"/><text class="tick" x="835.6" y="319">53%</text></svg></div>
-  <figcaption><b>Figure 5:</b> Left, the agents at work on average over each run, against the agents the run had. Right, the share of the run in which exactly one agent worked. Run 10 is left out, since the machine slept through most of it.</figcaption></figure>
+  <caption><b>Table 3:</b> The twelve runs. Work time runs from the start to the final commit, and until delivery adds the wait for the developer. Tokens, learnings, checks, conflicts and steers come from the report meld wrote at the end of each run.</caption>
+  <thead><tr><th>Run</th><th>Date</th><th>Agents</th><th>Tasks</th><th>Work time</th><th>Until delivery</th><th>Busy</th><th>At work</th><th>Tokens</th><th>Learnings shared / used</th><th>Checks failed</th><th>Conflicts</th><th>Steers</th></tr></thead>
+  <tbody><tr><th>1. Agent architecture, step 1</th><td style="white-space:nowrap">25 Nov</td><td>4</td><td>5</td><td style="white-space:nowrap">31 min</td><td style="white-space:nowrap">38 min</td><td>46%</td><td>1.8</td><td>6.7M</td><td>15 / 10</td><td>0 of 7</td><td>0</td><td>2</td></tr><tr><th>2. Test clock and simulator</th><td style="white-space:nowrap">25 Nov</td><td>4</td><td>10</td><td style="white-space:nowrap">9 h 50 min</td><td style="white-space:nowrap">11 h 48 min</td><td>32%</td><td>1.3</td><td>15.7M</td><td>27 / 15</td><td>3 of 14</td><td>0</td><td>3</td></tr><tr><th>3. Schedules as triggers</th><td style="white-space:nowrap">26 Nov</td><td>3</td><td>6</td><td style="white-space:nowrap">16 min</td><td style="white-space:nowrap">19 min</td><td>86%</td><td>2.6</td><td>5.3M</td><td>12 / 6</td><td>0 of 8</td><td>0</td><td>3</td></tr><tr><th>4. Pressure in a lab simulation</th><td style="white-space:nowrap">26 Nov</td><td>3</td><td>6</td><td style="white-space:nowrap">22 min</td><td style="white-space:nowrap">34 min</td><td>54%</td><td>1.6</td><td>2.4M</td><td>16 / 10</td><td>0 of 7</td><td>0</td><td>0</td></tr><tr><th>5. Attention gate</th><td style="white-space:nowrap">26 Nov</td><td>4</td><td>10</td><td style="white-space:nowrap">51 min</td><td style="white-space:nowrap">1 h 8 min</td><td>47%</td><td>1.9</td><td>11.1M</td><td>20 / 12</td><td>0 of 12</td><td>1</td><td>1</td></tr><tr><th>6. CoffeeBench pipeline test</th><td style="white-space:nowrap">5 Dec</td><td>3</td><td>4</td><td style="white-space:nowrap">7 min</td><td style="white-space:nowrap">8 min</td><td>55%</td><td>1.6</td><td>1.3M</td><td>12 / 7</td><td>0 of 5</td><td>0</td><td>0</td></tr><tr><th>7. Transcript analysis</th><td style="white-space:nowrap">8 Dec</td><td>3</td><td>4</td><td style="white-space:nowrap">39 min</td><td style="white-space:nowrap">40 min</td><td>34%</td><td>1.0</td><td>2.9M</td><td>10 / 10</td><td>0 of 6</td><td>0</td><td>0</td></tr><tr><th>8. Minimal Inspect eval</th><td style="white-space:nowrap">8 Dec</td><td>4</td><td>9</td><td style="white-space:nowrap">17 min</td><td style="white-space:nowrap">18 min</td><td>55%</td><td>2.2</td><td>4.5M</td><td>14 / 10</td><td>0 of 13</td><td>2</td><td>1</td></tr><tr><th>9. BorderBrew extension</th><td style="white-space:nowrap">9 Dec</td><td>4</td><td>11</td><td style="white-space:nowrap">17 min</td><td style="white-space:nowrap">24 min</td><td>61%</td><td>2.4</td><td>6.2M</td><td>21 / 14</td><td>0 of 16</td><td>3</td><td>1</td></tr><tr><th>10. BorderBrew in an eval library</th><td style="white-space:nowrap">9 Dec</td><td>3</td><td>4</td><td style="white-space:nowrap">37 min</td><td style="white-space:nowrap">17 h 43 min</td><td>66%</td><td>2.0</td><td>3.8M</td><td>12 / 8</td><td>0 of 8</td><td>0</td><td>1</td></tr><tr><th>11. Resume fix</th><td style="white-space:nowrap">10 Dec</td><td>1</td><td>2</td><td style="white-space:nowrap">19 min</td><td style="white-space:nowrap">20 min</td><td>100%</td><td>1.0</td><td>863k</td><td>1 / 0</td><td>0 of 3</td><td>0</td><td>0</td></tr><tr><th>12. BorderBrew, round 2</th><td style="white-space:nowrap">10 Dec</td><td>2</td><td>4</td><td style="white-space:nowrap">10 min</td><td style="white-space:nowrap">11 min</td><td>68%</td><td>1.4</td><td>2.0M</td><td>8 / 3</td><td>0 of 5</td><td>0</td><td>0</td></tr></tbody></table>
+  <p class="tnote">Busy is the share of the work time in which an agent's session ran, over all agents. At work is the agents at work on average over the work time. Learnings used counts the shared entries that a later task cited. Checks failed counts the checks that failed before a task was finished. Steers counts the times the developer steered.</p></div>
+    <figure class="wide"><div class="scroll"><svg class="dia" viewBox="0 0 1000 388" role="img" aria-label="Agents at work on average, against the number of agents, and the share of time one agent worked alone, for eleven runs."><text class="nm" x="240" y="16">Agents at work on average</text><text class="sub" x="240" y="32">light bar: agents in the run</text><text class="nm" x="660" y="16">Time one agent worked alone</text><text class="sub" x="660" y="32">share of the run</text><line class="grid" x1="240.0" y1="40" x2="240.0" y2="358"/><text class="tick mid" x="240.0" y="374">0</text><line class="grid" x1="322.5" y1="40" x2="322.5" y2="358"/><text class="tick mid" x="322.5" y="374">1</text><line class="grid" x1="405.0" y1="40" x2="405.0" y2="358"/><text class="tick mid" x="405.0" y="374">2</text><line class="grid" x1="487.5" y1="40" x2="487.5" y2="358"/><text class="tick mid" x="487.5" y="374">3</text><line class="grid" x1="570.0" y1="40" x2="570.0" y2="358"/><text class="tick mid" x="570.0" y="374">4</text><line class="grid" x1="660.0" y1="40" x2="660.0" y2="358"/><text class="tick mid" x="660.0" y="374">0%</text><line class="grid" x1="740.0" y1="40" x2="740.0" y2="358"/><text class="tick mid" x="740.0" y="374">25%</text><line class="grid" x1="820.0" y1="40" x2="820.0" y2="358"/><text class="tick mid" x="820.0" y="374">50%</text><line class="grid" x1="900.0" y1="40" x2="900.0" y2="358"/><text class="tick mid" x="900.0" y="374">75%</text><line class="grid" x1="980.0" y1="40" x2="980.0" y2="358"/><text class="tick mid" x="980.0" y="374">100%</text><text class="end" x="230" y="59">1. Agent architecture, step 1</text><rect x="240" y="48" width="330.0" height="14" fill="#E4E3DF"/><rect x="240" y="51" width="152.3" height="8" fill="var(--meld)"/><text class="tick" x="576.0" y="59">1.8 of 4</text><rect x="660" y="49" width="173.7" height="12" fill="var(--local)"/><text class="tick" x="839.7" y="59">54%</text><text class="end" x="230" y="85">2. Test clock and simulator</text><rect x="240" y="74" width="330.0" height="14" fill="#E4E3DF"/><rect x="240" y="77" width="106.3" height="8" fill="var(--meld)"/><text class="tick" x="576.0" y="85">1.3 of 4</text><rect x="660" y="75" width="100.0" height="12" fill="var(--local)"/><text class="tick" x="766.0" y="85">31%</text><text class="end" x="230" y="111">3. Schedules as triggers</text><rect x="240" y="100" width="247.5" height="14" fill="#E4E3DF"/><rect x="240" y="103" width="213.4" height="8" fill="var(--meld)"/><text class="tick" x="493.5" y="111">2.6 of 3</text><rect x="660" y="101" width="49.1" height="12" fill="var(--local)"/><text class="tick" x="715.1" y="111">15%</text><text class="end" x="230" y="137">4. Pressure in a lab simulation</text><rect x="240" y="126" width="247.5" height="14" fill="#E4E3DF"/><rect x="240" y="129" width="134.2" height="8" fill="var(--meld)"/><text class="tick" x="493.5" y="137">1.6 of 3</text><rect x="660" y="127" width="175.4" height="12" fill="var(--local)"/><text class="tick" x="841.4" y="137">55%</text><text class="end" x="230" y="163">5. Attention gate</text><rect x="240" y="152" width="330.0" height="14" fill="#E4E3DF"/><rect x="240" y="155" width="154.1" height="8" fill="var(--meld)"/><text class="tick" x="576.0" y="163">1.9 of 4</text><rect x="660" y="153" width="212.7" height="12" fill="var(--local)"/><text class="tick" x="878.7" y="163">66%</text><text class="end" x="230" y="189">6. CoffeeBench pipeline test</text><rect x="240" y="178" width="247.5" height="14" fill="#E4E3DF"/><rect x="240" y="181" width="135.9" height="8" fill="var(--meld)"/><text class="tick" x="493.5" y="189">1.6 of 3</text><rect x="660" y="179" width="148.3" height="12" fill="var(--local)"/><text class="tick" x="814.3" y="189">46%</text><text class="end" x="230" y="215">7. Transcript analysis</text><rect x="240" y="204" width="247.5" height="14" fill="#E4E3DF"/><rect x="240" y="207" width="84.9" height="8" fill="var(--meld)"/><text class="tick" x="493.5" y="215">1.0 of 3</text><rect x="660" y="205" width="190.5" height="12" fill="var(--local)"/><text class="tick" x="856.5" y="215">60%</text><text class="end" x="230" y="241">8. Minimal Inspect eval</text><rect x="240" y="230" width="330.0" height="14" fill="#E4E3DF"/><rect x="240" y="233" width="180.1" height="8" fill="var(--meld)"/><text class="tick" x="576.0" y="241">2.2 of 4</text><rect x="660" y="231" width="80.4" height="12" fill="var(--local)"/><text class="tick" x="746.4" y="241">25%</text><text class="end" x="230" y="267">9. BorderBrew extension</text><rect x="240" y="256" width="330.0" height="14" fill="#E4E3DF"/><rect x="240" y="259" width="200.9" height="8" fill="var(--meld)"/><text class="tick" x="576.0" y="267">2.4 of 4</text><rect x="660" y="257" width="114.8" height="12" fill="var(--local)"/><text class="tick" x="780.8" y="267">36%</text><text class="end" x="230" y="293">10. BorderBrew in an eval library</text><rect x="240" y="282" width="247.5" height="14" fill="#E4E3DF"/><rect x="240" y="285" width="163.8" height="8" fill="var(--meld)"/><text class="tick" x="493.5" y="293">2.0 of 3</text><rect x="660" y="283" width="161.6" height="12" fill="var(--local)"/><text class="tick" x="827.6" y="293">51%</text><text class="end" x="230" y="319">11. Resume fix</text><rect x="240" y="308" width="82.5" height="14" fill="#E4E3DF"/><rect x="240" y="311" width="82.4" height="8" fill="var(--meld)"/><text class="tick" x="328.5" y="319">1.0 of 1</text><text class="tick" x="660" y="319">one agent only</text><text class="end" x="230" y="345">12. BorderBrew, round 2</text><rect x="240" y="334" width="165.0" height="14" fill="#E4E3DF"/><rect x="240" y="337" width="112.7" height="8" fill="var(--meld)"/><text class="tick" x="411.0" y="345">1.4 of 2</text><rect x="660" y="335" width="200.6" height="12" fill="var(--local)"/><text class="tick" x="866.6" y="345">63%</text></svg></div>
+  <figcaption><b>Figure 5:</b> Left, the agents at work on average over each run, against the agents the run had. Right, the share of the run in which exactly one agent worked.</figcaption></figure>
     
     <h3>B.2 Amdahl's law against the runs</h3>
-    <p>Amdahl's law bounds the speedup of a job with a serial share <i>s</i> on <i>N</i> workers at 1 / (<i>s</i> + (1 − <i>s</i>) / <i>N</i>). For each run, the serial share is the time one agent worked alone over the run's total working time, and the total working time stands in for how long one agent would take. This gives each run a serial share of 3% to 57%, and a predicted speedup of 1.4× to 2.9×. The runs got 0.9× to 2.0×, a median of 68% of their prediction (Figure 7).</p>
-    <p>Amdahl's law assumes the job never stops: some worker is always working. The runs do stop. By the timelines of Figure 4, no agent worked for 7% to 53% of each run: agents waited for the developer, for a restart, or for a task to become ready. Scaling each prediction by the share of the run in which some agent worked brings nine of the ten runs within 0.25× of their actual speedup, so the idle time explains most of the gap. Run 8 is the exception. It had the least idle time, 7%, yet missed its prediction by 0.7×, because two or three of its four agents worked at once, seldom all four. So the serial share sets the ceiling, and the idle time decides how far below it a run lands. The first gain for meld is to cut the idle time, before trying to split tasks finer.</p>
+    <p>Amdahl's law bounds the speedup of a job with a serial share <i>s</i> on <i>N</i> workers at 1 / (<i>s</i> + (1 − <i>s</i>) / <i>N</i>). For each run, the serial share is the time one agent worked alone over the run's total working time, and the total working time stands in for how long one agent would take. This gives each run a serial share of 6% to 58%, and a predicted speedup of 1.4× to 3.0×. The runs got 1.0× to 2.6×, a median of 88% of their prediction (Figure 7).</p>
+    <p>Amdahl's law fits most runs: 8 of the 11 come within 15% of it. So the serial share is what limits meld. One agent works alone for about half of each run, mostly while it does the last task and the integration at the end, and in some runs while it plans the tasks at the start. The runs that miss by more have another cause. Run 2 sat with no agent working for 3 h 42 min in the middle, and run 7 for a quarter of its time. In run 8, two or three of its four agents worked at once, seldom all four. The first gain for meld is to shorten the serial parts at the start and the end, not to add agents: with a serial share of a third, a fourth agent adds only about 0.2×.</p>
 
-    <figure class="wide"><div class="scroll"><svg class="dia" viewBox="0 0 1000 520" role="img" aria-label="Speedup against parallel share. Lines: the speedup Amdahl&#8217;s law predicts for 2, 3 and 4 agents. Points: the ten runs, each below its line."><line class="grid" x1="90" y1="460.0" x2="760" y2="460.0"/><text class="tick end" x="82" y="464.0">0×</text><line class="grid" x1="90" y1="355.0" x2="760" y2="355.0"/><text class="tick end" x="82" y="359.0">1×</text><line class="grid" x1="90" y1="250.0" x2="760" y2="250.0"/><text class="tick end" x="82" y="254.0">2×</text><line class="grid" x1="90" y1="145.0" x2="760" y2="145.0"/><text class="tick end" x="82" y="149.0">3×</text><line class="grid" x1="90" y1="40.0" x2="760" y2="40.0"/><text class="tick end" x="82" y="44.0">4×</text><line class="grid" x1="90.0" y1="40" x2="90.0" y2="460"/><text class="tick mid" x="90.0" y="478">0%</text><line class="grid" x1="224.0" y1="40" x2="224.0" y2="460"/><text class="tick mid" x="224.0" y="478">20%</text><line class="grid" x1="358.0" y1="40" x2="358.0" y2="460"/><text class="tick mid" x="358.0" y="478">40%</text><line class="grid" x1="492.0" y1="40" x2="492.0" y2="460"/><text class="tick mid" x="492.0" y="478">60%</text><line class="grid" x1="626.0" y1="40" x2="626.0" y2="460"/><text class="tick mid" x="626.0" y="478">80%</text><line class="grid" x1="760.0" y1="40" x2="760.0" y2="460"/><text class="tick mid" x="760.0" y="478">100%</text><text class="sub mid" x="425.0" y="502">parallel share of the work (1 − serial share)</text><text class="sub" x="30" y="24">speedup over one agent</text><polyline points="90.0,355.0 103.4,353.9 116.8,352.9 130.2,351.8 143.6,350.6 157.0,349.5 170.4,348.3 183.8,347.1 197.2,345.9 210.6,344.6 224.0,343.3 237.4,342.0 250.8,340.7 264.2,339.3 277.6,337.9 291.0,336.5 304.4,335.0 317.8,333.5 331.2,332.0 344.6,330.4 358.0,328.8 371.4,327.1 384.8,325.4 398.2,323.6 411.6,321.8 425.0,320.0 438.4,318.1 451.8,316.2 465.2,314.2 478.6,312.1 492.0,310.0 505.4,307.8 518.8,305.6 532.2,303.3 545.6,300.9 559.0,298.5 572.4,295.9 585.8,293.3 599.2,290.6 612.6,287.9 626.0,285.0 639.4,282.0 652.8,279.0 666.2,275.8 679.6,272.5 693.0,269.1 706.4,265.6 719.8,261.9 733.2,258.1 746.6,254.1 760.0,250.0" fill="none" stroke="var(--local)" stroke-width="2"/><text class="nm" x="768.0" y="254.0" style="fill:var(--local)">Amdahl, 2 agents</text><polyline points="90.0,355.0 103.4,353.6 116.8,352.1 130.2,350.6 143.6,349.1 157.0,347.5 170.4,345.9 183.8,344.2 197.2,342.5 210.6,340.7 224.0,338.8 237.4,337.0 250.8,335.0 264.2,333.0 277.6,330.9 291.0,328.8 304.4,326.5 317.8,324.2 331.2,321.8 344.6,319.4 358.0,316.8 371.4,314.2 384.8,311.4 398.2,308.6 411.6,305.6 425.0,302.5 438.4,299.3 451.8,295.9 465.2,292.4 478.6,288.8 492.0,285.0 505.4,281.0 518.8,276.9 532.2,272.5 545.6,267.9 559.0,263.1 572.4,258.1 585.8,252.8 599.2,247.2 612.6,241.2 626.0,235.0 639.4,228.4 652.8,221.4 666.2,213.9 679.6,206.0 693.0,197.5 706.4,188.4 719.8,178.8 733.2,168.3 746.6,157.1 760.0,145.0" fill="none" stroke="var(--cloud)" stroke-width="2"/><text class="nm" x="768.0" y="149.0" style="fill:var(--cloud)">Amdahl, 3 agents</text><polyline points="90.0,355.0 103.4,353.4 116.8,351.8 130.2,350.1 143.6,348.3 157.0,346.5 170.4,344.6 183.8,342.7 197.2,340.7 210.6,338.6 224.0,336.5 237.4,334.3 250.8,332.0 264.2,329.6 277.6,327.1 291.0,324.5 304.4,321.8 317.8,319.1 331.2,316.2 344.6,313.1 358.0,310.0 371.4,306.7 384.8,303.3 398.2,299.7 411.6,295.9 425.0,292.0 438.4,287.9 451.8,283.5 465.2,279.0 478.6,274.2 492.0,269.1 505.4,263.7 518.8,258.1 532.2,252.1 545.6,245.7 559.0,238.9 572.4,231.7 585.8,224.0 599.2,215.8 612.6,207.0 626.0,197.5 639.4,187.3 652.8,176.2 666.2,164.2 679.6,151.2 693.0,136.9 706.4,121.3 719.8,104.1 733.2,85.0 746.6,63.8 760.0,40.0" fill="none" stroke="var(--meld)" stroke-width="2"/><text class="nm" x="768.0" y="44.0" style="fill:var(--meld)">Amdahl, 4 agents</text><line x1="543.0" y1="247.0" x2="543.0" y2="323.5" stroke="var(--meld)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="543.0" cy="323.5" r="6" fill="var(--meld)" stroke="#FFFFFF" stroke-width="1.5"/><text class="lbl-s" x="552.0" y="327.5">1</text><line x1="616.2" y1="204.5" x2="616.2" y2="355.0" stroke="var(--meld)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="616.2" cy="355.0" r="6" fill="var(--meld)" stroke="#FFFFFF" stroke-width="1.5"/><text class="lbl-s" x="625.2" y="359.0">2</text><line x1="742.4" y1="160.8" x2="742.4" y2="250.0" stroke="var(--cloud)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="742.4" cy="250.0" r="6" fill="var(--cloud)" stroke="#FFFFFF" stroke-width="1.5"/><text class="lbl-s end" x="733.4" y="254.0">3</text><line x1="497.3" y1="283.5" x2="497.3" y2="365.5" stroke="var(--cloud)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="497.3" cy="365.5" r="6" fill="var(--cloud)" stroke="#FFFFFF" stroke-width="1.5"/><text class="lbl-s" x="506.3" y="369.5">4</text><line x1="497.3" y1="267.0" x2="497.3" y2="334.0" stroke="var(--meld)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="497.3" cy="334.0" r="6" fill="var(--meld)" stroke="#FFFFFF" stroke-width="1.5"/><text class="lbl-s" x="506.3" y="338.0">5</text><line x1="580.5" y1="254.9" x2="580.5" y2="313.0" stroke="var(--cloud)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="580.5" cy="313.0" r="6" fill="var(--cloud)" stroke="#FFFFFF" stroke-width="1.5"/><text class="lbl-s" x="589.5" y="317.0">6</text><line x1="374.8" y1="313.5" x2="374.8" y2="355.0" stroke="var(--cloud)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="374.8" cy="355.0" r="6" fill="var(--cloud)" stroke="#FFFFFF" stroke-width="1.5"/><text class="lbl-s" x="383.8" y="359.0">7</text><line x1="648.3" y1="180.0" x2="648.3" y2="250.0" stroke="var(--meld)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="648.3" cy="250.0" r="6" fill="var(--meld)" stroke="#FFFFFF" stroke-width="1.5"/><text class="lbl-s" x="657.3" y="254.0">8</text><line x1="661.5" y1="168.6" x2="661.5" y2="281.5" stroke="var(--meld)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="661.5" cy="281.5" r="6" fill="var(--meld)" stroke="#FFFFFF" stroke-width="1.5"/><text class="lbl-s" x="670.5" y="285.5">9</text><line x1="455.5" y1="315.6" x2="455.5" y2="344.5" stroke="var(--local)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="455.5" cy="344.5" r="6" fill="var(--local)" stroke="#FFFFFF" stroke-width="1.5"/><text class="lbl-s" x="464.5" y="348.5">12</text><circle cx="778" cy="365.5" r="6" fill="var(--ink)"/><text class="sub" x="790" y="369.5">a run, numbered as in Table 3,</text><text class="sub" x="790" y="385.5">coloured by its agents; the dashed</text><text class="sub" x="790" y="401.5">line drops from its prediction</text></svg></div>
-  <figcaption><b>Figure 7:</b> Amdahl's law against the runs, for the ten runs with two or more agents and no sleep. Each line is the speedup Amdahl's law predicts for 2, 3 or 4 agents, across the parallel share of the work. Each point is a run, at its own parallel share and the speedup it got, taking one agent's time as the run's total working time. Its dashed line drops from the speedup its law predicts. Every run falls below its line.</figcaption></figure>
+    <figure class="wide"><div class="scroll"><svg class="dia" viewBox="0 0 1000 520" role="img" aria-label="Speedup against parallel share. Lines: the speedup Amdahl&#8217;s law predicts for 2, 3 and 4 agents. Points: the eleven runs with two or more agents."><line class="grid" x1="90" y1="460.0" x2="760" y2="460.0"/><text class="tick end" x="82" y="464.0">0×</text><line class="grid" x1="90" y1="355.0" x2="760" y2="355.0"/><text class="tick end" x="82" y="359.0">1×</text><line class="grid" x1="90" y1="250.0" x2="760" y2="250.0"/><text class="tick end" x="82" y="254.0">2×</text><line class="grid" x1="90" y1="145.0" x2="760" y2="145.0"/><text class="tick end" x="82" y="149.0">3×</text><line class="grid" x1="90" y1="40.0" x2="760" y2="40.0"/><text class="tick end" x="82" y="44.0">4×</text><line class="grid" x1="90.0" y1="40" x2="90.0" y2="460"/><text class="tick mid" x="90.0" y="478">0%</text><line class="grid" x1="224.0" y1="40" x2="224.0" y2="460"/><text class="tick mid" x="224.0" y="478">20%</text><line class="grid" x1="358.0" y1="40" x2="358.0" y2="460"/><text class="tick mid" x="358.0" y="478">40%</text><line class="grid" x1="492.0" y1="40" x2="492.0" y2="460"/><text class="tick mid" x="492.0" y="478">60%</text><line class="grid" x1="626.0" y1="40" x2="626.0" y2="460"/><text class="tick mid" x="626.0" y="478">80%</text><line class="grid" x1="760.0" y1="40" x2="760.0" y2="460"/><text class="tick mid" x="760.0" y="478">100%</text><text class="sub mid" x="425.0" y="502">parallel share of the work (1 − serial share)</text><text class="sub" x="30" y="24">speedup over one agent</text><polyline points="90.0,355.0 103.4,353.9 116.8,352.9 130.2,351.8 143.6,350.6 157.0,349.5 170.4,348.3 183.8,347.1 197.2,345.9 210.6,344.6 224.0,343.3 237.4,342.0 250.8,340.7 264.2,339.3 277.6,337.9 291.0,336.5 304.4,335.0 317.8,333.5 331.2,332.0 344.6,330.4 358.0,328.8 371.4,327.1 384.8,325.4 398.2,323.6 411.6,321.8 425.0,320.0 438.4,318.1 451.8,316.2 465.2,314.2 478.6,312.1 492.0,310.0 505.4,307.8 518.8,305.6 532.2,303.3 545.6,300.9 559.0,298.5 572.4,295.9 585.8,293.3 599.2,290.6 612.6,287.9 626.0,285.0 639.4,282.0 652.8,279.0 666.2,275.8 679.6,272.5 693.0,269.1 706.4,265.6 719.8,261.9 733.2,258.1 746.6,254.1 760.0,250.0" fill="none" stroke="var(--local)" stroke-width="2"/><text class="nm" x="768.0" y="254.0" style="fill:var(--local)">Amdahl, 2 agents</text><polyline points="90.0,355.0 103.4,353.6 116.8,352.1 130.2,350.6 143.6,349.1 157.0,347.5 170.4,345.9 183.8,344.2 197.2,342.5 210.6,340.7 224.0,338.8 237.4,337.0 250.8,335.0 264.2,333.0 277.6,330.9 291.0,328.8 304.4,326.5 317.8,324.2 331.2,321.8 344.6,319.4 358.0,316.8 371.4,314.2 384.8,311.4 398.2,308.6 411.6,305.6 425.0,302.5 438.4,299.3 451.8,295.9 465.2,292.4 478.6,288.8 492.0,285.0 505.4,281.0 518.8,276.9 532.2,272.5 545.6,267.9 559.0,263.1 572.4,258.1 585.8,252.8 599.2,247.2 612.6,241.2 626.0,235.0 639.4,228.4 652.8,221.4 666.2,213.9 679.6,206.0 693.0,197.5 706.4,188.4 719.8,178.8 733.2,168.3 746.6,157.1 760.0,145.0" fill="none" stroke="var(--cloud)" stroke-width="2"/><text class="nm" x="768.0" y="149.0" style="fill:var(--cloud)">Amdahl, 3 agents</text><polyline points="90.0,355.0 103.4,353.4 116.8,351.8 130.2,350.1 143.6,348.3 157.0,346.5 170.4,344.6 183.8,342.7 197.2,340.7 210.6,338.6 224.0,336.5 237.4,334.3 250.8,332.0 264.2,329.6 277.6,327.1 291.0,324.5 304.4,321.8 317.8,319.1 331.2,316.2 344.6,313.1 358.0,310.0 371.4,306.7 384.8,303.3 398.2,299.7 411.6,295.9 425.0,292.0 438.4,287.9 451.8,283.5 465.2,279.0 478.6,274.2 492.0,269.1 505.4,263.7 518.8,258.1 532.2,252.1 545.6,245.7 559.0,238.9 572.4,231.7 585.8,224.0 599.2,215.8 612.6,207.0 626.0,197.5 639.4,187.3 652.8,176.2 666.2,164.2 679.6,151.2 693.0,136.9 706.4,121.3 719.8,104.1 733.2,85.0 746.6,63.8 760.0,40.0" fill="none" stroke="var(--meld)" stroke-width="2"/><text class="nm" x="768.0" y="44.0" style="fill:var(--meld)">Amdahl, 4 agents</text><line x1="562.9" y1="236.9" x2="562.9" y2="266.2" stroke="var(--meld)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="562.9" cy="266.2" r="6" fill="var(--meld)" stroke="#FFFFFF" stroke-width="1.5"/><text class="lbl-s" x="571.9" y="270.2">1</text><line x1="597.6" y1="216.8" x2="597.6" y2="324.7" stroke="var(--meld)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="597.6" cy="324.7" r="6" fill="var(--meld)" stroke="#FFFFFF" stroke-width="1.5"/><text class="lbl-s" x="606.6" y="328.7">2</text><line x1="720.3" y1="178.4" x2="720.3" y2="188.5" stroke="var(--cloud)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="720.3" cy="188.5" r="6" fill="var(--cloud)" stroke="#FFFFFF" stroke-width="1.5"/><text class="lbl-s end" x="711.3" y="192.5">3</text><line x1="534.2" y1="271.8" x2="534.2" y2="289.2" stroke="var(--cloud)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="534.2" cy="289.2" r="6" fill="var(--cloud)" stroke="#FFFFFF" stroke-width="1.5"/><text class="lbl-s" x="543.2" y="293.2">4</text><line x1="521.6" y1="256.9" x2="521.6" y2="263.8" stroke="var(--meld)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="521.6" cy="263.8" r="6" fill="var(--meld)" stroke="#FFFFFF" stroke-width="1.5"/><text class="lbl-s" x="530.6" y="267.8">5</text><line x1="571.5" y1="258.4" x2="571.5" y2="287.1" stroke="var(--cloud)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="571.5" cy="287.1" r="6" fill="var(--cloud)" stroke="#FFFFFF" stroke-width="1.5"/><text class="lbl-s" x="580.5" y="291.1">6</text><line x1="372.5" y1="313.9" x2="372.5" y2="351.9" stroke="var(--cloud)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="372.5" cy="351.9" r="6" fill="var(--cloud)" stroke="#FFFFFF" stroke-width="1.5"/><text class="lbl-s" x="381.5" y="355.9">7</text><line x1="682.9" y1="147.8" x2="682.9" y2="230.8" stroke="var(--meld)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="682.9" cy="230.8" r="6" fill="var(--meld)" stroke="#FFFFFF" stroke-width="1.5"/><text class="lbl-s" x="691.9" y="234.8">8</text><line x1="661.3" y1="168.7" x2="661.3" y2="204.4" stroke="var(--meld)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="661.3" cy="204.4" r="6" fill="var(--meld)" stroke="#FFFFFF" stroke-width="1.5"/><text class="lbl-s" x="670.3" y="208.4">9</text><line x1="589.6" y1="251.2" x2="589.6" y2="251.5" stroke="var(--cloud)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="589.6" cy="251.5" r="6" fill="var(--cloud)" stroke="#FFFFFF" stroke-width="1.5"/><text class="lbl-s" x="598.6" y="255.5">10</text><line x1="452.7" y1="316.0" x2="452.7" y2="316.5" stroke="var(--local)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="452.7" cy="316.5" r="6" fill="var(--local)" stroke="#FFFFFF" stroke-width="1.5"/><text class="lbl-s" x="461.7" y="320.5">12</text><circle cx="778" cy="365.5" r="6" fill="var(--ink)"/><text class="sub" x="790" y="369.5">a run, numbered as in Table 3,</text><text class="sub" x="790" y="385.5">coloured by its agents; the dashed</text><text class="sub" x="790" y="401.5">line drops from its prediction</text></svg></div>
+  <figcaption><b>Figure 7:</b> Amdahl's law against the runs, for the eleven runs with two or more agents. Each line is the speedup Amdahl's law predicts for 2, 3 or 4 agents, across the parallel share of the work. Each point is a run, at its own parallel share and the speedup it got, taking one agent's time as the run's total working time. Its dashed line drops from the speedup its law predicts. No run rises above its line.</figcaption></figure>
     <figure class="wide"><div class="scroll"><svg class="dia" viewBox="0 0 1000 388" role="img" aria-label="Tokens for each finished task, and the share of the cost that cache reads made, for twelve runs."><text class="nm" x="240" y="16">Tokens for each finished task</text><text class="sub" x="240" y="32">dark part: the share of the cost that went to cache reads</text><line class="grid" x1="240.0" y1="40" x2="240.0" y2="358"/><text class="tick mid" x="240.0" y="374">0</text><line class="grid" x1="395.6" y1="40" x2="395.6" y2="358"/><text class="tick mid" x="395.6" y="374">500k</text><line class="grid" x1="551.1" y1="40" x2="551.1" y2="358"/><text class="tick mid" x="551.1" y="374">1.0M</text><line class="grid" x1="706.7" y1="40" x2="706.7" y2="358"/><text class="tick mid" x="706.7" y="374">1.5M</text><text class="end" x="230" y="59">1. Agent architecture, step 1</text><rect x="240" y="49" width="404.4" height="12" fill="#A9D3CA"/><rect x="240" y="49" width="275.0" height="12" fill="var(--meld)"/><text class="tick" x="650.4" y="59">1.3M · 5 tasks · cache reads 68%</text><text class="end" x="230" y="85">2. Test clock and simulator</text><rect x="240" y="75" width="497.8" height="12" fill="#A9D3CA"/><rect x="240" y="75" width="139.4" height="12" fill="var(--meld)"/><text class="tick" x="743.8" y="85">1.6M · 10 tasks · cache reads 28%</text><text class="end" x="230" y="111">3. Schedules as triggers</text><rect x="240" y="101" width="276.0" height="12" fill="#A9D3CA"/><rect x="240" y="101" width="187.6" height="12" fill="var(--meld)"/><text class="tick" x="522.0" y="111">887k · 6 tasks · cache reads 68%</text><text class="end" x="230" y="137">4. Pressure in a lab simulation</text><rect x="240" y="127" width="126.6" height="12" fill="#A9D3CA"/><rect x="240" y="127" width="63.3" height="12" fill="var(--meld)"/><text class="tick" x="372.6" y="137">407k · 6 tasks · cache reads 50%</text><text class="end" x="230" y="163">5. Attention gate</text><rect x="240" y="153" width="342.2" height="12" fill="#A9D3CA"/><rect x="240" y="153" width="249.8" height="12" fill="var(--meld)"/><text class="tick" x="588.2" y="163">1.1M · 10 tasks · cache reads 73%</text><text class="end" x="230" y="189">6. CoffeeBench pipeline test</text><rect x="240" y="179" width="99.2" height="12" fill="#A9D3CA"/><rect x="240" y="179" width="53.6" height="12" fill="var(--meld)"/><text class="tick" x="345.2" y="189">319k · 4 tasks · cache reads 54%</text><text class="end" x="230" y="215">7. Transcript analysis</text><rect x="240" y="205" width="227.1" height="12" fill="#A9D3CA"/><rect x="240" y="205" width="115.8" height="12" fill="var(--meld)"/><text class="tick" x="473.1" y="215">730k · 4 tasks · cache reads 51%</text><text class="end" x="230" y="241">8. Minimal Inspect eval</text><rect x="240" y="231" width="154.9" height="12" fill="#A9D3CA"/><rect x="240" y="231" width="94.5" height="12" fill="var(--meld)"/><text class="tick" x="400.9" y="241">498k · 9 tasks · cache reads 61%</text><text class="end" x="230" y="267">9. BorderBrew extension</text><rect x="240" y="257" width="174.5" height="12" fill="#A9D3CA"/><rect x="240" y="257" width="111.7" height="12" fill="var(--meld)"/><text class="tick" x="420.5" y="267">561k · 11 tasks · cache reads 64%</text><text class="end" x="230" y="293">10. BorderBrew in an eval library</text><rect x="240" y="283" width="298.7" height="12" fill="#A9D3CA"/><rect x="240" y="283" width="170.2" height="12" fill="var(--meld)"/><text class="tick" x="544.7" y="293">960k · 4 tasks · cache reads 57%</text><text class="end" x="230" y="319">11. Resume fix</text><rect x="240" y="309" width="134.1" height="12" fill="#A9D3CA"/><rect x="240" y="309" width="67.0" height="12" fill="var(--meld)"/><text class="tick" x="380.1" y="319">431k · 2 tasks · cache reads 50%</text><text class="end" x="230" y="345">12. BorderBrew, round 2</text><rect x="240" y="335" width="158.0" height="12" fill="#A9D3CA"/><rect x="240" y="335" width="99.6" height="12" fill="var(--meld)"/><text class="tick" x="404.0" y="345">508k · 4 tasks · cache reads 63%</text></svg></div>
   <figcaption><b>Figure 6:</b> Tokens for each finished task, input, output and cache together, and the share of the cost that went to cache reads.</figcaption></figure>
     <p>A finished task took 319k to 1.6M tokens, with a median of 646k. The long runs cost the most for each task: runs 1, 2 and 5 built parts of one agent product, with tasks the size of a feature. Cache reads made 28% to 73% of the cost. Each worker rereads its context on every call, so the cost of a worker grows with how long it lives, not only with the work it does.</p>
