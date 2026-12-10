@@ -1,6 +1,6 @@
 ---
 title: Rio
-description: An open-source browser copilot for analyzing claims, bias, and conversational structure in real time.
+description: "A copilot that reads your AI chats alongside you and flags hallucinations, bias and missing nuance."
 date: 2025-11-01
 tags: [browser-extension, annotations, llms]
 draft: false

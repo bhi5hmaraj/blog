@@ -1,6 +1,6 @@
 ---
 title: Hyperthesis
-description: A browser-based reading workflow combining Hypothesis annotations with LLM analysis; superseded by Rio.
+description: "An early experiment in reading the web with an AI at your side. It became Rio."
 date: 2025-08-02
 tags: [browser-extension, annotations, llms]
 draft: false

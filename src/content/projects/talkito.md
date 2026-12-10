@@ -1,6 +1,6 @@
 ---
 title: Talkito
-description: Turns voice notes into feedback for restaurants and events, and into documents for clinics.
+description: "Lets people speak instead of filling in forms, and turns what they say into something useful."
 date: 2025-03-19
 tags: [voice, multilingual, llms]
 draft: false

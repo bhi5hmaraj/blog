@@ -1,6 +1,6 @@
 ---
 title: BabelBack
-description: Explains what a song's lyrics mean, line by line, while the song plays.
+description: "Understand songs in languages you don't speak."
 date: 2025-08-02
 tags: [multimodal-ai, translation, music]
 draft: false

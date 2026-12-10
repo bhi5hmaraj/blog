@@ -1,6 +1,6 @@
 ---
 title: Bandicoot
-description: An open-source RMAB system for prioritizing vaccination outreach in maternal and child health programs.
+description: "Helps health workers decide which families to call first, so fewer children miss their vaccines."
 date: 2026-03-20
 tags: [health, reinforcement-learning, open-source]
 draft: false

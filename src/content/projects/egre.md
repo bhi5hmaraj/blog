@@ -1,6 +1,6 @@
 ---
 title: Egre
-description: Coordination infrastructure for communities, starting with shared money kept as real double-entry books.
+description: "Shared ground for groups to coordinate and trust each other, starting with money."
 date: 2026-12-07
 tags: [coordination, accounting, open-source]
 draft: false

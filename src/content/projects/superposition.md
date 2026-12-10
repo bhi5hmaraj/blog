@@ -1,6 +1,6 @@
 ---
 title: Superposition
-description: Research and experiments for preserving human agency through an AI-driven shift in power and economics. Now being merged into Epistemic Experiments.
+description: "Research on how people can keep their agency as AI reshapes power and the economy."
 date: 2025-02-07
 tags: [ai-governance, economics, ai-assisted]
 draft: false

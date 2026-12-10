@@ -1,6 +1,6 @@
 ---
 title: AI risk demos
-description: Small games that show when an AI agent learns to hide from its overseer or turn on it, and where DeepMind's proposed fix, MONA, breaks.
+description: "Playable toy models of AI deception: when does an agent learn to hide from the people overseeing it?"
 featured: true
 demo: /demos/ai-risk/
 date: 2025-08-02

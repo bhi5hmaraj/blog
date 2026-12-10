@@ -438,6 +438,7 @@ figure img { display: block; max-width: 100%; height: auto; }
 .project-shots figure { margin: 0; }
 @media (min-width: 48rem) { .project-shots { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .project-shots.wide { grid-template-columns: 1fr; }
+@media (min-width: 48rem) { .project-shots.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .project-shots img,
 .project-shots video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .75rem; }
 .project-shots figcaption,

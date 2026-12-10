@@ -1,6 +1,6 @@
 ---
 title: Simulacra
-description: Puts you in one seat of a crisis while bots play the other seats and the reports run late.
+description: "Games that put you inside a crisis, so you learn how systems fail by making the calls yourself."
 date: 2026-02-19
 tags: [ai-safety, simulation, games]
 draft: false
