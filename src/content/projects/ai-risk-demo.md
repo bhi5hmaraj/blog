@@ -16,7 +16,7 @@ These demos ask one question: which incentives make an AI agent hide what it doe
 
 <figure class="project-embed">
   <iframe src="/demos/ai-risk/" title="Interactive demos: Armstrong's camera and Trazzi's treacherous turn" loading="lazy"></iframe>
-  <figcaption>Play Armstrong's camera game with three plans, and replay Q-learning, SARSA and PPO in Trazzi's game after full training. <a href="/demos/ai-risk/">Open the full page.</a></figcaption>
+  <figcaption>Play Armstrong's camera game with three plans, then watch five trained learners (Q-learning, SARSA, DQN, PPO and GRPO) play it against the exact optimum. Replay Q-learning, SARSA and PPO in Trazzi's game too. <a href="/demos/ai-risk/">Open the full page.</a></figcaption>
 </figure>
 
 ## How it works
