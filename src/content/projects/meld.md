@@ -6,7 +6,7 @@ tags: [ai-agents, developer-tools, open-source]
 draft: false
 ---
 
-<p class="project-links"><strong>Install:</strong> <code>/plugin install meld --marketplace bhi5hmaraj/meld</code> in Claude Code · <strong>Code:</strong> <a href="https://github.com/bhi5hmaraj/meld">bhi5hmaraj/meld</a></p>
+<p class="project-links"><strong>Install:</strong> <code>/plugin install meld --marketplace bhi5hmaraj/meld</code> in Claude Code · <strong>Code:</strong> <a href="https://github.com/bhi5hmaraj/meld">bhi5hmaraj/meld</a> · <strong>Design notes:</strong> <a href="/meld/design/">read online</a> · <a href="/meld/meld-design.pdf">PDF</a></p>
 
 ## What it does
 
@@ -39,6 +39,8 @@ meld is a Claude Code plugin. You give it one request, such as "add a dark theme
 One coding agent works through a request one step at a time, and you wait for and check each step. Most requests have parts that don't depend on each other, so several agents can do them at once, each with a small context. You then review one result with its checks, not every step of every agent, and when the direction is wrong one steer fixes all of them.
 
 meld takes its core idea from [DeLM](https://github.com/Decentralized-LM/delm-agent-plugin) by Yuzhen Mao and Azalia Mirhoseini: a task queue and a shared context, with no planner in charge. The speedup has a limit, though. The parts that must happen in order, such as the last check, set how fast a run can be.
+
+The [design notes](/meld/design/) ([PDF](/meld/meld-design.pdf)) go deeper: DeLM, the task queue and the shared context, the workspaces, how you watch a run, and a local run step by step.
 
 ## Status
 
