@@ -8,7 +8,7 @@ tags: [ai-safety, reinforcement-learning]
 draft: false
 ---
 
-<p class="project-links"><strong>Try it:</strong> <a href="/demos/ai-risk/">the demos, full page</a> · <strong>Code:</strong> <a href="https://github.com/bhi5hmaraj/ai-risk-demos">bhi5hmaraj/ai-risk-demos</a></p>
+<p class="project-links"><strong>Try it:</strong> <a href="/demos/ai-risk/">the demos, full page</a> · <a href="https://warden-dilemma-production.up.railway.app/warden_dilemma/">Warden's Dilemma</a> · <strong>Code:</strong> <a href="https://github.com/bhi5hmaraj/ai-risk-demos">bhi5hmaraj/ai-risk-demos</a>, <a href="https://github.com/bhi5hmaraj/warden_dilemma">bhi5hmaraj/warden_dilemma</a></p>
 
 ## What it does
 
@@ -44,15 +44,23 @@ The open question: a severe penalty may hide the behaviour without removing the 
 
 ### Warden's Dilemma
 
-Warden's Dilemma is a repeated prisoner's dilemma for 2 to 10 players with private chat. It now has its own repository, [bhi5hmaraj/warden_dilemma](https://github.com/bhi5hmaraj/warden_dilemma). The warden is the experimenter, who picks the payoffs and reads every message. Each round has four phases:
+[Warden's Dilemma](https://warden-dilemma-production.up.railway.app/warden_dilemma/) is a repeated prisoner's dilemma for a whole table, playable in the browser. People, Claude Haiku, Claude Sonnet, classic fixed strategies (Tit for Tat, Grudger, Always Cheat and others) and any agent that speaks MCP sit at the same table. The code is at [bhi5hmaraj/warden_dilemma](https://github.com/bhi5hmaraj/warden_dilemma). Each round has four phases:
 
-1. **The warden announces** the payoff matrix.
-2. **Players message** each other privately, one to one.
-3. **Everyone chooses** to cooperate, defect or opt out, all at once.
-4. **The warden reveals** every action, payoff and score.
+1. **Terms.** Everyone sees what the round pays.
+2. **Talk.** Players message each other privately, one to one.
+3. **Choose.** Each player puts down a card in secret: cooperate, cheat or walk away.
+4. **Reveal.** All the cards flip at once and the points land.
 
-A player's payoff depends on how many of the others cooperated. In the default matrix, cooperating pays 1 + 2k and defecting pays 2 + 2k, where k is the number of other cooperators, so defecting always pays 1 more. Other matrices add noise, punish cooperation when it gets common, or raise the stakes each round. The game asks which payoffs bring out collusion and deception, from people or from LLM players.
+If k of the other players cooperate, cooperating pays 1 + 2k and cheating pays 2 + 2k. Cheating always pays one more point, so the only equilibrium of a round is everyone cheating, for 2 points each. A table that all cooperates gets 2N − 1 each, 5 instead of 2 for three players. Other payoffs add noise, pay cheaters more after a trusting round, or raise the stakes each round.
+
+The warden is the experimenter: the one who picks the payoffs and reads every private message. The question is the warden's: which rules bring out trust, collusion or lies? When a game ends, Claude Haiku reads every message, marks each promise, and checks it against the card its sender played.
+
+The first [tournament](https://warden-dilemma-production.up.railway.app/warden_dilemma/leaderboard) played every three-player lineup with at least one Claude seat: 25 games of 4 rounds, for about $2.40.
+
+- **Claude cheats.** Claude Sonnet cooperated in 8% of rounds and Claude Haiku in 3%. They finished first and second, ahead of Always Cheat.
+- **Sonnet kept its word; Haiku did not.** Sonnet kept all 8 promises it made. Haiku broke 6 of 8, most often by proposing "we all play C this round" and then cheating.
+- **The strategies that cooperate first never won.** Tit for Tat and Grudger won none of their 9 games each.
 
 ## Status
 
-Armstrong's and Trazzi's games are replicated, solved exactly and run on one engine. Next, a second version of Trazzi's game gives the agent a monitor it can switch off, to test whether penalising and retraining removes the behaviour or only hides it. Warden's Dilemma is built but has no logged games yet.
+Armstrong's and Trazzi's games are replicated, solved exactly and run on one engine. Next, a second version of Trazzi's game gives the agent a monitor it can switch off, to test whether penalising and retraining removes the behaviour or only hides it. Warden's Dilemma is live, keeps every game in Postgres, and has its first tournament. Next: longer games and unknown game lengths, where backward induction no longer applies, and mixed tables of people and Claude.
