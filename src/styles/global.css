@@ -183,7 +183,7 @@ article {
 .home-links { flex-wrap: wrap; gap: .75rem; }
 .home-theme-toggle { position: fixed; z-index: 2; top: 1.5rem; right: 1.5rem; }
 .sunlight {
-  position: absolute;
+  position: fixed;
   z-index: 0;
   top: 0;
   left: 50%;
