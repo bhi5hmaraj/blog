@@ -534,8 +534,6 @@ html.theme-transition body { transition: background-color 1.4s var(--theme-ease)
   .project-grid { grid-template-columns: 1fr; }
   article, .page { padding-block: 3rem 6rem; }
   .portrait { float: none; width: min(14rem, 70vw); margin: 2rem auto; }
-  .climbing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
-  .climbing-grid figcaption { font-size: .72rem; }
 }
 
 .pipeline { margin: 2rem 0; }
