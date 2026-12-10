@@ -457,10 +457,6 @@ figcaption { margin-top: .5rem; color: var(--muted); font-size: .84rem; line-hei
 
 .portrait { float: right; width: 14rem; margin: 0 0 1.5rem 2rem; }
 .portrait figcaption { text-align: center; }
-.climbing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-block: 2.5rem; }
-.climbing-grid figure { display: flex; flex-direction: column; margin: 0; }
-.climbing-grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.climbing-grid figcaption { order: -1; margin: 0 0 .4rem; text-align: center; font-style: italic; }
 
 html[data-theme="dark"] {
   color-scheme: dark;

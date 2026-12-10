@@ -44,15 +44,3 @@ I’m not entirely sure, which is part of the point. It is a random walk through
 One recurring thread is human cognition and its pitfalls, in the spirit of *Thinking, Fast and Slow*. That led me toward the rationality community around LessWrong and Slate Star Codex, and later toward ideas from effective altruism. My background means technical posts will also show up whenever some cool topic catches my fancy.
 
 The other broad theme is human flourishing: mental health, mindfulness, physical health, and the small practical systems that make life go better. Check out my [writing archive](/writing/) to know more about this.
-
-## From the old blog
-
-At CMI, my friends and I got interested in indoor rock climbing.
-
-<div class="climbing-grid" aria-label="Indoor rock climbing photographs">
-  <figure><img src="/images/rock-climbing-2.png" alt="Bhishma beginning an indoor climbing route"><figcaption>Veni</figcaption></figure>
-  <figure><img src="/images/rock-climbing-1.png" alt="Bhishma midway through an indoor climbing route"><figcaption>Vidi</figcaption></figure>
-  <figure><img src="/images/rock-climbing-3.png" alt="Bhishma completing an indoor climbing route"><figcaption>Vici</figcaption></figure>
-</div>
-
-The original blog was called *The Curse of Knowledge*, after the bias of assuming that others share your background knowledge. Remembering it is a useful nudge toward clearer communication and decisions.
