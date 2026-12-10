@@ -2,7 +2,9 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import { getPublishedPosts } from "../lib/posts";
+import { getPublishedProjects } from "../lib/projects";
 
+const featuredProjects = (await getPublishedProjects()).filter((project) => project.data.featured && !project.data.draft);
 const latestPosts = (await getPublishedPosts()).filter((post) => !post.data.draft).slice(0, 5);
 const formatDate = (date: Date) =>
   date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
@@ -32,6 +34,22 @@ const formatDate = (date: Date) =>
       <a href="/resources">resources</a>
     </nav>
 
+    {featuredProjects.length > 0 && (
+      <section class="featured" aria-labelledby="featured-heading">
+        <h2 id="featured-heading">Featured</h2>
+        {featuredProjects.map((project) => (
+          <article class="featured-card">
+            <h3><a href={`/projects/${project.id}/`}>{project.data.title}</a></h3>
+            <p>{project.data.description}</p>
+            <p class="featured-links">
+              {project.data.demo && <><a href={project.data.demo}>try the demos</a><span aria-hidden="true"> · </span></>}
+              <a href={`/projects/${project.id}/`}>read about it</a>
+            </p>
+          </article>
+        ))}
+      </section>
+    )}
+
     <section class="whats-new" aria-labelledby="whats-new-heading">
       <h2 id="whats-new-heading">What's new</h2>
       <ul class="latest-posts" role="list">
@@ -47,7 +65,12 @@ const formatDate = (date: Date) =>
 </BaseLayout>
 
 <style>
-  .whats-new h2 { margin: 3rem 0 1rem; font-size: 1.35rem; }
+  .whats-new h2, .featured h2 { margin: 3rem 0 1rem; font-size: 1.35rem; }
+  .featured-card { padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 10px; }
+  .featured-card + .featured-card { margin-top: .75rem; }
+  .featured-card h3 { margin: 0 0 .35rem; font-size: 1.1rem; }
+  .featured-card p { margin: 0 0 .5rem; }
+  .featured-links { margin: 0; font-size: .9rem; }
   .latest-posts { margin: 0; padding: 0; list-style: none; }
   .latest-posts li {
     display: grid;

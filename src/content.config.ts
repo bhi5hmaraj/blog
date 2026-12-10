@@ -19,6 +19,8 @@ const projects = defineCollection({
   loader: glob({ base: "./src/content/projects", pattern: "**/*.{md,mdx}" }),
   schema: schema.extend({
     status: z.enum(["live", "archived"]).default("live"),
+    featured: z.boolean().default(false),
+    demo: z.string().optional(),
   }),
 });
 

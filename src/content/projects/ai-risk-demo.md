@@ -1,6 +1,8 @@
 ---
 title: AI risk demos
-description: Shows when small AI agents learn to hide from oversight or turn on their overseer.
+description: Small games that show when an AI agent learns to hide from its overseer or turn on it, and where DeepMind's proposed fix, MONA, breaks.
+featured: true
+demo: /demos/ai-risk/
 date: 2025-08-02
 tags: [ai-safety, reinforcement-learning]
 draft: false
@@ -16,7 +18,7 @@ These demos ask one question: which incentives make an AI agent hide what it doe
 
 <figure class="project-embed">
   <iframe src="/demos/ai-risk/" title="Interactive demos: Armstrong's camera and Trazzi's treacherous turn" loading="lazy"></iframe>
-  <figcaption>Play Armstrong's toy model of the control problem, compute the price of corrigibility on any board, and watch five trained learners hide the hole from the camera. Then watch learners make Trazzi's treacherous turn once they get the bow. <a href="/demos/ai-risk/">Open the full page.</a></figcaption>
+  <figcaption>Play Armstrong's toy model of the control problem, compute the price of corrigibility on any board, and watch five trained learners hide the hole from the camera. See where MONA, DeepMind's proposed fix, stops the hiding and where it breaks. Then watch learners make Trazzi's treacherous turn once they get the bow. <a href="/demos/ai-risk/">Open the full page.</a></figcaption>
 </figure>
 
 ## How it works
