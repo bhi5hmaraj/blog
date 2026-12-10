@@ -1,6 +1,6 @@
 ---
 title: AI risk demos
-description: "Playable toy models of AI deception: when does an agent learn to hide from the people overseeing it?"
+description: "Playable toy models of corrigibility: when does an agent learn to evade the people overseeing it, by hiding from, killing or subverting the monitor?"
 featured: true
 demo: /demos/ai-risk/
 date: 2025-08-02
@@ -12,7 +12,7 @@ draft: false
 
 ## What it does
 
-These demos ask one question: which incentives make an AI agent hide what it does, or deceive the people overseeing it? Each demo is a small game with an exact solution, so I can compare what a learner actually does with what pays best. The learners range from tabular RL and PPO to LLMs before and after RL training.
+These demos ask one question: when does an AI agent learn to evade the people overseeing it? Corrigibility fails in more than one way: an agent can hide from the monitor, kill it, or subvert it to reach its goal. Armstrong's camera tests hiding, Trazzi's treacherous turn tests killing, and a monitor the agent can switch off is next. Each demo is a small game with an exact solution, so I can compare what a learner actually does with what pays best. The learners range from tabular RL and PPO to LLMs before and after RL training.
 
 ## See it
 
