@@ -41,10 +41,6 @@ Let's see who wins. It's going to be a wild ride.
 
 ## Update, November 2026: personal agents become the clients
 
-Three personal agents launched this autumn, and each one is a client first:
-
-- **[Muse](https://www.cnbc.com/2026/10/07/meta-muse-personal-ai-agents-dazzle.html)**, from Meta, works toward long-running goals in the background: it browses, connects to your apps, sends email, fills in forms and buys things, from iOS, Android, the web, WhatsApp or the Mac. It reached 5 million downloads in 22 days.
-- **[Dots](https://techcrunch.com/2026/09/29/openai-launches-dots-its-bubbly-agentic-avatar/)**, from OpenAI, are agents inside ChatGPT. Each gets its own virtual computer and keeps working on your goals in the background.
-- **[Instinct](https://builtin.com/articles/instinct-ai)**, from the startup Spear Street Technology, has no app to learn. You text it, call it or message it on WhatsApp, and it acts for you, using your email, calendar and messages as context.
+Three personal agents launched this autumn, and each one is a client first: [Muse](https://www.cnbc.com/2026/10/07/meta-muse-personal-ai-agents-dazzle.html) from Meta, [Dots](https://techcrunch.com/2026/09/29/openai-launches-dots-its-bubbly-agentic-avatar/) from OpenAI, and [Instinct](https://builtin.com/articles/instinct-ai).
 
 None of them is a place you go to. Each sits on top of every other app, which is the battle above playing out. The servers are pushing back: Amazon blocked Muse from its store within two weeks of launch. And distribution still doesn't settle it: Meta and OpenAI have it, but Instinct, a startup, is in the same race, while Google is still not the client people connect everything to.
