@@ -44,7 +44,7 @@ The open question: a severe penalty may hide the behaviour without removing the 
 
 ### Warden's Dilemma
 
-Warden's Dilemma is a repeated prisoner's dilemma for 2 to 10 players with private chat. The warden is the experimenter, who picks the payoffs and reads every message. Each round has four phases:
+Warden's Dilemma is a repeated prisoner's dilemma for 2 to 10 players with private chat. It now has its own repository, [bhi5hmaraj/warden_dilemma](https://github.com/bhi5hmaraj/warden_dilemma). The warden is the experimenter, who picks the payoffs and reads every message. Each round has four phases:
 
 1. **The warden announces** the payoff matrix.
 2. **Players message** each other privately, one to one.
