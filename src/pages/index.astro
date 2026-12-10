@@ -42,7 +42,7 @@ const formatDate = (date: Date) =>
             <h3><a href={`/projects/${project.id}/`}>{project.data.title}</a></h3>
             <p>{project.data.description}</p>
             <p class="featured-links">
-              {project.data.demo && <><a href={project.data.demo}>try the demos</a><span aria-hidden="true"> · </span></>}
+              {project.data.demo && <><a href={project.data.demo}>try it</a><span aria-hidden="true"> · </span></>}
               <a href={`/projects/${project.id}/`}>read about it</a>
             </p>
           </article>
