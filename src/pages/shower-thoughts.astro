@@ -1,0 +1,16 @@
+---
+import PostList from "../components/PostList.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPublishedPosts } from "../lib/posts";
+
+// A shower thought is any published post tagged "shower-thoughts".
+const posts = (await getPublishedPosts()).filter((post) => post.data.tags.includes("shower-thoughts"));
+---
+
+<BaseLayout title="Shower thoughts" description="Rough idea sketches by Bhishma Raj.">
+  <section class="page listing">
+    <h1>Shower thoughts</h1>
+    <p class="page-intro">Rough idea sketches: half-formed, written fast, probably wrong in places.</p>
+    {posts.length ? <PostList posts={posts} /> : <p>Nothing yet.</p>}
+  </section>
+</BaseLayout>
