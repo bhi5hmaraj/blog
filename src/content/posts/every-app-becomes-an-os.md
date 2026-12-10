@@ -42,6 +42,22 @@ The hard part is state, which the agent and the user have to share and keep in s
 
 How do an agent and a user co-create state when each wants to store and change it differently? That is a big source of misalignment in these apps. And once an app has many features, its state is a mess: your preferences are scattered across all of them. The agent should not have to call some tool to work out what its user wants. It should be able to grep one file system that has everything.
 
+## Compos already shares one state between agents and users
+
+[Compos](https://github.com/svs/compos), by svs, is the closest thing I have seen to this. It calls itself "the hackable harness for power users", and it is built like Emacs:
+
+- **Everything is a buffer.** Files, mail, issues, feeds and chats all become buffers, and the same commands and the same agents work on all of them. There is one state, not one per feature.
+- **Keys, menus and agents call the same commands.** Each command declares what it can do (read, write, destroy, spend), and permissions read that, so the agent gets no special back door.
+- **Agents write programs, not chains of tool calls.** An agent loads its context and then changes buffers with a small Scheme program, which the editor evaluates.
+- **Every edit records who made it**: the user, the agent or a process.
+- **The system is live.** Redefine a function and every later call uses it; the agent can read the source of what is running.
+
+The developer builds a small core, and everything else is user space that either the user or the agent can reshape while it runs. That is the kernel and user space I am after.
+
+## Lisp shows why this works
+
+Compos sent me back to SICP and to Lisps. The ideas it leans on are old ones: code is data, so the system can read, inspect and rewrite its own programs; names are looked up when they are called, so changing one function changes the running system; and evaluating code is the whole interface. Emacs and the Lisp machines worked like this decades ago, for one person at a keyboard. Agents make it worth revisiting, because an agent is exactly the kind of user who wants to read and rewrite the whole system rather than click through it.
+
 ## Developers stand between agents and users
 
 Agents are capable enough. We developers, with our app designs, are the bottleneck between the agent and the user. The more we get out of the way and the more room we give the agents, the better.
