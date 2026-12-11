@@ -27,9 +27,9 @@ I’m also interested in [tools for strategic awareness](https://www.forethought
   <figcaption>Somewhere in Japan, 2023.</figcaption>
 </figure>
 
-I was born and brought up in Madurai, Tamil Nadu. I studied computer science at Shiv Nadar University, where competitive programming drove my interest in algorithms and data structures. That eventually led me to a master’s in theoretical computer science at [Chennai Mathematical Institute](https://www.cmi.ac.in/).
+I studied computer science at Shiv Nadar University, where competitive programming drove my interest in algorithms and data structures. That eventually led me to a master’s in theoretical computer science at [Chennai Mathematical Institute](https://www.cmi.ac.in/).
 
-Academia turned out not to be my cup of tea. I wanted to work on things that affected people more directly, so I joined Google in Hyderabad as a software engineer. In 2024 I moved to Bengaluru to work with the Gemini for Docs team on LLM-based features such as Help me write and Refine.
+Academia turned out not to be my cup of tea. I wanted to work on things that affected people more directly, so I joined Google in Hyderabad as a software engineer. In 2024 I moved to Bengaluru to work with the Gemini for Docs team on LLM-based features such as Help me write and Refine. I hail from Madurai, Tamil Nadu, but live in Bengaluru now.
 
 ## What I’m interested in
 
