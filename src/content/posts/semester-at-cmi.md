@@ -2,7 +2,7 @@
 title: "Semester at CMI"
 date: 2019-11-21
 tags: [cmi, education, handwritten]
-draft: true
+draft: false
 ---
 
 # Semester at CMI

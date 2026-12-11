@@ -2,7 +2,7 @@
 title: "Things I wish I had known earlier at CMI"
 date: 2019-11-21
 tags: [cmi, education, handwritten]
-draft: true
+draft: false
 ---
 
 1. Start learning linear algebra and probability ASAP
