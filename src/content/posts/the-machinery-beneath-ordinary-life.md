@@ -3,7 +3,7 @@ title: "The machinery beneath ordinary life"
 description: "A short note on appreciating what the body quietly makes possible."
 date: 2024-08-30
 tags: [health, gratitude, quick-takes, ai-assisted]
-draft: true
+draft: false
 ---
 
 I am starting to appreciate the simple things I normally take for granted.
