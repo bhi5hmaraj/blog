@@ -105,6 +105,8 @@ The money is also concentrated. [AISafety.fund](https://aisafety.fund/flows?k-go
   <p class="fsource">Source: <a href="https://aisafety.fund/flows?k-gov=0&k-labs=0&t-gov=0&labcap=0&k-race=0&showintermediaries">AISafety.fund money flows</a>, philanthropy only, read on 11 December 2026. Most of Coefficient Giving's money comes from one donor, Dustin Moskovitz ($2.33B).</p>
 </figure>
 
+So I was surprised to learn that some well-regarded nonprofits don't take Coefficient Giving's money at all. The [AI Futures Project](https://ai-futures.org/), the team behind AI 2027, is one: it is near-universally respected in the field and is funded by other donors. The [Center for AI Safety](https://x.com/CAIS/status/2034389842076025164) says it hasn't taken Coefficient Giving money for years. If you give to AI safety and want to spread the agenda beyond one funder, groups like these are where your money counts most. Coefficient Giving says as much itself: [AI safety and security need more funders](https://coefficientgiving.org/research/ai-safety-and-security-need-more-funders/).
+
 The same people often fund both sides. Several of the largest safety donors also put money into the labs building the systems:
 
 <div class="overlap-table">
