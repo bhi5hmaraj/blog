@@ -11,13 +11,14 @@ for (const it of items) {
   if (!months.has(key)) months.set(key, []);
   months.get(key)!.push(it);
 }
+const span = (iso: string) => new Date(iso).toLocaleString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
 ---
 
 <BaseLayout title="AI progress tracker" description="What I've been reading on AI safety and AI progress, newest first.">
   <article class="page tracker">
     <h1>AI progress tracker</h1>
-    <p class="note">{items.length} links, April 2025 to October 2026. Summaries drafted by Claude from each link's title and preview.</p>
+    <p class="note">{items.length} links, {span(items[items.length - 1].iso)} to {span(items[0].iso)}. Summaries drafted by Claude from each link's title and preview.</p>
 
     <div class="filters" role="group" aria-label="Filter by topic">
       <button class="on" data-cat="all">All</button>

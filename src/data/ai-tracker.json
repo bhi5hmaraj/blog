@@ -3420,6 +3420,16 @@
   "iso": "2025-05-04"
  },
  {
+  "date": "2 May 2025",
+  "url": "https://intelligence.org/wp-content/uploads/2025/05/AI-Governance-to-Avoid-Extinction.pdf",
+  "source": "",
+  "title": "AI Governance to Avoid Extinction (MIRI)",
+  "category": "Governance & power",
+  "summary": "A PDF hosted by the Machine Intelligence Research Institute, titled \"AI Governance to Avoid Extinction.\"",
+  "relevance": "It comes from a safety research group and concerns how governance could reduce extinction risk from AI.",
+  "iso": "2025-05-02"
+ },
+ {
   "date": "30 April 2025",
   "url": "https://github.com/huggingface/evaluation-guidebook",
   "source": "GitHub",
@@ -3440,6 +3450,16 @@
   "iso": "2025-04-30"
  },
  {
+  "date": "30 April 2025",
+  "url": "https://github.com/deepseek-ai/DeepSeek-Prover-V2",
+  "source": "",
+  "title": "DeepSeek-Prover-V2 (GitHub)",
+  "category": "Capabilities & progress",
+  "summary": "This is the GitHub repository for DeepSeek-Prover-V2, a project from deepseek-ai.",
+  "relevance": "It is a release from a major AI lab and shows where model capabilities are heading.",
+  "iso": "2025-04-30"
+ },
+ {
   "date": "29 April 2025",
   "url": "https://arxiv.org/abs/2305.19234",
   "source": "arXiv.org",
@@ -3447,6 +3467,26 @@
   "category": "Capabilities & progress",
   "summary": "An arXiv paper on grammar prompting, a way to help large language models generate strings in highly structured languages.",
   "relevance": "It is research on extending what LLMs can do beyond ordinary natural-language tasks.",
+  "iso": "2025-04-29"
+ },
+ {
+  "date": "29 April 2025",
+  "url": "https://reddit.com/r/singularity/s/Fmzk6Kk5BA",
+  "source": "",
+  "title": "New data seems consistent with AI 2027's superexponential prediction (r/singularity)",
+  "category": "Forecasting & timelines",
+  "summary": "A Reddit post in r/singularity says new data seems to be consistent with the superexponential prediction in AI 2027.",
+  "relevance": "It bears on how fast AI progress may go, which shapes timelines and how urgent safety work is.",
+  "iso": "2025-04-29"
+ },
+ {
+  "date": "29 April 2025",
+  "url": "https://theaidigest.org/",
+  "source": "",
+  "title": "AI Digest",
+  "category": "Capabilities & progress",
+  "summary": "AI Digest is a site with interactive explainers on AI capabilities and their effects.",
+  "relevance": "It helps readers see what current AI systems can do and what that may mean.",
   "iso": "2025-04-29"
  },
  {
@@ -3487,6 +3527,26 @@
   "category": "Capabilities & progress",
   "summary": "A Kaggle whitepaper titled Agents Companion.",
   "relevance": "It is a resource on AI agents, a main area of current capability work.",
+  "iso": "2025-04-28"
+ },
+ {
+  "date": "28 April 2025",
+  "url": "https://aria.org.uk/opportunity-spaces/mathematics-for-safe-ai/safeguarded-ai/technical-areas",
+  "source": "",
+  "title": "Safeguarded AI | ARIA",
+  "category": "Safety & alignment",
+  "summary": "ARIA's Safeguarded AI programme, backed by £59m, aims to develop safety standards for transformational AI.",
+  "relevance": "It is a funded effort to build technical safety standards.",
+  "iso": "2025-04-28"
+ },
+ {
+  "date": "28 April 2025",
+  "url": "https://blog.ai-futures.org/",
+  "source": "",
+  "title": "AI Futures Project (Daniel Kokotajlo's Substack)",
+  "category": "Forecasting & timelines",
+  "summary": "A Substack by Daniel Kokotajlo's AI Futures Project, about preparing for a world with AGI.",
+  "relevance": "It is a source of AGI forecasting and scenario work.",
   "iso": "2025-04-28"
  },
  {
@@ -3600,6 +3660,36 @@
   "iso": "2025-04-19"
  },
  {
+  "date": "19 April 2025",
+  "url": "https://fortune.com/2025/02/13/uk-ai-security-institute-safety-anthropic-trump-vance",
+  "source": "",
+  "title": "The U.K. isn't so worried about AI safety anymore",
+  "category": "Governance & power",
+  "summary": "Fortune reports that the British AI Safety Institute was recast as the AI Security Institute, which no longer watches societal risks or AI running amok.",
+  "relevance": "It shows a government shifting focus away from safety toward security.",
+  "iso": "2025-04-19"
+ },
+ {
+  "date": "19 April 2025",
+  "url": "https://elysee.fr/en/emmanuel-macron/2025/02/11/statement-on-inclusive-and-sustainable-artificial-intelligence-for-people-and-the-planet",
+  "source": "",
+  "title": "Statement on Inclusive and Sustainable Artificial Intelligence for People and the Planet",
+  "category": "Governance & power",
+  "summary": "The Élysée statement from the Paris AI Action Summit, which the author doubts is serious given that the U.K. and U.S. declined to sign.",
+  "relevance": "It shows the state of international AI governance.",
+  "iso": "2025-04-19"
+ },
+ {
+  "date": "18 April 2025",
+  "url": "https://alignmentforum.org/posts/a6FKqvdf6XjFpvKEb/gradual-disempowerment-shell-games-and-flinches",
+  "source": "",
+  "title": "Gradual Disempowerment, Shell Games and Flinches",
+  "category": "Safety & alignment",
+  "summary": "An Alignment Forum post reflecting on conversations about the risks described in the Gradual Disempowerment paper.",
+  "relevance": "It discusses how AI could erode human influence over society.",
+  "iso": "2025-04-18"
+ },
+ {
   "date": "17 April 2025",
   "url": "https://x.com/RichardSSutton/status/1910773129661776370",
   "source": "X (formerly Twitter)",
@@ -3607,6 +3697,26 @@
   "category": "Capabilities & progress",
   "summary": "Richard Sutton says the short paper \"Welcome to the Era of Experience\" was just released and will become a chapter in the book \"Designing an Intelligence\".",
   "relevance": "It points to a new paper by a leading reinforcement learning researcher on the future direction of AI.",
+  "iso": "2025-04-17"
+ },
+ {
+  "date": "17 April 2025",
+  "url": "https://forethought.org/research/ai-enabled-coups-how-a-small-group-could-use-ai-to-seize-power",
+  "source": "",
+  "title": "AI-Enabled Coups: How a Small Group Could Use AI to Seize Power",
+  "category": "Governance & power",
+  "summary": "Forethought discusses the possibility of AI-enabled coups and suggests steps to reduce the risk.",
+  "relevance": "The author finds this scenario very likely, and it concerns power concentration.",
+  "iso": "2025-04-17"
+ },
+ {
+  "date": "17 April 2025",
+  "url": "https://x.com/AnthropicAI/status/1900217234825634236",
+  "source": "",
+  "title": "Anthropic: Auditing Language Models for Hidden Objectives",
+  "category": "Safety & alignment",
+  "summary": "Anthropic trained a model with a hidden misaligned objective and tested whether researchers could find the objective without being told.",
+  "relevance": "It tests methods for detecting hidden misalignment in models.",
   "iso": "2025-04-17"
  },
  {
@@ -3628,6 +3738,36 @@
   "summary": "Tom Davidson argues that advanced AI could let a very small group seize power, and contrasts this with how past technological revolutions shifted the balance of power.",
   "relevance": "It raises the risk of AI concentrating power and what that could mean for democracy.",
   "iso": "2025-04-16"
+ },
+ {
+  "date": "14 April 2025",
+  "url": "https://epoch.ai/gate",
+  "source": "",
+  "title": "GATE Model Playground",
+  "category": "Economics & work",
+  "summary": "Epoch AI's interactive model lets users adjust compute scaling, automation and investment to see how AI could transform the global economy.",
+  "relevance": "It lets readers explore economic scenarios of advanced AI.",
+  "iso": "2025-04-14"
+ },
+ {
+  "date": "14 April 2025",
+  "url": "https://x.com/_lewtun/status/1911793153931100180",
+  "source": "",
+  "title": "Lewis Tunstall on Kimina-Prover and Lean",
+  "category": "Capabilities & progress",
+  "summary": "Lewis Tunstall says Kimina-Prover, at 7B parameters, beats Gemini 2.5 Pro and o3-mini on Olympiad-level math, and sees RL with tool use as a blueprint for code agents.",
+  "relevance": "It points to progress in formal math and tool-using reinforcement learning.",
+  "iso": "2025-04-14"
+ },
+ {
+  "date": "11 April 2025",
+  "url": "https://reddit.com/r/SesameAI/s/Ryt5DPUZv3",
+  "source": "",
+  "title": "Sesame AI + Clone Robotics Protoclone (Reddit post)",
+  "category": "Capabilities & progress",
+  "summary": "A post in the SesameAI community pairs Sesame with Clone Robotics' Protoclone, described as the most anatomically accurate android in the world.",
+  "relevance": "It touches on AI voice models and humanoid robotics.",
+  "iso": "2025-04-11"
  },
  {
   "date": "8 April 2025",
@@ -4278,5 +4418,745 @@
   "summary": "A Dartmouth news item reports that the first trial of a therapy chatbot yielded mental health benefits.",
   "relevance": "It is an early example of AI being used in mental health care, which bears on its social effects.",
   "iso": "2025-04-03"
+ },
+ {
+  "date": "3 April 2025",
+  "url": "https://arxiv.org/abs/2503.22708",
+  "source": "",
+  "title": "CodeScientist: End-to-End Semi-Automated Scientific Discovery",
+  "category": "Capabilities & progress",
+  "summary": "The paper describes a system for semi-automated scientific discovery of software artifacts, aimed at limits in current autonomous discovery systems.",
+  "relevance": "It is research on AI automating scientific and ML research.",
+  "iso": "2025-04-03"
+ },
+ {
+  "date": "30 March 2025",
+  "url": "https://youtube.com/@epoch_ai_research?feature=shared",
+  "source": "",
+  "title": "Epoch AI (YouTube channel)",
+  "category": "Forecasting & timelines",
+  "summary": "The YouTube channel of Epoch AI, a research institute that investigates the trajectory of AI and its effects on the economy and society.",
+  "relevance": "Epoch's work grounds discussion of AI trends and forecasts in data.",
+  "iso": "2025-03-30"
+ },
+ {
+  "date": "26 March 2025",
+  "url": "https://github.com/CalebMaresca/tai-capital-race",
+  "source": "",
+  "title": "Racing for the Future: Capital Accumulation Before Transformative AI (GitHub repository)",
+  "category": "Economics & work",
+  "summary": "This is the code repository for a paper titled \"Racing for the Future: Capital Accumulation Before Transformative AI\".",
+  "relevance": "It relates to the economics of how actors might prepare for transformative AI.",
+  "iso": "2025-03-26"
+ },
+ {
+  "date": "25 March 2025",
+  "url": "https://bloomberg.com/news/articles/2025-03-18/openai-s-first-stargate-site-to-hold-up-to-400-000-nvidia-chips",
+  "source": "",
+  "title": "OpenAI's First Stargate Site to Hold Up to 400,000 Nvidia Chips",
+  "category": "Capabilities & progress",
+  "summary": "Bloomberg reports that the first data center for OpenAI's $100 billion Stargate venture could hold up to 400,000 Nvidia chips, making it one of the largest known AI clusters.",
+  "relevance": "It shows the scale of compute investment behind frontier AI.",
+  "iso": "2025-03-25"
+ },
+ {
+  "date": "8 March 2025",
+  "url": "https://research.google/blog/chain-of-agents-large-language-models-collaborating-on-long-context-tasks",
+  "source": "",
+  "title": "Chain of Agents: Large language models collaborating on long-context tasks",
+  "category": "Capabilities & progress",
+  "summary": "Google Research proposes Chain-of-Agents, a training-free framework in which LLMs collaborate on long-context tasks and outperform RAG and long-context LLMs.",
+  "relevance": "It is research on multi-agent LLM systems.",
+  "iso": "2025-03-08"
+ },
+ {
+  "date": "7 March 2025",
+  "url": "https://techcrunch.com/2025/03/05/openai-reportedly-plans-to-charge-up-to-20000-a-month-for-specialized-ai-agents",
+  "source": "",
+  "title": "OpenAI reportedly plans to charge up to $20,000 a month for specialized AI agents",
+  "category": "Economics & work",
+  "summary": "TechCrunch reports, citing The Information, that OpenAI may charge up to $20,000 per month for specialized AI agents.",
+  "relevance": "The price level suggests how much work OpenAI expects agents to replace.",
+  "iso": "2025-03-07"
+ },
+ {
+  "date": "6 March 2025",
+  "url": "https://research.google/blog/accelerating-scientific-breakthroughs-with-an-ai-co-scientist",
+  "source": "",
+  "title": "Accelerating scientific breakthroughs with an AI co-scientist",
+  "category": "Capabilities & progress",
+  "summary": "Google introduces an AI co-scientist, a multi-agent system built on Gemini 2.0 to help scientists generate hypotheses and research proposals.",
+  "relevance": "The author warns that automating scientific R&D is not a good thing, since it could speed up AI progress.",
+  "iso": "2025-03-06"
+ },
+ {
+  "date": "23 February 2025",
+  "url": "https://arxiv.org/abs/2502.11264",
+  "source": "",
+  "title": "Strategic Wealth Accumulation Under Transformative AI Expectations",
+  "category": "Economics & work",
+  "summary": "The paper analyzes how expectations of transformative AI affect current economic behavior, through automation redirecting labor income from workers to those who own capital.",
+  "relevance": "It models how anticipating powerful AI could change economic behavior and inequality.",
+  "iso": "2025-02-23"
+ },
+ {
+  "date": "19 February 2025",
+  "url": "https://arxiv.org/abs/2502.12115",
+  "source": "",
+  "title": "SWE-Lancer: Can Frontier LLMs Earn $1 Million from Real-World Freelance Software Engineering?",
+  "category": "Economics & work",
+  "summary": "SWE-Lancer is a benchmark of over 1,400 freelance software engineering tasks from Upwork, worth $1 million in real-world payouts.",
+  "relevance": "It ties model performance to real economic value in software work.",
+  "iso": "2025-02-19"
+ },
+ {
+  "date": "19 February 2025",
+  "url": "https://arxiv.org/abs/2502.13130",
+  "source": "",
+  "title": "Magma: A Foundation Model for Multimodal AI Agents",
+  "category": "Capabilities & progress",
+  "summary": "The paper presents Magma, a foundation model for multimodal agentic tasks in digital and physical worlds, extending vision-language models.",
+  "relevance": "It is a step in building general-purpose AI agents.",
+  "iso": "2025-02-19"
+ },
+ {
+  "date": "14 February 2025",
+  "url": "https://arxiv.org/abs/2502.06773",
+  "source": "",
+  "title": "On the Emergence of Thinking in LLMs I: Searching for the Right Intuition",
+  "category": "Capabilities & progress",
+  "summary": "The paper looks at how LLMs become large reasoning models that spend extra time and compute on reasoning during inference.",
+  "relevance": "It studies the shift toward reasoning models that drives recent capability gains.",
+  "iso": "2025-02-14"
+ },
+ {
+  "date": "13 February 2025",
+  "url": "https://arxiv.org/abs/2502.06807",
+  "source": "",
+  "title": "Competitive Programming with Large Reasoning Models",
+  "category": "Capabilities & progress",
+  "summary": "The paper shows that reinforcement learning on large language models significantly boosts performance on complex coding and reasoning tasks, and the author's note says it reached IOI gold.",
+  "relevance": "It shows how fast reasoning models are improving at hard programming tasks.",
+  "iso": "2025-02-13"
+ },
+ {
+  "date": "13 February 2025",
+  "url": "https://arxiv.org/abs/2502.01612",
+  "source": "",
+  "title": "Self-Improving Transformers Overcome Easy-to-Hard and Length Generalization Challenges",
+  "category": "Capabilities & progress",
+  "summary": "The paper presents a self-improvement approach meant to help language models handle complex problems and lengths beyond their training distribution.",
+  "relevance": "It is research on models improving their own generalization.",
+  "iso": "2025-02-13"
+ },
+ {
+  "date": "9 February 2025",
+  "url": "https://arxiv.org/abs/2501.17161",
+  "source": "",
+  "title": "SFT Memorizes, RL Generalizes: A Comparative Study of Foundation Model Post-Training",
+  "category": "Capabilities & progress",
+  "summary": "The paper compares supervised fine-tuning and reinforcement learning, and finds RL with outcome-based rewards generalizes across text and visual variants while SFT tends to memorize training data.",
+  "relevance": "It bears on how post-training methods shape what models can do outside their training distribution.",
+  "iso": "2025-02-09"
+ },
+ {
+  "date": "7 February 2025",
+  "url": "https://arxiv.org/pdf/2502.03544",
+  "source": "",
+  "title": "AI system solves 84% of IMO geometry problems (arXiv 2502.03544)",
+  "category": "Capabilities & progress",
+  "summary": "The author's note says the paper's system solved 84% of IMO geometry problems, above the average gold medalist.",
+  "relevance": "It marks progress in AI mathematical reasoning at olympiad level.",
+  "iso": "2025-02-07"
+ },
+ {
+  "date": "6 February 2025",
+  "url": "https://wired.com/story/google-responsible-ai-principles",
+  "source": "",
+  "title": "Google Lifts a Ban on Using Its AI for Weapons and Surveillance",
+  "category": "Governance & power",
+  "summary": "Wired reports that Google is overhauling its 2018 principles, which barred its AI from sensitive uses, weeks into Trump's second term.",
+  "relevance": "The author sees it as part of an arms race to the bottom on AI safeguards.",
+  "iso": "2025-02-06"
+ },
+ {
+  "date": "4 February 2025",
+  "url": "https://aipolicyperspectives.com/p/an-agents-economy?triedRedirect=true",
+  "source": "",
+  "title": "An agents economy",
+  "category": "Economics & work",
+  "summary": "An AI Policy Perspectives article asking how quickly increasingly powerful AI agents might be integrated into the workforce.",
+  "relevance": "It looks at how AI agents could affect work and the economy.",
+  "iso": "2025-02-04"
+ },
+ {
+  "date": "4 February 2025",
+  "url": "https://theguardian.com/technology/2025/jan/29/what-international-ai-safety-report-says-jobs-climate-cyberwar-deepfakes-extinction",
+  "source": "",
+  "title": "What the International AI Safety report says on jobs, climate, cyberwar and more",
+  "category": "Safety & alignment",
+  "summary": "The Guardian summarizes a wide-ranging report that says AI's impact on work is likely to be profound, while opinion on the risk of human extinction varies.",
+  "relevance": "It gives a broad overview of the risks an international safety report covers.",
+  "iso": "2025-02-04"
+ },
+ {
+  "date": "2 February 2025",
+  "url": "https://x.com/emollick/status/1885874814667133120",
+  "source": "",
+  "title": "Ethan Mollick on AI and human creativity",
+  "category": "Economics & work",
+  "summary": "Mollick quotes a study of a large representative sample in which humans rated GPT-4 ideas as more creative than human ideas, and AI augmentation improved human creativity less than ChatGPT alone.",
+  "relevance": "It gives evidence on how AI compares with people on creative work.",
+  "iso": "2025-02-02"
+ },
+ {
+  "date": "31 January 2025",
+  "url": "https://gradual-disempowerment.ai/",
+  "source": "",
+  "title": "Gradual Disempowerment",
+  "category": "Safety & alignment",
+  "summary": "The project site gradual-disempowerment.ai, with no further description saved.",
+  "relevance": "The name points to the risk of humans gradually losing influence to AI.",
+  "iso": "2025-01-31"
+ },
+ {
+  "date": "31 January 2025",
+  "url": "https://gov.uk/government/publications/international-ai-safety-report-2025",
+  "source": "",
+  "title": "International AI Safety Report 2025",
+  "category": "Safety & alignment",
+  "summary": "A UK government publication page for the International AI Safety Report 2025.",
+  "relevance": "It is an official international report on AI safety.",
+  "iso": "2025-01-31"
+ },
+ {
+  "date": "27 January 2025",
+  "url": "https://frontiermag.net/the-product-lifecycle-of-human-labor",
+  "source": "",
+  "title": "The Product Lifecycle of Human Labor",
+  "category": "Economics & work",
+  "summary": "A Frontier article asking whether humans will become an idle resource.",
+  "relevance": "It raises the question of what advanced AI means for human labor.",
+  "iso": "2025-01-27"
+ },
+ {
+  "date": "26 January 2025",
+  "url": "https://epoch.ai/gradient-updates/agi-could-drive-wages-below-subsistence-level",
+  "source": "",
+  "title": "AGI could drive wages below subsistence level",
+  "category": "Economics & work",
+  "summary": "This Epoch AI Gradient Updates issue explores how AGI could disrupt labor markets and push wages below subsistence levels.",
+  "relevance": "It considers a possible large effect of AGI on workers.",
+  "iso": "2025-01-26"
+ },
+ {
+  "date": "25 January 2025",
+  "url": "https://x.com/jiayi_pirate/status/1882839370505621655",
+  "source": "",
+  "title": "Jiayi Pan: Reproducing DeepSeek R1-Zero in the CountDown game",
+  "category": "Capabilities & progress",
+  "summary": "Pan reports reproducing DeepSeek R1-Zero in the CountDown game, where a 3B base model develops self-verification and search abilities through reinforcement learning.",
+  "relevance": "It suggests reasoning abilities can emerge from reinforcement learning in small models.",
+  "iso": "2025-01-25"
+ },
+ {
+  "date": "22 January 2025",
+  "url": "https://youtu.be/_zuCe07ibFc?feature=shared",
+  "source": "",
+  "title": "Epoch After Hours: AI in 2030, Scaling Bottlenecks, and Explosive Growth",
+  "category": "Forecasting & timelines",
+  "summary": "In the first episode of this podcast, Jaime, Tamay and Ege discuss what AI may look like by 2030, why economists may underestimate explosive growth, and trends like Moore's Law.",
+  "relevance": "It gives forecasts of AI progress and its economic effects.",
+  "iso": "2025-01-22"
+ },
+ {
+  "date": "7 January 2025",
+  "url": "https://search.app/vR2KZ9ttv3KCwNkD7",
+  "source": "",
+  "title": "US government commission pushes Manhattan Project-style AI initiative",
+  "category": "Governance & power",
+  "summary": "A US congressional commission proposed a Manhattan Project-style initiative to fund AI systems as smart or smarter than humans, amid competition with China.",
+  "relevance": "It shows how national competition is shaping AI policy.",
+  "iso": "2025-01-07"
+ },
+ {
+  "date": "30 December 2024",
+  "url": "https://lesswrong.com/posts/KFFaKu27FNugCHFmh/by-default-capital-will-matter-more-than-ever-after-agi",
+  "source": "",
+  "title": "By default, capital will matter more than ever after AGI",
+  "category": "Economics & work",
+  "summary": "A LessWrong essay arguing that capital will matter more after AGI, now part of the larger series The Intelligence Curse.",
+  "relevance": "It bears on how advanced AI could shift economic power.",
+  "iso": "2024-12-30"
+ },
+ {
+  "date": "25 December 2024",
+  "url": "https://arxiv.org/abs/2412.10673",
+  "source": "",
+  "title": "Proposing and solving olympiad geometry with guided tree search",
+  "category": "Capabilities & progress",
+  "summary": "This paper describes AI that proposes and solves mathematics olympiad geometry problems using guided tree search.",
+  "relevance": "It is an example of progress in AI mathematical reasoning.",
+  "iso": "2024-12-25"
+ },
+ {
+  "date": "24 December 2024",
+  "url": "https://search.app/vkaxUab5HBeZ2Tx58",
+  "source": "",
+  "title": "Scaling Scaling Laws with Board Games",
+  "category": "Capabilities & progress",
+  "summary": "This paper notes that the largest machine learning experiments need resources beyond most institutions, and studies scaling laws using board games.",
+  "relevance": "It looks at how to study scaling behaviour at lower cost.",
+  "iso": "2024-12-24"
+ },
+ {
+  "date": "24 December 2024",
+  "url": "https://m.youtube.com/watch?v=qHqv3GvWBTM",
+  "source": "",
+  "title": "ASI Safety via AIXI - Marcus Hutter | AI Safety Forum 2024",
+  "category": "Safety & alignment",
+  "summary": "A keynote talk by Marcus Hutter at the Australian AI Safety Forum 2024 on applying the AIXI framework to the safety of artificial superintelligence.",
+  "relevance": "It links a formal theory of intelligence to superintelligence safety.",
+  "iso": "2024-12-24"
+ },
+ {
+  "date": "23 December 2024",
+  "url": "https://huggingface.co/spaces/HuggingFaceH4/blogpost-scaling-test-time-compute",
+  "source": "",
+  "title": "Scaling test-time compute (Hugging Face blog post)",
+  "category": "Capabilities & progress",
+  "summary": "A Hugging Face Space with a blog post on scaling test-time compute.",
+  "relevance": "Test-time compute is a way to improve model performance.",
+  "iso": "2024-12-23"
+ },
+ {
+  "date": "7 December 2024",
+  "url": "https://arxiv.org/abs/2310.11616",
+  "source": "",
+  "title": "Evidence of interrelated cognitive-like capabilities in large language models",
+  "category": "Capabilities & progress",
+  "summary": "This paper looks at LLMs performing tasks found in human intelligence tests, such as defining words.",
+  "relevance": "It bears on how to measure and understand the general abilities of AI systems.",
+  "iso": "2024-12-07"
+ },
+ {
+  "date": "2 October 2024",
+  "url": "https://princeton-nlp.github.io/USACOBench",
+  "source": "",
+  "title": "USACO: Can Language Models Solve Olympiad Programming?",
+  "category": "Capabilities & progress",
+  "summary": "This benchmark has 307 problems from the USA Computing Olympiad, and the authors find that inference-time methods double zero-shot model performance.",
+  "relevance": "It measures how well language models handle hard programming problems.",
+  "iso": "2024-10-02"
+ },
+ {
+  "date": "28 August 2024",
+  "url": "https://reddit.com/r/mlscaling/s/DTXwzSUE0P",
+  "source": "",
+  "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+  "category": "Capabilities & progress",
+  "summary": "A Reddit post in r/mlscaling discussing the 2024 paper by Snell et al. with this title.",
+  "relevance": "It bears on how to improve model performance through inference-time compute.",
+  "iso": "2024-08-28"
+ },
+ {
+  "date": "21 August 2024",
+  "url": "http://Aisafety.dance",
+  "source": "",
+  "title": "AI Safety site (aisafety.dance)",
+  "category": "Safety & alignment",
+  "summary": "A link to the site aisafety.dance, with no further description saved.",
+  "relevance": "The domain name suggests it is an AI safety resource.",
+  "iso": "2024-08-21"
+ },
+ {
+  "date": "24 July 2024",
+  "url": "https://gist.github.com/yoavg/8b98bbd70eb187cf1852b3485b8cda4f",
+  "source": "",
+  "title": "Grand-master Level Chess without Search",
+  "category": "Capabilities & progress",
+  "summary": "A GitHub Gist titled \"Grand-master Level Chess without Search\".",
+  "relevance": "The title points to chess-playing AI progress without explicit search.",
+  "iso": "2024-07-24"
+ },
+ {
+  "date": "28 June 2024",
+  "url": "https://youtu.be/wTci0CdOPIc?feature=shared",
+  "source": "",
+  "title": "The economy and national security after AGI | Carl Shulman",
+  "category": "Economics & work",
+  "summary": "A video in which Carl Shulman considers what would happen if AI matched the human brain's 20-watt efficiency and could do the work of top human professionals.",
+  "relevance": "It explores how advanced AI could change the economy and national security.",
+  "iso": "2024-06-28"
+ },
+ {
+  "date": "10 January 2024",
+  "url": "https://x.com/raphaelmilliere/status/1744704392534847693?s=20",
+  "source": "",
+  "title": "Raphaël Millière on a philosophical introduction to language models",
+  "category": "Capabilities & progress",
+  "summary": "Millière announces the preprint of Part I of a two-part philosophical introduction to language models, co-authored with Cameron Buckner, offering a primer and a survey of their relevance to classic philosophical issues.",
+  "relevance": "It helps frame debates about what language models can do and understand.",
+  "iso": "2024-01-10"
+ },
+ {
+  "date": "28 December 2023",
+  "url": "https://arxiv.org/abs/2312.11671",
+  "source": "",
+  "title": "Evaluating Language-Model Agents on Realistic Autonomous Tasks",
+  "category": "Safety & alignment",
+  "summary": "This report explores whether language model agents can acquire resources, copy themselves and adapt to novel challenges.",
+  "relevance": "It tests for autonomous capabilities that matter for AI risk evaluation.",
+  "iso": "2023-12-28"
+ },
+ {
+  "date": "18 December 2023",
+  "url": "https://deepmind.google/discover/blog/funsearch-making-new-discoveries-in-mathematical-sciences-using-large-language-models",
+  "source": "",
+  "title": "FunSearch: New mathematical discoveries with large language models",
+  "category": "Capabilities & progress",
+  "summary": "DeepMind presents FunSearch, which pairs a pre-trained LLM that writes code with an automated evaluator to find new solutions in mathematics and computer science.",
+  "relevance": "It shows language models contributing to new discoveries.",
+  "iso": "2023-12-18"
+ },
+ {
+  "date": "9 December 2023",
+  "url": "https://lmrl-gym.github.io/",
+  "source": "",
+  "title": "LMRL Gym: Benchmarks for Multi-Turn Reinforcement Learning with Language Models",
+  "category": "Capabilities & progress",
+  "summary": "A project page for benchmarks aimed at developing reinforcement learning algorithms for language models in multi-turn tasks.",
+  "relevance": "Benchmarks like this help measure progress in training language-model agents.",
+  "iso": "2023-12-09"
+ },
+ {
+  "date": "17 November 2023",
+  "url": "https://arstechnica.com/information-technology/2023/11/ai-powered-drawing-app-stuns-developers-by-turning-sketches-into-functional-games",
+  "source": "",
+  "title": "\"Make It Real\" AI prototype turns drawings into working software",
+  "category": "Capabilities & progress",
+  "summary": "Ars Technica reports on an AI drawing app prototype that turns sketches into functional software, and developers reacted with surprise.",
+  "relevance": "It is an example of generative AI moving into software creation.",
+  "iso": "2023-11-17"
+ },
+ {
+  "date": "16 November 2023",
+  "url": "https://joecarlsmith.com/2023/11/15/new-report-scheming-ais-will-ais-fake-alignment-during-training-in-order-to-get-power",
+  "source": "",
+  "title": "Scheming AIs: Will AIs fake alignment during training in order to get power?",
+  "category": "Safety & alignment",
+  "summary": "Joe Carlsmith's report examines the probability of the behaviour often called deceptive alignment.",
+  "relevance": "Deceptive alignment is a core risk for training safe advanced AI.",
+  "iso": "2023-11-16"
+ },
+ {
+  "date": "13 November 2023",
+  "url": "https://archive.ph/2023.11.13-055108/https://www.ft.com/content/dd9ba2f6-f509-42f0-8e97-4271c7b84ded",
+  "source": "",
+  "title": "OpenAI chief seeks new Microsoft funds to build 'superintelligence'",
+  "category": "Capabilities & progress",
+  "summary": "A Financial Times article, shown through an archive link, with the headline that OpenAI's chief is seeking new Microsoft funds to build 'superintelligence'.",
+  "relevance": "It points to the money being sought for building more advanced AI.",
+  "iso": "2023-11-13"
+ },
+ {
+  "date": "12 November 2023",
+  "url": "https://nature.com/articles/s41586-023-06647-8",
+  "source": "",
+  "title": "Role play with large language models",
+  "category": "Safety & alignment",
+  "summary": "This Nature paper describes the behaviour of LLM-based dialogue agents, including apparent deception, in terms of role play.",
+  "relevance": "It offers a way to think about deceptive-looking behaviour in language models.",
+  "iso": "2023-11-12"
+ },
+ {
+  "date": "11 November 2023",
+  "url": "https://arxiv.org/abs/2310.02304",
+  "source": "",
+  "title": "Self-Taught Optimizer (STOP): Recursively Self-Improving Code Generation",
+  "category": "Capabilities & progress",
+  "summary": "This paper describes a scaffolding program that calls language models to generate better outputs, and applies the idea recursively to code generation.",
+  "relevance": "Recursive self-improvement in AI systems is a central question for both progress and safety.",
+  "iso": "2023-11-11"
+ },
+ {
+  "date": "10 November 2023",
+  "url": "https://reddit.com/r/mlscaling/s/PIdS6zapQF",
+  "source": "",
+  "title": "Nvidia EOS benchmark: GPT-3 175B trained in 4 minutes",
+  "category": "Capabilities & progress",
+  "summary": "A Reddit post in r/mlscaling on an Nvidia EOS benchmark result with 10,752 H100 GPUs and 42.6 ExaFLOP/s, training GPT-3 175B in 4 minutes.",
+  "relevance": "It shows how fast training compute for large models is growing.",
+  "iso": "2023-11-10"
+ },
+ {
+  "date": "24 September 2023",
+  "url": "https://arxiv.org/abs/2309.09117",
+  "source": "",
+  "title": "Contrastive Decoding Improves Reasoning in Large Language Models",
+  "category": "Capabilities & progress",
+  "summary": "An arXiv paper showing that contrastive decoding, a light training-free text generation method, gives large improvements in reasoning for language models.",
+  "relevance": "It shows that a simple change to how text is generated can improve model reasoning.",
+  "iso": "2023-09-24"
+ },
+ {
+  "date": "22 August 2023",
+  "url": "https://arxiv.org/abs/2308.08708#:~:text=Our%20analysis%20suggests%20that%20no,to%20building%20conscious%20AI%20systems",
+  "source": "",
+  "title": "Consciousness in Artificial Intelligence: Insights from the Science of Consciousness",
+  "category": "Capabilities & progress",
+  "summary": "An arXiv paper applying the science of consciousness to AI systems.",
+  "relevance": "It bears on whether AI systems could be conscious and how to assess that.",
+  "iso": "2023-08-22"
+ },
+ {
+  "date": "18 August 2023",
+  "url": "https://arxiv.org/abs/2305.18654",
+  "source": "",
+  "title": "Faith and Fate: Limits of Transformers on Compositionality",
+  "category": "Capabilities & progress",
+  "summary": "An arXiv paper on the limits of transformers on compositional tasks.",
+  "relevance": "It bears on what current language models can and cannot do.",
+  "iso": "2023-08-18"
+ },
+ {
+  "date": "17 August 2023",
+  "url": "https://simons.berkeley.edu/workshops/large-language-models-transformers/schedule#simons-tabs",
+  "source": "",
+  "title": "Simons Institute workshop: Large Language Models and Transformers",
+  "category": "Capabilities & progress",
+  "summary": "The schedule page for a Simons Institute workshop on large language models and transformers.",
+  "relevance": "It points to academic research on LLMs.",
+  "iso": "2023-08-17"
+ },
+ {
+  "date": "17 August 2023",
+  "url": "https://youtube.com/watch?ab_channel=DwarkeshPatel&v=6yQEA18C-XI",
+  "source": "",
+  "title": "George Hotz vs Eliezer Yudkowsky",
+  "category": "Safety & alignment",
+  "summary": "A video debate in which George Hotz and Eliezer Yudkowsky discuss AI safety, acceleration and related topics.",
+  "relevance": "It presents opposing views on AI risk and how fast to build.",
+  "iso": "2023-08-17"
+ },
+ {
+  "date": "3 August 2023",
+  "url": "https://scottaaronson.blog/?p=7431",
+  "source": "",
+  "title": "\"Will AI Destroy Us?\" Roundtable with Coleman Hughes, Eliezer Yudkowsky, Gary Marcus and Scott Aaronson",
+  "category": "Safety & alignment",
+  "summary": "Scott Aaronson's post on an AI safety roundtable with Coleman Hughes, Eliezer Yudkowsky and Gary Marcus, with a GPT-4-enabled transcript.",
+  "relevance": "It records a debate among people with differing views on AI risk.",
+  "iso": "2023-08-03"
+ },
+ {
+  "date": "19 July 2023",
+  "url": "https://vox.com/future-perfect/23794855/anthropic-ai-openai-claude-2",
+  "source": "",
+  "title": "The $1 billion gamble to ensure AI doesn't destroy humanity",
+  "category": "Safety & alignment",
+  "summary": "A Vox piece on Anthropic, whose founders left OpenAI to build a safety-focused AI company.",
+  "relevance": "It looks at whether a safety-focused lab can work well while competing at the frontier.",
+  "iso": "2023-07-19"
+ },
+ {
+  "date": "24 May 2023",
+  "url": "https://royalsocietypublishing.org/doi/10.1098/rspa.2021.0068",
+  "source": "",
+  "title": "Inductive biases for deep learning of higher-level cognition",
+  "category": "Capabilities & progress",
+  "summary": "A Royal Society paper exploring whether a few principles could explain human and animal intelligence and help build AI.",
+  "relevance": "It addresses research directions for more capable AI.",
+  "iso": "2023-05-24"
+ },
+ {
+  "date": "9 May 2023",
+  "url": "https://scottaaronson.blog/?p=7266",
+  "source": "",
+  "title": "Five Worlds of AI (Scott Aaronson and Boaz Barak)",
+  "category": "Safety & alignment",
+  "summary": "A joint blog post by Scott Aaronson and Boaz Barak on possible futures for AI.",
+  "relevance": "It lays out scenarios to help structure debate about AI risk.",
+  "iso": "2023-05-09"
+ },
+ {
+  "date": "9 May 2023",
+  "url": "https://t.co/JjMidqsN7t",
+  "source": "",
+  "title": "An Overview of AI Alignment Research, 2008-2023",
+  "category": "Safety & alignment",
+  "summary": "An overview of AI alignment research from 2008 to 2023 by Jessica Taylor.",
+  "relevance": "It gives a survey of how the alignment field has developed.",
+  "iso": "2023-05-09"
+ },
+ {
+  "date": "1 May 2023",
+  "url": "https://nytimes.com/2023/05/01/technology/ai-google-chatbot-engineer-quits-hinton.html",
+  "source": "",
+  "title": "'The Godfather of A.I.' Leaves Google and Warns of Danger Ahead",
+  "category": "Safety & alignment",
+  "summary": "The New York Times reports that Geoffrey Hinton left Google and now worries the technology will cause serious harm.",
+  "relevance": "A leading AI researcher publicly voicing safety concerns drew wide attention to AI risk.",
+  "iso": "2023-05-01"
+ },
+ {
+  "date": "24 April 2023",
+  "url": "https://lesswrong.com/posts/566kBoPi76t8KAkoD/on-autogpt",
+  "source": "",
+  "title": "On AutoGPT",
+  "category": "Capabilities & progress",
+  "summary": "A LessWrong post about AutoGPT and the recent surge of talk about AI agents.",
+  "relevance": "Autonomous agents built on language models raise new questions about capability and control.",
+  "iso": "2023-04-24"
+ },
+ {
+  "date": "24 April 2023",
+  "url": "https://lesswrong.com/posts/Lwy7XKsDEEkjskZ77/contra-yudkowsky-on-ai-doom?commentId=8XitpegazWyPSim47",
+  "source": "",
+  "title": "Contra Yudkowsky on AI Doom (comment)",
+  "category": "Safety & alignment",
+  "summary": "A LessWrong comment thread on a post arguing against Eliezer Yudkowsky's views on AI doom; the author calls them good arguments against his doomerism.",
+  "relevance": "It is part of the debate over how likely AI catastrophe is.",
+  "iso": "2023-04-24"
+ },
+ {
+  "date": "6 April 2023",
+  "url": "https://twitter.com/cwolferesearch/status/1643703580191342592?s=20",
+  "source": "",
+  "title": "@cwolferesearch: Meta AI's Segment Anything model",
+  "category": "Capabilities & progress",
+  "summary": "A tweet thread on Meta AI's release of \"Segment Anything\", a foundation model for image segmentation.",
+  "relevance": "It shows the foundation-model approach spreading beyond language.",
+  "iso": "2023-04-06"
+ },
+ {
+  "date": "6 April 2023",
+  "url": "https://twitter.com/raphaelmilliere/status/1643637276503601152?s=20",
+  "source": "",
+  "title": "@raphaelmilliere: preprint on grounded representations in AI models",
+  "category": "Capabilities & progress",
+  "summary": "A tweet announcing a preprint with Dimitri Mollo on what it takes for AI models to have grounded representations of words.",
+  "relevance": "It bears on the debate about whether language models understand meaning.",
+  "iso": "2023-04-06"
+ },
+ {
+  "date": "24 March 2023",
+  "url": "https://arxiv.org/abs/2303.12712",
+  "source": "",
+  "title": "Sparks of Artificial General Intelligence: Early experiments with GPT-4",
+  "category": "Capabilities & progress",
+  "summary": "An arXiv paper reporting early experiments with GPT-4.",
+  "relevance": "It is a widely discussed assessment of how general GPT-4's abilities are.",
+  "iso": "2023-03-24"
+ },
+ {
+  "date": "20 March 2023",
+  "url": "https://arxiv.org/abs/2212.03551",
+  "source": "",
+  "title": "Talking About Large Language Models",
+  "category": "Capabilities & progress",
+  "summary": "An arXiv paper on the intersection of technology and philosophy in how we talk about large language models.",
+  "relevance": "Careful language about LLMs affects how people judge what they can and cannot do.",
+  "iso": "2023-03-20"
+ },
+ {
+  "date": "17 March 2023",
+  "url": "https://theguardian.com/technology/2023/mar/15/uk-to-invest-900m-in-supercomputer-in-bid-to-build-own-britgpt",
+  "source": "",
+  "title": "UK to invest £900m in supercomputer in bid to build own 'BritGPT'",
+  "category": "Governance & power",
+  "summary": "The Guardian reports the UK Treasury plans an exascale computer so the country does not lose out to China.",
+  "relevance": "It shows governments investing in national AI compute.",
+  "iso": "2023-03-17"
+ },
+ {
+  "date": "11 March 2023",
+  "url": "https://lesswrong.com/posts/jwe6jpubuMiuSRqff/usd20-million-in-nsf-grants-for-safety-research",
+  "source": "",
+  "title": "$20 Million in NSF Grants for Safety Research",
+  "category": "Safety & alignment",
+  "summary": "A LessWrong post saying the NSF has announced a $20 million request for proposals for empirical AI safety research after a year of negotiation.",
+  "relevance": "Public funding for safety research can widen the pool of people working on it.",
+  "iso": "2023-03-11"
+ },
+ {
+  "date": "7 March 2023",
+  "url": "https://twitter.com/DannyDriess/status/1632904675124035585?s=20",
+  "source": "",
+  "title": "@DannyDriess: PaLM-E announcement",
+  "category": "Capabilities & progress",
+  "summary": "A tweet describing PaLM-E, a 562-billion-parameter embodied visual-language generalist trained across robotics, vision and language.",
+  "relevance": "It marks a large model that combines language, vision and robot experience.",
+  "iso": "2023-03-07"
+ },
+ {
+  "date": "24 February 2023",
+  "url": "https://twitter.com/FeryalMP/status/1616035293064462338?s=20",
+  "source": "",
+  "title": "@FeryalMP: AdA, an Adaptive Agent",
+  "category": "Capabilities & progress",
+  "summary": "A tweet announcing AdA, an agent that explores by testing hypotheses and solves unseen tasks from a handful of experiences, at a timescale similar to humans; the author notes it uses LLMs for in-context learning of RL agents.",
+  "relevance": "It shows agents adapting quickly to new tasks, which is a step in agent capability.",
+  "iso": "2023-02-24"
+ },
+ {
+  "date": "13 February 2023",
+  "url": "https://twitter.com/svlevine/status/1624904401461686273?s=20&t=P5aB51pT-7nxsNVTLdmnHA",
+  "source": "",
+  "title": "@svlevine: talk on emergent solutions from AI",
+  "category": "Capabilities & progress",
+  "summary": "A tweet sharing a recorded talk on how AI can lead to emergent solutions, covering \"The Bitter Lesson\", machine learning with internet-scale data, and reinforcement learning.",
+  "relevance": "It discusses how scale and general methods drive AI progress.",
+  "iso": "2023-02-13"
+ },
+ {
+  "date": "11 February 2023",
+  "url": "https://aisafety.world/map/",
+  "source": "",
+  "title": "AI Alignment and Governance Map",
+  "category": "Safety & alignment",
+  "summary": "A map of the AI alignment and governance field, hosted at aisafety.world.",
+  "relevance": "It helps newcomers see which organisations and efforts exist in AI safety.",
+  "iso": "2023-02-11"
+ },
+ {
+  "date": "11 February 2023",
+  "url": "http://ai.stanford.edu/blog/understanding-incontext/",
+  "source": "",
+  "title": "Understanding in-context learning (Stanford AI blog)",
+  "category": "Capabilities & progress",
+  "summary": "A Stanford AI blog post that frames in-context learning in language models as Bayesian inference; the author notes that example labels make no difference to downstream task performance.",
+  "relevance": "Understanding how in-context learning works helps explain what language models can do without retraining.",
+  "iso": "2023-02-11"
+ },
+ {
+  "date": "4 February 2023",
+  "url": "https://youtu.be/Z_Qt737HG-0",
+  "source": "",
+  "title": "Scaling unlocks emergent abilities in language models (Jason Wei talk)",
+  "category": "Capabilities & progress",
+  "summary": "A talk by Jason Wei of Google Brain on emergent abilities, which appear in larger language models but not in smaller ones.",
+  "relevance": "Abilities that appear unpredictably with scale make it harder to forecast what future models can do.",
+  "iso": "2023-02-04"
+ },
+ {
+  "date": "3 February 2023",
+  "url": "https://archive.is/2023.02.03-160133/https://www.ft.com/content/583ead66-467c-4bd5-84d0-ed5df7b5bf9c",
+  "source": "",
+  "title": "Google invests $300mn in AI start-up Anthropic (Financial Times)",
+  "category": "Economics & work",
+  "summary": "The Financial Times reports that Google is investing $300 million in the AI start-up Anthropic.",
+  "relevance": "Large investments from big tech firms show where money and influence in AI development are going.",
+  "iso": "2023-02-03"
+ },
+ {
+  "date": "26 January 2023",
+  "url": "https://astralcodexten.substack.com/p/janus-simulators",
+  "source": "",
+  "title": "Janus' Simulators (Astral Codex Ten)",
+  "category": "Safety & alignment",
+  "summary": "An Astral Codex Ten post titled \"Janus' Simulators\"; its description says it is not exactly about AI.",
+  "relevance": "The title points to Janus' simulator idea about language models, which people use to think about how these systems behave.",
+  "iso": "2023-01-26"
  }
 ]
