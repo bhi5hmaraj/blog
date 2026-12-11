@@ -39,10 +39,12 @@ BabelBack explains songs in languages you don't speak. You pick a song, and Babe
 - **Line-by-line meaning**: each sung line appears with its translation and what it means.
 - **Word highlighting**: the word you hear lights up together with the English word that carries its meaning.
 - **Verse stories**: each verse comes with a short account of what it says.
-- **Karaoke**: you sing along, and your syllables glow gold when you sing in tune.
+- **Karaoke for any song**: my own algorithm turns any song into a karaoke track, and scores your singing in near real time as you sing along. Your syllables glow gold when you sing in tune.
 - **Your own songs**: you can add any song from YouTube after signing in.
 - **Discover**: you can see what other people are listening to.
 
 ## Status
 
 BabelBack is live and free to try. Its sample songs cover Tamil, Hindi, Punjabi and Spanish to English.
+
+I'm now working on karaoke: making the timing and scoring more accurate, improving the quality of the backing tracks, and adding multiplayer so friends can sing together.
