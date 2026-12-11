@@ -23,7 +23,7 @@ const formatDate = (date: Date) =>
             <ul class="post-tags" aria-label="Tags">
               {post.data.draft && <li><span class="draft-badge">draft</span></li>}
               {post.data.tags.map((tag) => (
-                <li><a class:list={{ "ai-badge": tag === "handwritten" || tag === "ai-assisted", "quick-take-badge": tag === "quick-takes" }} href={`/${basePath}/?tag=${encodeURIComponent(tag)}`}>{tag}</a></li>
+                <li><a class:list={{ "ai-badge": tag === "ai-assisted", "hand-badge": tag === "handwritten", "quick-take-badge": tag === "quick-takes" }} href={`/${basePath}/?tag=${encodeURIComponent(tag)}`}>{tag}</a></li>
               ))}
             </ul>
           )}
