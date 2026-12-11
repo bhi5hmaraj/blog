@@ -2,7 +2,7 @@
 title: "Feeling the AGI: A brief history of my interaction with LLMs — Part 1"
 description: "A personal history of working with language models and watching their capabilities change."
 date: 2026-04-04
-tags: [agi-diary, ai, llms, handwritten]
+tags: [agi-diary, ai-safety, ai, llms, handwritten]
 draft: false
 ---
 

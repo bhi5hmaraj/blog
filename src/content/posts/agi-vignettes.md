@@ -2,7 +2,7 @@
 title: "AGI Vignettes"
 description: "Short reflections on AGI, progress, power, and the choices facing AI labs."
 date: 2026-04-06
-tags: [agi-diary, ai, handwritten]
+tags: [agi-diary, ai-safety, ai, handwritten]
 draft: false
 ---
 

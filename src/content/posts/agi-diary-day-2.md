@@ -2,7 +2,7 @@
 title: "AGI Diary: Day 2"
 description: "A working definition of AGI and why its rapid normalization matters."
 date: 2025-08-30
-tags: [agi-diary, ai, handwritten]
+tags: [agi-diary, ai-safety, ai, handwritten]
 draft: false
 ---
 

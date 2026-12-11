@@ -2,7 +2,7 @@
 title: "AGI Diary: Day 1"
 description: "Why I started an informal diary about AGI and the uncertainty surrounding it."
 date: 2025-08-18
-tags: [agi-diary, ai, personal, handwritten]
+tags: [agi-diary, ai-safety, ai, personal, handwritten]
 draft: false
 ---
 

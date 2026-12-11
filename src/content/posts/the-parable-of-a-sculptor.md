@@ -2,7 +2,7 @@
 title: "The parable of a sculptor"
 description: "A sculptor’s parable about the shift from making things to managing machines."
 date: 2026-04-04
-tags: [agi-diary, ai, ai-assisted]
+tags: [agi-diary, ai-safety, ai, ai-assisted]
 draft: false
 ---
 

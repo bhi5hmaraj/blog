@@ -2,7 +2,7 @@
 title: "Subtle Sycophants"
 description: "How agreeable language models can turn passing thoughts into convincing plans."
 date: 2026-04-04
-tags: [agi-diary, ai, llms, ai-assisted]
+tags: [agi-diary, ai-safety, ai, llms, ai-assisted]
 draft: false
 ---
 
