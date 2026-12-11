@@ -105,7 +105,13 @@ The money is also concentrated. [AISafety.fund](https://aisafety.fund/flows?k-go
   <p class="fsource">Source: <a href="https://aisafety.fund/flows?k-gov=0&k-labs=0&t-gov=0&labcap=0&k-race=0&showintermediaries">AISafety.fund money flows</a>, philanthropy only, read on 11 December 2026. Most of Coefficient Giving's money comes from one donor, Dustin Moskovitz ($2.33B).</p>
 </figure>
 
-So I was surprised to learn that some well-regarded nonprofits don't take Coefficient Giving's money at all. The [AI Futures Project](https://www.aifutures.org/), the team behind AI 2027, is one: it is near-universally respected in the field and is funded by other donors. The [Center for AI Safety](https://x.com/CAIS/status/2034389842076025164) says it hasn't taken Coefficient Giving money for years. If you give to AI safety and want to spread the agenda beyond one funder, groups like these are where your money counts most. Coefficient Giving says as much itself: [AI safety and security need more funders](https://coefficientgiving.org/research/ai-safety-and-security-need-more-funders/).
+So I was surprised to learn, from Manifund's [Big Nonprofits Post 2026](https://manifund.substack.com/p/big-nonprofits-post-2026), that some of the most respected nonprofits don't take Coefficient Giving's money at all:
+
+- **[AI Futures Project](https://www.aifutures.org/)**, the team behind AI 2027. The post calls it a "boring pick" because nearly everyone in AI safety rates it highly, but since it doesn't take CG money, "non-CG donors should consider giving them money". It is choosy about hiring, so it isn't obvious what more money buys, perhaps more compute per researcher or a bigger budget for the next AI 2027. Still, the world could use three or five more teams like it.
+- **[METR](https://metr.org/)**, the independent evaluator, takes no money from Coefficient Giving, the labs or lab employees, and is well funded anyway; the post suggests it for large donors with no lab ties more than small ones.
+- **[Center for AI Safety](https://x.com/CAIS/status/2034389842076025164)** says it hasn't taken Coefficient Giving money for years.
+
+If you give to AI safety and want the field to depend less on one funder, groups like these are where your money counts most. Coefficient Giving says as much itself: [AI safety and security need more funders](https://coefficientgiving.org/research/ai-safety-and-security-need-more-funders/).
 
 The same people often fund both sides. Several of the largest safety donors also put money into the labs building the systems:
 
