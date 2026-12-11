@@ -26,7 +26,7 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
 
     <div class="timeline">
       {[...months].map(([month, list]) => (
-        <section class="month">
+        <section class="month" data-month={month}>
           <h2>{month}</h2>
           {list.map((it) => (
             <div class={`card cat-${slug(it.category)}`} data-cat={slug(it.category)}>
@@ -42,6 +42,13 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
     </div>
   </article>
 
+  <div class="scrubber" aria-label="Jump to a month">
+    <div class="rail">
+      <div class="thumb"><span class="label"></span></div>
+    </div>
+    <span class="end end-top"></span><span class="end end-bottom"></span>
+  </div>
+
   <script>
     const btns = document.querySelectorAll<HTMLButtonElement>(".filters button");
     btns.forEach((b) => b.addEventListener("click", () => {
@@ -50,6 +57,56 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
       document.querySelectorAll<HTMLElement>(".tracker .card").forEach((el) => { el.hidden = c !== "all" && el.dataset.cat !== c; });
       document.querySelectorAll<HTMLElement>(".tracker .month").forEach((m) => { m.hidden = !m.querySelector(".card:not([hidden])"); });
     }));
+
+    // Time scrubber: drag (or click) the rail to jump to any month; it follows your scroll.
+    const scrub = document.querySelector<HTMLElement>(".scrubber")!;
+    const rail = scrub.querySelector<HTMLElement>(".rail")!;
+    const thumb = scrub.querySelector<HTMLElement>(".thumb")!;
+    const label = scrub.querySelector<HTMLElement>(".label")!;
+    const visible = () => [...document.querySelectorAll<HTMLElement>(".tracker .month:not([hidden])")];
+    const short = (m: string) => { const [mo, y] = m.split(" "); return `${mo.slice(0, 3)} ${y.slice(2)}`; };
+    const vertical = () => rail.clientHeight > rail.clientWidth;
+    let dragging = false;
+
+    function setEnds() {
+      const ms = visible();
+      scrub.querySelector(".end-top")!.textContent = ms.length ? short(ms[0].dataset.month!) : "";
+      scrub.querySelector(".end-bottom")!.textContent = ms.length ? short(ms[ms.length - 1].dataset.month!) : "";
+    }
+    function place(frac: number, text: string) {
+      const f = Math.max(0, Math.min(1, frac));
+      if (vertical()) { thumb.style.top = `${f * 100}%`; thumb.style.left = ""; }
+      else { thumb.style.left = `${f * 100}%`; thumb.style.top = ""; }
+      label.textContent = text;
+    }
+    function fromPointer(e: PointerEvent) {
+      const r = rail.getBoundingClientRect();
+      const frac = vertical() ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width;
+      const ms = visible(); if (!ms.length) return;
+      const i = Math.round(Math.max(0, Math.min(1, frac)) * (ms.length - 1));
+      place(ms.length > 1 ? i / (ms.length - 1) : 0, ms[i].dataset.month!);
+      window.scrollTo({ top: ms[i].getBoundingClientRect().top + window.scrollY - 8 });
+    }
+    function sync() {
+      if (dragging) return;
+      const ms = visible(); if (!ms.length) return;
+      let i = 0;
+      ms.forEach((m, k) => { if (m.getBoundingClientRect().top < window.innerHeight * 0.35) i = k; });
+      const m = ms[i], r = m.getBoundingClientRect();
+      const within = Math.max(0, Math.min(1, (window.innerHeight * 0.35 - r.top) / Math.max(r.height, 1)));
+      place(ms.length > 1 ? (i + within) / ms.length : 0, m.dataset.month!);
+      const timelineTop = document.querySelector(".timeline")!.getBoundingClientRect().top;
+      scrub.classList.toggle("show", timelineTop < window.innerHeight * 0.6);
+    }
+    rail.addEventListener("pointerdown", (e) => { dragging = true; scrub.classList.add("active"); rail.setPointerCapture(e.pointerId); fromPointer(e); });
+    rail.addEventListener("pointermove", (e) => { if (dragging) fromPointer(e); });
+    const stop = () => { dragging = false; scrub.classList.remove("active"); };
+    rail.addEventListener("pointerup", stop);
+    rail.addEventListener("pointercancel", stop);
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    btns.forEach((b) => b.addEventListener("click", () => { setEnds(); sync(); }));
+    setEnds(); sync();
   </script>
 </BaseLayout>
 
@@ -75,4 +132,26 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
   .why { color: var(--ink-soft); }
   .src { font-size: .78rem; color: var(--muted); }
   [hidden] { display: none !important; }
+
+  /* Time scrubber: a vertical rail on the right on wide screens, a bar along the bottom on phones. */
+  .scrubber { position: fixed; right: 1.25rem; top: 15vh; height: 70vh; width: 3rem; z-index: 5; opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .scrubber.show { opacity: 1; pointer-events: auto; }
+  .rail { position: absolute; inset: 1.4rem 0; margin: 0 auto; width: 2rem; cursor: ns-resize; touch-action: none; }
+  .rail::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--line); }
+  .thumb { position: absolute; left: 50%; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--paper); }
+  .label { position: absolute; right: 1.4rem; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: .78rem; padding: .15rem .5rem; border-radius: 4px; background: var(--ink); color: var(--paper); opacity: .85; }
+  .scrubber.active .label { opacity: 1; font-weight: 600; }
+  .end { position: absolute; left: 0; right: 0; text-align: center; font-size: .68rem; color: var(--muted); }
+  .end-top { top: 0; } .end-bottom { bottom: 0; }
+
+  @media (max-width: 1100px) {
+    .scrubber { right: .75rem; left: .75rem; top: auto; bottom: .75rem; height: 3rem; width: auto; background: var(--paper-soft); border: 1px solid var(--line); border-radius: 999px; }
+    .rail { inset: 0 3.6rem; width: auto; height: 100%; cursor: ew-resize; }
+    .rail::before { left: 0; right: 0; top: 50%; bottom: auto; width: auto; height: 2px; margin: -1px 0 0; }
+    .thumb { top: 50% !important; }
+    .label { right: auto; left: 50%; top: auto; bottom: 1.3rem; transform: translateX(-50%); }
+    .end { top: 50%; bottom: auto; transform: translateY(-50%); width: 3.4rem; left: auto; right: auto; }
+    .end-top { left: .4rem; } .end-bottom { right: .4rem; }
+    .tracker { padding-bottom: 4rem; }
+  }
 </style>

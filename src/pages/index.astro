@@ -6,6 +6,16 @@ import { getPublishedProjects } from "../lib/projects";
 
 const featuredProjects = (await getPublishedProjects()).filter((project) => project.data.featured && !project.data.draft);
 const latestPosts = (await getPublishedPosts()).filter((post) => !post.data.draft).slice(0, 5);
+const aiTags = ["ai", "ai-safety", "ai-governance", "agi-diary", "ai-agents", "llms"];
+const aiProjectTags = ["ai-safety", "ai-governance", "ai-agents", "llm-evals"];
+const hasAny = (tags: string[] = [], wanted: string[]) => tags.some((t) => wanted.includes(t));
+const agiPosts = (await getPublishedPosts()).filter((p) => !p.data.draft && hasAny(p.data.tags, aiTags));
+const agiProjects = (await getPublishedProjects()).filter((p) => !p.data.draft && hasAny(p.data.tags, aiProjectTags));
+const agiResources = [
+  { href: "/ai-progress-tracker/", title: "AI progress tracker", note: "what I've been reading, as a timeline" },
+  { href: "https://t.me/+KiXmPID4DFVhOGNl", title: "AGI posts on Telegram", note: "links as I find them" },
+  { href: "/resources/uber-links/", title: "Uber links", note: "everything I've saved" },
+];
 const formatDate = (date: Date) =>
   date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 ---
@@ -33,6 +43,25 @@ const formatDate = (date: Date) =>
       <a href="/contact">contact</a>
       <a href="/resources">resources</a>
     </nav>
+
+    <section class="agi" aria-labelledby="agi-heading">
+      <h2 id="agi-heading">AGI</h2>
+      <p class="agi-intro">Everything I've written, built and collected on AI and the road to AGI, in one place.</p>
+      <div class="agi-grid">
+        <div>
+          <h3>Writing</h3>
+          <ul role="list">{agiPosts.map((p) => <li><a href={`/writing/${p.id}/`}>{p.data.title}</a></li>)}</ul>
+        </div>
+        <div>
+          <h3>Projects</h3>
+          <ul role="list">{agiProjects.map((p) => <li><a href={`/projects/${p.id}/`} title={p.data.description}>{p.data.title}</a></li>)}</ul>
+        </div>
+        <div>
+          <h3>Resources</h3>
+          <ul role="list">{agiResources.map((r) => <li><a href={r.href}>{r.title}</a><span>{r.note}</span></li>)}</ul>
+        </div>
+      </div>
+    </section>
 
     {featuredProjects.length > 0 && (
       <section class="featured" aria-labelledby="featured-heading">
@@ -65,6 +94,15 @@ const formatDate = (date: Date) =>
 </BaseLayout>
 
 <style>
+  .agi { margin-top: 3rem; padding: 1.2rem 1.3rem 1.3rem; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; background: color-mix(in srgb, var(--paper-soft) 70%, transparent); }
+  .agi h2 { margin: 0 0 .4rem; font-size: 1.35rem; }
+  .agi-intro { margin: 0 0 1rem; color: var(--ink-soft); }
+  .agi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
+  .agi h3 { margin: 0 0 .5rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .agi ul { margin: 0; padding: 0; list-style: none; }
+  .agi li { padding: .3rem 0; line-height: 1.35; font-size: .95rem; }
+  .agi li span { display: block; font-size: .8rem; color: var(--muted); }
+  @media (max-width: 760px) { .agi-grid { grid-template-columns: 1fr; gap: 1rem; } }
   .whats-new h2, .featured h2 { margin: 3rem 0 1rem; font-size: 1.35rem; }
   .featured-card { padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 10px; }
   .featured-card + .featured-card { margin-top: .75rem; }
