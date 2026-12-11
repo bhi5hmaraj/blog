@@ -17,7 +17,7 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
 <BaseLayout title="AI progress tracker" description="What I've been reading on AI safety and AI progress, newest first.">
   <article class="page tracker">
     <h1>AI progress tracker</h1>
-    <p>The AI links I saved from April 2025 to October 2026, newest first: {items.length} in all. Each card says what the link is and why it matters for AI safety or AI progress. The summaries were drafted by Claude from each link's title and preview, so read the source before quoting it.</p>
+    <p class="note">{items.length} links, April 2025 to October 2026. Summaries drafted by Claude from each link's title and preview.</p>
 
     <div class="filters" role="group" aria-label="Filter by topic">
       <button class="on" data-cat="all">All</button>
@@ -112,6 +112,7 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
 
 <style>
   .tracker { max-width: 46rem; }
+  .note { color: var(--muted); font-size: .9rem; }
   .filters { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.5rem 0 2rem; }
   .filters button { font: inherit; font-size: .85rem; padding: .3rem .75rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink-soft); cursor: pointer; }
   .filters button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
