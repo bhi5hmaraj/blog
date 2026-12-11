@@ -13,7 +13,7 @@ The visual direction is inspired by [Tufte CSS](https://edwardtufte.github.io/tu
 
 <aside class="sidenote" id="note-et-book"><strong>1.</strong> The typeface is ET Book, served locally from the Tufte CSS project.</aside>
 
-The first landing page borrowed its light from Jacky Zhao’s [Sunlit](https://github.com/jackyzha0/sunlit) experiment, reduced to animated CSS window shades. Article annotations come from [Hypothesis](https://web.hypothes.is/).
+The landing-page light borrows its central idea from Jacky Zhao’s [Sunlit](https://github.com/jackyzha0/sunlit) experiment, reduced here to animated CSS window shades. Article annotations come from [Hypothesis](https://web.hypothes.is/).
 
 ## December 2026 redesign
 

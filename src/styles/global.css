@@ -32,6 +32,7 @@
   --accent: #b7801c;
   --link: #1e2d26;
   --highlight: #f0d48a;
+  --sun-bounce: #e9c77e;
   --display: "Oswald Variable", "Arial Narrow", Impact, sans-serif;
   --sans: "Jost Variable", Jost, ui-sans-serif, system-ui, sans-serif;
   --serif: "ET Book", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
@@ -422,6 +423,7 @@ html[data-theme="dark"] {
   --accent: #e3b04b;
   --link: #efe8d6;
   --highlight: #5c4a1f;
+  --sun-bounce: #2c4a3a;
 }
 
 html[data-theme="dark"] pre.astro-code { background-color: var(--shiki-dark-bg); color: var(--shiki-dark); }
@@ -634,3 +636,84 @@ body.home .site-name { display: none; }
 body.home .site-header { justify-content: flex-end; }
 .writing-index a { text-decoration: none; color: var(--ink-soft); } .writing-index a:hover { color: var(--accent); }
 .project-filters a { text-decoration: none; color: var(--ink-soft); } .project-filters a:hover { color: var(--accent); }
+
+/* Sunlit window light on the home page (after Jacky Zhao's Sunlit) */
+.sunlight {
+  position: fixed;
+  z-index: 0;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 1.7s var(--theme-ease);
+}
+
+.sunlight-beam,
+.sunlight-glow,
+.sunlight-bounce,
+.sunlight-scene,
+.sunlight-window { position: absolute; }
+
+.sunlight-glow,
+.sunlight-bounce {
+  inset: 0;
+  opacity: .14;
+  transition: background 1.7s var(--theme-ease), opacity 1.7s var(--theme-ease);
+}
+
+.sunlight-glow { background: linear-gradient(309deg, var(--sun-bounce), var(--sun-bounce) 18%, transparent 65%); }
+.sunlight-bounce { background: linear-gradient(355deg, var(--sun-bounce), transparent 32%); }
+
+.sunlight-beam {
+  top: -25vh;
+  right: -8vw;
+  width: min(70rem, 78vw);
+  height: 130vh;
+  background: linear-gradient(105deg, transparent 8%, rgb(239 198 105 / 3%) 38%, rgb(255 229 159 / 12%) 72%, transparent 92%);
+  filter: blur(36px);
+  transform: rotate(-12deg);
+  will-change: transform, opacity;
+  animation: beam-sway 9s ease-in-out infinite alternate;
+}
+
+.sunlight-scene {
+  inset: -12vh -8vw -12vh 58vw;
+  opacity: .8;
+  transform: matrix3d(.75, -.0625, 0, .0008, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+  transform-origin: top right;
+  transform-style: preserve-3d;
+  transition: transform 1.7s var(--theme-ease), opacity 1.7s var(--theme-ease);
+}
+
+.sunlight-window {
+  inset: 0;
+  opacity: .045;
+  background:
+    linear-gradient(90deg, transparent 46%, var(--ink) 47% 51%, transparent 52%),
+    repeating-linear-gradient(0deg, transparent 0 5rem, var(--ink) 5.15rem 5.65rem);
+  filter: blur(3px);
+}
+
+@keyframes beam-sway {
+  from { opacity: .58; transform: translate3d(0, 0, 0) rotate(-12deg) scale(1); }
+  to { opacity: .76; transform: translate3d(-10px, 7px, 0) rotate(-11.4deg) scale(1.015); }
+}
+
+html[data-theme="dark"] .sunlight { opacity: .8; }
+html[data-theme="dark"] .sunlight-beam { background: linear-gradient(105deg, transparent 8%, rgb(190 215 200 / 2%) 38%, rgb(225 235 210 / 10%) 72%, transparent 92%); }
+html[data-theme="dark"] .sunlight-scene { opacity: .3; transform: matrix3d(.8333, .0833, 0, .0003, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1); }
+@media (prefers-reduced-motion: reduce) { .sunlight-beam { animation: none; } }
+@media (max-width: 600px) {
+  .sunlight { opacity: .9; }
+  .sunlight-glow, .sunlight-bounce { opacity: .2; }
+  .sunlight-beam { right: -12vw; width: 120vw; }
+  .sunlight-scene { left: 28vw; right: -20vw; opacity: 1; }
+  .sunlight-window {
+    opacity: .07;
+    background: repeating-linear-gradient(0deg, transparent 0 3.8rem, var(--ink) 3.95rem 4.3rem);
+  }
+  html[data-theme="dark"] .sunlight { opacity: .5; }
+}
