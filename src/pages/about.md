@@ -20,8 +20,6 @@ I work on the AI engineering team at [Littlebird AI](https://littlebird.ai/), wh
 
 I’m also interested in [tools for strategic awareness](https://www.forethought.org/research/design-sketches-tools-for-strategic-awareness): forecasting, scenario planning, and making coordination failures easier to see. [Simulacra](/projects/simulacra/) is my experiment on the scenario-planning side, using an AI-driven tabletop exercise to make crisis decisions and coordination failures experiential.
 
-My resume is [here as a PDF](/resume.pdf), with a [plain-text version](/resume.txt) for LLMs.
-
 ## Where I’ve been
 
 <figure class="portrait">
@@ -32,6 +30,10 @@ My resume is [here as a PDF](/resume.pdf), with a [plain-text version](/resume.t
 I studied computer science at Shiv Nadar University, where competitive programming drove my interest in algorithms and data structures. That eventually led me to a master’s in theoretical computer science at [Chennai Mathematical Institute](https://www.cmi.ac.in/).
 
 Academia turned out not to be my cup of tea. I wanted to work on things that affected people more directly, so I joined Google in Hyderabad as a software engineer. In 2024 I moved to Bengaluru to work with the Gemini for Docs team on LLM-based features such as Help me write and Refine. I hail from Madurai, Tamil Nadu, but live in Bengaluru now.
+
+## Resume
+
+My work history, projects, talks and education are in my resume: [PDF](/resume.pdf), or [plain text](/resume.txt) for LLMs.
 
 ## What I’m interested in
 
