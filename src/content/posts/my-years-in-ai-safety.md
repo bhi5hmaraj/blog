@@ -8,7 +8,7 @@ draft: false
 
 **TL;DR:** I came in through the classic arguments. After EAG in 2022 I moved my career towards AI. In 2025 I worked on it harder than ever, and in 2026 I started to doubt the framing itself. I stayed out of the field to keep my thinking clear, and only recently saw that staying out has its own traps. My views on the technical work are in a separate post, [My current understanding of the "AI safety" landscape](/writing/current-ai-safety-landscape/).
 
-This is a brainstorm, not an essay. I've thought about AI safety since around 2020, and most of what I wrote about it was never public.
+This is a brainstorm, not an essay. I've thought about AI safety since around 2020, and most of what I wrote about it was never public. My talks and other ideas on AI safety are in [this YouTube playlist](https://www.youtube.com/playlist?list=PLL3piKwLOMhpiFuOxO9Qqnoj0SU0gIJQy).
 
 ## 2020: the classic arguments
 

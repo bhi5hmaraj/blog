@@ -13,6 +13,7 @@ const agiPosts = (await getPublishedPosts()).filter((p) => !p.data.draft && hasA
 const agiProjects = (await getPublishedProjects()).filter((p) => !p.data.draft && hasAny(p.data.tags, aiProjectTags));
 const agiResources = [
   { href: "/ai-progress-tracker/", title: "AI progress tracker" },
+  { href: "https://www.youtube.com/playlist?list=PLL3piKwLOMhpiFuOxO9Qqnoj0SU0gIJQy", title: "My AI safety talks (YouTube)" },
   { href: "https://t.me/+KiXmPID4DFVhOGNl", title: "AGI posts on Telegram" },
   { href: "/resources/uber-links/", title: "Uber links" },
 ];
