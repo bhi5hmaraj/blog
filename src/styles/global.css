@@ -267,7 +267,7 @@ article {
 .writing-page { width: min(100%, 60rem); }
 .writing-page > .page-intro { margin: 1.25rem 0 3rem; }
 .writing-grid { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
-.filtered-heading { margin: 0 0 1rem; color: var(--muted); font-family: "Caveat Variable", cursive; font-size: 1.35rem; }
+.filtered-heading { margin: 0 0 1rem; color: var(--muted); font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .85rem; }
 
 .writing-index { display: block; }
 .writing-mobile-index { display: none; }
@@ -277,11 +277,11 @@ article {
 .writing-tags { margin-top: 2.5rem; }
 .writing-index summary { display: none; }
 .writing-sidebar .writing-tags { margin: 0 0 2rem; }
-.writing-sidebar summary { display: list-item; cursor: pointer; font-family: "Caveat Variable", cursive; font-size: 1.35rem; line-height: 1.1; }
+.writing-sidebar summary { display: list-item; cursor: pointer; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); line-height: 1.4; }
 .writing-sidebar .writing-tags[open] summary { margin-bottom: 1rem; }
-.writing-index h2 { margin: 0 0 1rem; font-family: "Caveat Variable", cursive; font-size: 1.35rem; }
+.writing-index h2 { margin: 0 0 1rem; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
 .writing-index ul { margin: 0; padding: 0; list-style: none; }
-.writing-index a { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: .25rem; font-family: "Caveat Variable", cursive; font-size: 1rem; line-height: 1.5; }
+.writing-index a { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: .25rem; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .8rem; line-height: 1.6; }
 .writing-index a > span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .writing-index a[aria-current="page"] { color: var(--ink); font-weight: 600; }
 .writing-index .index-count { flex-shrink: 0; color: var(--muted); font-size: .85em; font-variant-numeric: tabular-nums; }
@@ -297,7 +297,7 @@ article {
 
 .projects-page { width: min(100%, 68rem); }
 .project-filters { flex-wrap: wrap; margin: 2rem 0 1.5rem; gap: .45rem 1rem; }
-.project-filters a { font-family: "Caveat Variable", cursive; font-size: 1.15rem; }
+.project-filters a { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .8rem; }
 .project-section + .project-section { margin-top: 2.75rem; }
 .project-section > h2 { margin: 0 0 1rem; color: var(--ink-soft); font-size: 1.3rem; }
 .project-grid {
@@ -316,7 +316,7 @@ article {
 }
 .project-card h3 { margin: .2rem 0 .65rem; font-size: 1.55rem; }
 .project-card p { margin: 0; color: var(--ink-soft); font-size: 1rem; line-height: 1.5; }
-.project-card time { color: var(--muted); font-family: "Caveat Variable", cursive; font-size: 1.15rem; }
+.project-card time { color: var(--muted); font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .8rem; }
 .project-card .post-tags { margin-top: 1rem; }
 
 .post-list { margin: 0; padding: 0; list-style: none; }
@@ -523,7 +523,7 @@ html.theme-transition body { transition: background-color 1.4s var(--theme-ease)
   .writing-page { width: min(100%, 42rem); }
   .writing-grid { grid-template-columns: 1fr; gap: 2rem; }
   .writing-mobile-index { display: block; border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
-  .writing-mobile-index summary { display: list-item; cursor: pointer; font-family: "Caveat Variable", cursive; font-size: 1.4rem; }
+  .writing-mobile-index summary { display: list-item; cursor: pointer; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .writing-mobile-index[open] summary { margin-bottom: 1.25rem; }
   .writing-mobile-index ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .25rem 1.5rem; }
   .writing-sidebar { display: none; }
