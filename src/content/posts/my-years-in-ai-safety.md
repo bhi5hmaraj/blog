@@ -110,6 +110,8 @@ The same people often fund both sides. Several of the largest safety donors also
 
 Some of them say their returns will go back into philanthropy. That may be true, and the problem remains: the people deciding what counts as safety work also own part of the race.
 
+Organisations that started out as safety projects end up racing too. Anthropic was founded by people who left OpenAI over safety, and it now pushes the frontier. In [Anthropic is not living up to its ideals](https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals) (November 2026), Nate Soares points out that its leaders admit superintelligence could destroy humanity, yet justify building it by saying they can race more safely than everyone else. He lists what Anthropic isn't doing to slow the race, like setting public conditions for halting or lobbying for an international slowdown, and concludes it is not trying to stop the race with all its might.
+
 Now that the field is mainstream, many people treat it as just another job. But the stakes are high.
 
 Evals are an example. Organisations like METR do good technical work to track progress, and that informs policy. As it was explained to me, evals don't decide whether a model is good or bad. They give a lower bound on what models can do, because labs don't release their internal models. The idea is that this information helps people see what is going wrong and hold labs to account. But the information is incomplete. And there are conflicts of interest: people hold equity, have to follow the labs' rules, and have little power.
