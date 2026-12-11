@@ -1,0 +1,76 @@
+Bhishmaraj Selvamani
+Resume, plain text version (PDF: https://www.bhishmaraj.org/resume.pdf)
+Email: matib275 at gmail dot com | linkedin.com/in/bhishmaraj-s-ab022a23
+github.com/bhi5hmaraj | bhishmaraj.org | Bangalore, India
+
+SUMMARY
+Senior software engineer who builds infrastructure for LLM agents. At Littlebird AI I build the messaging channels, durable workflows and always-on runtime of the company's agents. Before that I spent 5.5 years at Google on Gemini in Google Docs, building LLM data pipelines, fine-tuning (PEFT) infrastructure and evaluation. I also build AI products end to end: Talkito (voice feedback and documents), Gritty (an AI chief of staff on WhatsApp) and Simulacra (a tabletop exercise for AI risk).
+
+EXPERIENCE
+
+Littlebird AI | May 2026 - Present
+Senior Software Engineer, Agents Infrastructure | San Francisco (remote from Bangalore)
+- Designed and shipped a shared messaging backend for iMessage and WhatsApp: 150K+ webhook events a month (93K iMessage, 57K WhatsApp) and about 2,500 linked users per channel, in a 30-day production snapshot.
+- Built evals for the company's agents: wrote rubrics, calibrated LLM judges, and measured performance with online evals to drive each iteration.
+- Moved agent turns to durable Temporal workflows, with a mailbox per conversation, deduplication and retry-safe delivery, at about 4,000 agent turns a day.
+- Designed always-on agent infrastructure: one event inbox for user messages, integrations and scheduled work; durable sessions kept apart from execution runs; and memory in markdown files, with an incremental rollout plan.
+
+Google | Aug 2020 - Feb 2026
+Software Engineer, L3 to L4 (promoted Apr 2023), Gemini for Docs | Hyderabad, then Bangalore from 2024
+- Built parts of Gemini in Google Docs, including Help me write and Refine.
+- Built a prompt taxonomy classification pipeline for Gemini in Workspace that sorts user queries across Docs, Slides and Sheets into a taxonomy of prompt types.
+- Designed and operated PEFT infrastructure (LoRA, prompt tuning; TensorFlow, JAX) for data ingestion, training, serving and automated evaluation of fine-tuned LLMs.
+- Built LLM evaluation frameworks and dashboards that compare quality across fine-tuned variants and track platform reliability.
+- Built dataset curation, annotation and validation tooling with research teams, for data quality and reproducibility in LLM development.
+- Built a keyphrase extraction pipeline over large document corpora: implemented EmbedRank in TensorFlow and deployed it as an Apache Beam pipeline.
+- Built a multi-agent deep-research prototype for Google Docs that chains multi-step retrieval and synthesis.
+- Mentored junior engineers and documented infrastructure tooling.
+
+Morgan Stanley | Jan 2018 - Jun 2018
+NLP Research Intern | Bangalore
+- Built a natural-language query service (Java, Stanford CoreNLP) over structured internal data, which cut analyst lookup time by 60%.
+
+PROJECTS
+
+Talkito | talkito.in
+Voice-first, multilingual feedback and document platform | TypeScript, Next.js, Hono, PostgreSQL, Gemini, Inngest, OpenFGA, Railway
+- Built the whole product in a Turborepo monorepo: a public voice recorder and an owner dashboard (Next.js), a Hono API, and web and Android SDKs that embed the recorder in other sites and apps.
+- Built a durable analysis pipeline on Inngest: Gemini turns a voice note in any language into the fields of an owner-designed form, plus summary, mood and language, with retries and stale-job sweeps.
+- Built a document workbench for clinics: it reads page photos, voice notes and notes into a typed document, with evidence and a versioned history for each value, and fixed PDF and JSON exports.
+- Built access control on OpenFGA (roles, time-limited reviewers, fill links), WhatsApp intake, PostgreSQL full-text search with a Slack-style query language, and an MCP server for agents.
+- Tested every layer: Vitest unit tests, integration tests on real PostgreSQL, and Playwright on phones and desktops.
+
+Gritty | tensegritty.com
+AI chief of staff on WhatsApp | TypeScript, Hono, PostgreSQL, Drizzle, OpenFGA, Inngest, E2B, DuckDB
+- Built an agent that acts for one person on WhatsApp: it answers the chats they allow, keeps notes and files, sends reminders, runs scheduled tasks and uses apps such as Google Sheets.
+- Designed an append-only event log as the source of each agent turn; OpenFGA decides which chats the agent may answer and which tools each chat gets, and an unknown chat gets silence and a question to the owner.
+- Delegated long file work to Codex and Claude Code workers in E2B sandboxes over ACP; gave each tenant a SQL warehouse on DuckDB and DuckLake, a workspace with bash, and app tools over MCP.
+- Tested with 200+ test files: in-process end-to-end tests (PGlite, a fake model) and scenario tests with an LLM user and an LLM judge; wrote 50+ architecture decisions.
+
+Simulacra | simulacra.cc
+Tabletop exercise for AI risk and crisis decisions | Python (NumPy), Stable-Baselines3, FastAPI, Next.js, TypeScript, Colyseus, Terraform
+- Built an LLM game master (v1) that plays five AI stakeholders with hidden objectives and shows a counterfactual each round; ran real-time multiplayer on Colyseus for an in-person EAGx demo; drew 100+ playthroughs from 20 users in 4 weeks.
+- Rebuilt the rules as a stochastic hybrid automaton (v2), from my breakdown of the AI 2027 forecast (compute growth, capability thresholds that switch regimes, security levels): stocks and flows are the continuous state, regimes the modes, threshold lines the guards. Rules set every number and the LLM only narrates; each crisis is a data file (bank run, pandemic, cyber, AI race); deployed on Railway.
+
+Other open source | github.com/bhi5hmaraj
+- Built AI risk demos: text-game evaluations of oversight evasion, in which frontier models blind an overseer's camera with no training to do so.
+- Built Warden's Dilemma, a multiplayer prisoner's dilemma with private chat (React, Colyseus), in which the experimenter sets the payoffs and reads every chat to study deception and collusion.
+- Built Rio, a Chrome side-panel copilot that fact-checks AI chats with search-grounded Gemini and maps them as a concept graph.
+- Built Bandicoot, restless-bandit (Whittle index) ranking for vaccination outreach, and BabelBack, verse-level song translation with multimodal LLMs.
+
+COMMUNITY AND TALKS
+- Started the Ooty retreats on AI and alignment (June 2024 and June 2025; 18 participants over 7 days in 2025); Simulacra began there.
+- Co-organised Epistemic Experiments sessions, including EE Alignment Retreat 3.0, a four-day unconference on AI alignment in Ooty (2026).
+- Completed the TARA AI safety programme in Bangalore.
+- Gave talks on Simulacra at EAGx Delhi 2025; spoke at IIIT Hyderabad; wrote essays on AI safety, systems and institutions at bhishmaraj.org.
+- Joined the PIBBSS Key Phenomena in AI Risk reading group (2023); attended FSTTCS 2023.
+
+EDUCATION
+
+Chennai Mathematical Institute | 2018 - 2020
+M.Sc. Computer Science | Chennai, India
+- Studied complexity theory, approximation and randomised algorithms, parameterised algorithms, SMT, and logic, automata and games.
+
+Shiv Nadar University | 2014 - 2018
+B.Tech. Computer Science | Uttar Pradesh, India
+- Placed 60th of 130 teams at ICPC Regionals 2017 (Amritapuri); qualified for ICPC Regionals 2016.

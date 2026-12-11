@@ -20,6 +20,8 @@ I work on the AI engineering team at [Littlebird AI](https://littlebird.ai/), wh
 
 I’m also interested in [tools for strategic awareness](https://www.forethought.org/research/design-sketches-tools-for-strategic-awareness): forecasting, scenario planning, and making coordination failures easier to see. [Simulacra](/projects/simulacra/) is my experiment on the scenario-planning side, using an AI-driven tabletop exercise to make crisis decisions and coordination failures experiential.
 
+My resume is [here as a PDF](/resume.pdf), with a [plain-text version](/resume.txt) for LLMs.
+
 ## Where I’ve been
 
 <figure class="portrait">
