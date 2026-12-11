@@ -2,7 +2,7 @@
 title: "My years in AI safety"
 description: "How my involvement in AI safety changed from 2020 to 2026: from the classic arguments, to worry, to doubting the framing itself."
 date: 2026-12-11
-tags: [ai-safety, ea, handwritten]
+tags: [ai-safety, ea, ai-assisted]
 draft: false
 ---
 
