@@ -4,6 +4,9 @@ import rehypeKatex from "rehype-katex";
 import remarkMath from "remark-math";
 
 export default defineConfig({
+  redirects: {
+    "/writing/the-machinery-beneath-ordinary-life": "/writing/health-is-infrastructure-for-agency/",
+  },
   image: {
     layout: "constrained",
   },

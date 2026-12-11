@@ -2,7 +2,7 @@
 title: "Health is infrastructure for agency"
 description: "The ability to choose depends on the machinery doing the choosing."
 date: 2024-08-30
-tags: [health, agency, ai-assisted]
+tags: [health, agency, gratitude, ai-assisted]
 draft: false
 ---
 
@@ -11,6 +11,14 @@ Health is easy to treat as one concern among many when it is going well. But it 
 Changes can also be gradual. You adapt to each small decline and keep explaining individual mistakes as laziness or carelessness. Only later do you notice that the person making decisions had less capacity than before.
 
 This has made me more careful about moralising failures of attention and energy, both in myself and in other people. Agency is not detached from the body. The machinery doing the choosing needs maintenance too.
+
+## Noticing the machinery
+
+I am starting to appreciate the simple things I normally take for granted.
+
+Health is not permanent. The body is a complicated machine doing an enormous amount of work just to make an ordinary day feel ordinary. When it works, it disappears from attention. You notice the machinery only after some part of it stops being quiet.
+
+There is something useful in remembering this before a failure forces the lesson. Flourishing is not the default background of life. It is something worth noticing while it is happening.
 
 ## Further reading
 
