@@ -732,21 +732,15 @@ html[data-theme="dark"] .sunlight-scene { opacity: .3; transform: matrix3d(.8333
   will-change: transform;
   pointer-events: none;
 }
-.sunlight-leaves.far { opacity: .05; filter: blur(7px); transform: scale(1.12) translate(-3%, 4%) rotate(4deg); animation: leaves-far 11s ease-in-out infinite alternate; }
-.sunlight-leaves.near { opacity: .085; filter: blur(2.5px); animation: leaves-near 6.5s ease-in-out infinite alternate; }
+.sunlight-leaves.near { opacity: .09; filter: blur(3px); animation: leaves-near 6.5s ease-in-out infinite alternate; }
 @keyframes leaves-near {
   0% { transform: rotate(0deg) skewX(0deg); }
   35% { transform: rotate(1.6deg) skewX(-1.2deg) translateX(-6px); }
   60% { transform: rotate(.6deg) skewX(.6deg); }
   100% { transform: rotate(2.4deg) skewX(-2deg) translate(-10px, 4px); }
 }
-@keyframes leaves-far {
-  from { transform: scale(1.12) translate(-3%, 4%) rotate(4deg); }
-  to { transform: scale(1.12) translate(-3.6%, 4.5%) rotate(5.6deg) skewX(-1.5deg); }
-}
 html[data-theme="dark"] .sunlight-leaves { background: #000; }
 html[data-theme="dark"] .sunlight-leaves.near { opacity: .32; }
-html[data-theme="dark"] .sunlight-leaves.far { opacity: .2; }
 @media (prefers-reduced-motion: reduce) { .sunlight-leaves { animation: none !important; } }
 @media (max-width: 600px) { .sunlight-leaves { width: 130vw; right: -40vw; } }
 
