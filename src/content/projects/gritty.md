@@ -21,7 +21,9 @@ Gritty is also where I try out ideas about agent harnesses: the loop, tools, mem
 
 - **Anthropic's harness design.** Their posts on [harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) and [effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents): fresh sessions with a structured handoff, progress notes the next session can pick up, and a separate evaluator instead of the agent grading itself.
 - **[Cordis](https://github.com/cordiverse/cordis).** A meta-framework where everything is a plugin that can be loaded, replaced and removed at runtime. I want the harness to be a set of parts like that, not one fixed app.
-- **svs's compos.** The Emacs idea of composable software: small pieces that the whole system can see, combine and change while it runs.
+- **[Compos](https://github.com/svs/compos), by svs.** A harness built like Emacs: everything is a buffer, keys and agents call the same commands, agents write small Scheme programs instead of chains of tool calls, and the system can be redefined while it runs.
 - **[Groundless](https://groundless.pages.dev/).** An approach to alignment that doesn't rest on fixed foundations.
+
+The direction this points to is in [Every app becomes an OS](/writing/every-app-becomes-an-os/): build a small kernel, let the agent build the rest, and keep one state that both the agent and the user can read and change.
 
 It is the agent engine of [Tensegritty Labs](https://www.tensegritty.com/), which builds tools for keeping people in charge as AI gets more capable. [Talkito](/projects/talkito/) runs on it too.
