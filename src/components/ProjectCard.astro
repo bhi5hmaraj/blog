@@ -1,0 +1,30 @@
+---
+import NewBadge from "./NewBadge.astro";
+import { coverOf } from "../lib/cover";
+
+interface Props { project: any; heading?: "h2" | "h3" }
+const { project, heading = "h3" } = Astro.props;
+const Heading = heading;
+const cover = coverOf(project);
+const href = `/projects/${project.id}/`;
+const year = project.data.date.getFullYear();
+const kind = project.data.status === "archived" ? "Archived" : "Project";
+---
+
+<article class="project-card">
+  <a class="card-cover" href={href} tabindex="-1" aria-hidden="true">
+    {cover ? <img src={cover} alt="" loading="lazy" /> : <span class="cover-blank">{project.data.title}</span>}
+  </a>
+  <p class="eyebrow">{kind} · {year} <NewBadge date={project.data.date} /></p>
+  <Heading class="card-title"><a href={href}>{project.data.title}</a></Heading>
+  <p class="card-text">{project.data.description ?? "Details forthcoming."}</p>
+  <a class="card-more" href={href}>Read more</a>
+  {(project.data.draft || project.data.tags.length > 0) && (
+    <ul class="post-tags" aria-label="Tags">
+      {project.data.draft && <li><span class="draft-badge">draft</span></li>}
+      {project.data.tags.map((tag: string) => (
+        <li><a class:list={{ "ai-badge": tag === "ai-assisted" }} href={`/projects/?tag=${encodeURIComponent(tag)}`}>{tag}</a></li>
+      ))}
+    </ul>
+  )}
+</article>

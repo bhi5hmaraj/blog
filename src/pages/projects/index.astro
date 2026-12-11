@@ -1,5 +1,5 @@
 ---
-import NewBadge from "../../components/NewBadge.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getPublishedProjects } from "../../lib/projects";
 
@@ -12,8 +12,6 @@ const sections = [
   { id: "live", title: "Live", projects: projects.filter((project) => project.data.status === "live") },
   { id: "archived", title: "Archived", projects: projects.filter((project) => project.data.status === "archived") },
 ].filter((section) => section.projects.length > 0);
-const formatDate = (date: Date) =>
-  date.toLocaleDateString("en-GB", { month: "short", year: "numeric" });
 ---
 
 <BaseLayout title="Projects" description="Projects by Bhishma Raj.">
@@ -32,19 +30,7 @@ const formatDate = (date: Date) =>
         <ol class="project-grid">
           {section.projects.map((project) => (
             <li data-project-tags={JSON.stringify(project.data.tags)}>
-              <article class="project-card">
-                <time datetime={project.data.date.toISOString()}>{formatDate(project.data.date)}</time> <NewBadge date={project.data.date} />
-                <h3><a href={`/projects/${project.id}/`}>{project.data.title}</a></h3>
-                <p>{project.data.description ?? "Details forthcoming."}</p>
-                {(project.data.draft || project.data.tags.length > 0) && (
-                  <ul class="post-tags" aria-label="Tags">
-                    {project.data.draft && <li><span class="draft-badge">draft</span></li>}
-                    {project.data.tags.map((tag) => (
-                      <li><a class:list={{ "ai-badge": tag === "ai-assisted" }} href={`/projects/?tag=${encodeURIComponent(tag)}`}>{tag}</a></li>
-                    ))}
-                  </ul>
-                )}
-              </article>
+              <ProjectCard project={project} />
             </li>
           ))}
         </ol>

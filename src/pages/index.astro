@@ -1,105 +1,95 @@
 ---
 import NewBadge from "../components/NewBadge.astro";
+import ProjectCard from "../components/ProjectCard.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ThemeToggle from "../components/ThemeToggle.astro";
 import { getPublishedPosts } from "../lib/posts";
 import { getPublishedProjects } from "../lib/projects";
+import { coverOf } from "../lib/cover";
 
-const latestPosts = (await getPublishedPosts()).filter((post) => !post.data.draft).slice(0, 5);
+const posts = (await getPublishedPosts()).filter((post) => !post.data.draft);
+const projects = (await getPublishedProjects()).filter((p) => !p.data.draft);
+const latestPosts = posts.slice(0, 5);
 const aiTags = ["ai", "ai-safety", "ai-governance", "agi-diary", "ai-agents", "llms"];
 const aiProjectTags = ["ai-safety", "ai-governance", "ai-agents", "llm-evals"];
 const hasAny = (tags: string[] = [], wanted: string[]) => tags.some((t) => wanted.includes(t));
-const agiPosts = (await getPublishedPosts()).filter((p) => !p.data.draft && hasAny(p.data.tags, aiTags));
-const agiProjects = (await getPublishedProjects()).filter((p) => !p.data.draft && hasAny(p.data.tags, aiProjectTags));
+const agiPosts = posts.filter((p) => hasAny(p.data.tags, aiTags));
+const agiProjects = projects.filter((p) => hasAny(p.data.tags, aiProjectTags));
 const agiResources = [
   { href: "/ai-progress-tracker/", title: "AI progress tracker" },
   { href: "https://www.youtube.com/playlist?list=PLL3piKwLOMhpiFuOxO9Qqnoj0SU0gIJQy", title: "My AI safety talks (YouTube)" },
   { href: "https://t.me/+KiXmPID4DFVhOGNl", title: "AGI posts on Telegram" },
   { href: "/resources/uber-links/", title: "Uber links" },
 ];
+// Highlights: newest projects that have a screenshot.
+const byDate = [...projects].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const highlights = [...byDate.filter((p) => coverOf(p)), ...byDate.filter((p) => !coverOf(p))].slice(0, 6);
 const formatDate = (date: Date) =>
   date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 ---
 
-<BaseLayout minimal>
-  <div class="home-theme-toggle"><ThemeToggle /></div>
-  <div class="sunlight" aria-hidden="true">
-    <div class="sunlight-glow"></div>
-    <div class="sunlight-bounce"></div>
-    <div class="sunlight-beam"></div>
-    <div class="sunlight-scene">
-      <div class="sunlight-window"></div>
+<BaseLayout home>
+  <section class="hero">
+    <div class="hero-text">
+      <h1 class="hero-name">Bhishma Raj</h1>
+      <p class="wave-label"><span>Systems, AI and institutions</span></p>
+      <p>hi, i’m Bhishma. welcome to my small corner of the internet.</p>
+      <p>i write about systems, AI, institutions, programming, math, psychology, and whatever i’m trying to understand. i use this space to work through ideas in public.</p>
+      <nav class="hero-links" aria-label="Explore the site">
+        <a class="btn primary" href="/writing/">Writing</a>
+        <a class="btn" href="/projects/">Projects</a>
+        <a class="btn" href="/about/">About</a>
+      </nav>
+      <nav class="hero-links small" aria-label="More">
+        <a class="btn sm" href="/shower-thoughts/">Shower thoughts</a>
+        <a class="btn sm" href="/resources/">Resources</a>
+        <a class="btn sm" href="/contact/">Contact</a>
+      </nav>
     </div>
-  </div>
-  <section class="home">
-    <p>hi, i’m Bhishma. welcome to my small corner of the internet.</p>
-    <p>i write about systems, AI, institutions, programming, math, psychology, and whatever i’m trying to understand.</p>
-    <p>i use this space to work through ideas in public.</p>
+    <figure class="hero-portrait">
+      <img src="/images/about-japan.webp" alt="Bhishma Raj standing inside a train in Japan" width="320" height="320" />
+    </figure>
+  </section>
 
-    <hr />
-    <nav class="home-links" aria-label="Explore the site">
-      <a href="/writing">writings</a>
-      <a href="/projects">projects</a>
-      <a href="/about">about</a>
-      <a href="/contact">contact</a>
-      <a href="/resources">resources</a>
-    </nav>
+  <section class="band" aria-labelledby="highlights-heading">
+    <div class="band-head">
+      <h2 id="highlights-heading">Highlights</h2>
+      <a class="band-more" href="/projects/">All projects</a>
+    </div>
+    <ol class="card-grid" role="list">
+      {highlights.map((project) => <li><ProjectCard project={project} /></li>)}
+    </ol>
+  </section>
 
-    <section class="agi" aria-labelledby="agi-heading">
-      <h2 id="agi-heading">AGI</h2>
-      <div class="agi-grid">
-        <div>
-          <h3>Writing</h3>
-          <ul role="list">{agiPosts.map((p) => <li><a href={`/writing/${p.id}/`}>{p.data.title}</a> <NewBadge date={p.data.date} /></li>)}</ul>
-        </div>
-        <div>
-          <h3>Projects</h3>
-          <ul role="list">{agiProjects.map((p) => <li><a href={`/projects/${p.id}/`} title={p.data.description}>{p.data.title}</a></li>)}</ul>
-        </div>
-        <div>
-          <h3>Resources</h3>
-          <ul role="list">{agiResources.map((r) => <li><a href={r.href}>{r.title}</a></li>)}</ul>
-        </div>
+  <section class="band agi" aria-labelledby="agi-heading">
+    <div class="band-head"><h2 id="agi-heading">AGI</h2></div>
+    <div class="agi-grid">
+      <div>
+        <p class="eyebrow">Writing</p>
+        <ul role="list">{agiPosts.map((p) => <li><a href={`/writing/${p.id}/`}>{p.data.title}</a> <NewBadge date={p.data.date} /></li>)}</ul>
       </div>
-    </section>
+      <div>
+        <p class="eyebrow">Projects</p>
+        <ul role="list">{agiProjects.map((p) => <li><a href={`/projects/${p.id}/`} title={p.data.description}>{p.data.title}</a> <NewBadge date={p.data.date} /></li>)}</ul>
+      </div>
+      <div>
+        <p class="eyebrow">Resources</p>
+        <ul role="list">{agiResources.map((r) => <li><a href={r.href}>{r.title}</a></li>)}</ul>
+      </div>
+    </div>
+  </section>
 
-
-    <section class="whats-new" aria-labelledby="whats-new-heading">
-      <h2 id="whats-new-heading">What's new</h2>
-      <ul class="latest-posts" role="list">
-        {latestPosts.map((post) => (
-          <li>
-            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-            <span><a href={`/writing/${post.id}/`}>{post.data.title}</a> <NewBadge date={post.data.date} /></span>
-          </li>
-        ))}
-      </ul>
-    </section>
+  <section class="band now" aria-labelledby="whats-new-heading">
+    <div>
+      <h2 id="whats-new-heading">What’s new</h2>
+      <p class="eyebrow"><a href="/writing/">All writing</a></p>
+    </div>
+    <ul class="dot-list" role="list">
+      {latestPosts.map((post) => (
+        <li>
+          <a href={`/writing/${post.id}/`}>{post.data.title}</a> <NewBadge date={post.data.date} />
+          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        </li>
+      ))}
+    </ul>
   </section>
 </BaseLayout>
-
-<style>
-  .agi { margin-top: 3rem; padding: 1.2rem 1.3rem 1.3rem; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; background: color-mix(in srgb, var(--paper-soft) 70%, transparent); }
-  .agi h2 { margin: 0 0 1rem; font-size: 1.35rem; }
-  .agi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
-  .agi h3 { margin: 0 0 .5rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-  .agi ul { margin: 0; padding: 0; list-style: none; }
-  .agi li { padding: .3rem 0; line-height: 1.35; font-size: .95rem; }
-  .agi li span { display: block; font-size: .8rem; color: var(--muted); }
-  @media (max-width: 760px) { .agi-grid { grid-template-columns: 1fr; gap: 1rem; } }
-  .whats-new h2 { margin: 3rem 0 1rem; font-size: 1.35rem; }
-  .latest-posts { margin: 0; padding: 0; list-style: none; }
-  .latest-posts li {
-    display: grid;
-    grid-template-columns: 6.5rem minmax(0, 1fr);
-    gap: .75rem;
-    align-items: baseline;
-    padding-block: .6rem;
-    border-top: 1px solid var(--line);
-  }
-  .latest-posts time { color: var(--muted); font-size: .8rem; }
-
-  @media (max-width: 500px) {
-    .latest-posts li { grid-template-columns: 1fr; gap: .1rem; }
-  }
-</style>

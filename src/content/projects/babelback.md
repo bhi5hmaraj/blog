@@ -3,6 +3,7 @@ title: BabelBack
 description: "Understand songs in languages you don't speak."
 date: 2025-08-02
 tags: [multimodal-ai, translation, music]
+cover: /media/babelback/cover.jpg
 draft: false
 ---
 

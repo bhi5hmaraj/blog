@@ -3,6 +3,7 @@ title: meld
 description: "Run a team of coding agents on one task, and get back one tested change."
 date: 2026-11-03
 tags: [ai-agents, developer-tools, open-source]
+cover: /media/meld/cover.jpg
 draft: false
 ---
 

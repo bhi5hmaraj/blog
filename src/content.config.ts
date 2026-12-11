@@ -21,6 +21,7 @@ const projects = defineCollection({
     status: z.enum(["live", "archived"]).default("live"),
     featured: z.boolean().default(false),
     demo: z.string().optional(),
+    cover: z.string().optional(),
   }),
 });
 

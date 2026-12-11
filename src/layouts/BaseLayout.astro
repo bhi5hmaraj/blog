@@ -1,5 +1,8 @@
 ---
 import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource-variable/oswald/wght.css";
+import "@fontsource-variable/jost/wght.css";
+import "@fontsource-variable/jost/wght-italic.css";
 import "katex/dist/katex.min.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -9,18 +12,20 @@ interface Props {
   title?: string;
   description?: string;
   minimal?: boolean;
+  home?: boolean;
 }
 
 const {
   title = "Bhishma Raj",
   description = "Writing about systems, AI, institutions, programming, math, psychology, and things I am trying to understand.",
   minimal = false,
+  home = false,
 } = Astro.props;
 const pageTitle = title === "Bhishma Raj" ? title : `${title} | Bhishma Raj`;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -29,12 +34,12 @@ const pageTitle = title === "Bhishma Raj" ? title : `${title} | Bhishma Raj`;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <script is:inline>
       try {
-        if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+        document.documentElement.dataset.theme = localStorage.getItem("theme") === "light" ? "light" : "dark";
       } catch {}
     </script>
     <title>{pageTitle}</title>
   </head>
-  <body class:list={{ minimal }}>
+  <body class:list={{ minimal, home }}>
     <a class="skip-link" href="#content">Skip to content</a>
     {!minimal && <Header />}
     <main id="content">

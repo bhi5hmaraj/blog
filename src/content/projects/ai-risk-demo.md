@@ -5,6 +5,7 @@ featured: true
 demo: /demos/ai-risk/
 date: 2025-08-02
 tags: [ai-safety, reinforcement-learning]
+cover: /media/ai-risk/cover.jpg
 draft: false
 ---
 
