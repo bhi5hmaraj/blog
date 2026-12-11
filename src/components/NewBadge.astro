@@ -1,0 +1,7 @@
+---
+// Shows "new" on items dated within the last 14 days. The check runs in the
+// visitor's browser (see BaseLayout), so badges expire without a rebuild.
+interface Props { date: Date }
+const { date } = Astro.props;
+---
+<span class="new-badge" data-new-date={date.toISOString()} hidden>new</span>

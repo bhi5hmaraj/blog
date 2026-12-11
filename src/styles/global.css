@@ -366,6 +366,20 @@ article {
   font-size: .78rem;
   line-height: 1.5;
 }
+.new-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0 .45rem;
+  background: var(--accent);
+  color: var(--paper);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: .68rem;
+  letter-spacing: .06em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.new-badge[hidden] { display: none; }
 .draft-badge::before { content: "✎"; margin-right: .2em; font-family: Georgia, serif; font-size: .7em; }
 .metadata {
   color: var(--muted);

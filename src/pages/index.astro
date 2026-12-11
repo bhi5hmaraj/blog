@@ -1,4 +1,5 @@
 ---
+import NewBadge from "../components/NewBadge.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import { getPublishedPosts } from "../lib/posts";
@@ -48,7 +49,7 @@ const formatDate = (date: Date) =>
       <div class="agi-grid">
         <div>
           <h3>Writing</h3>
-          <ul role="list">{agiPosts.map((p) => <li><a href={`/writing/${p.id}/`}>{p.data.title}</a></li>)}</ul>
+          <ul role="list">{agiPosts.map((p) => <li><a href={`/writing/${p.id}/`}>{p.data.title}</a> <NewBadge date={p.data.date} /></li>)}</ul>
         </div>
         <div>
           <h3>Projects</h3>
@@ -68,7 +69,7 @@ const formatDate = (date: Date) =>
         {latestPosts.map((post) => (
           <li>
             <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-            <a href={`/writing/${post.id}/`}>{post.data.title}</a>
+            <span><a href={`/writing/${post.id}/`}>{post.data.title}</a> <NewBadge date={post.data.date} /></span>
           </li>
         ))}
       </ul>

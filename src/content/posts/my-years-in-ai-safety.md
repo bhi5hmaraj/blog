@@ -1,0 +1,99 @@
+---
+title: "My years in AI safety"
+description: "How my involvement in AI safety changed from 2020 to 2026: from the classic arguments, to worry, to doubting the framing itself."
+date: 2026-12-11
+tags: [ai-safety, ea, handwritten]
+draft: false
+---
+
+**TL;DR:** I came in through the classic arguments. After EAG in 2022 I moved my career towards AI. In 2025 I worked on it harder than ever, and in 2026 I started to doubt the framing itself. I stayed out of the field to keep my thinking clear, and only recently saw that staying out has its own traps. My views on the technical work are in a separate post, [My current understanding of the "AI safety" landscape](/writing/current-ai-safety-landscape/).
+
+This is a brainstorm, not an essay. I've thought about AI safety since around 2020, and most of what I wrote about it was never public.
+
+## 2020: the classic arguments
+
+Yudkowsky, Bostrom and agent foundations got me started, along with the classic arguments: instrumental convergence and the orthogonality thesis.
+
+## 2021: the fellowship
+
+I did the EA Cambridge AGI Safety Fundamentals fellowship. [BlueDot Impact](https://bluedot.org/) later grew out of EA Cambridge.
+
+## 2022: EAG and a career shift
+
+I went to EAGx Oxford and EAG London. I met many people there, including Yudkowsky and some of Anthropic's early staff. People had only just started talking about Anthropic then. Look where it is now.
+
+EAG changed my direction. I started moving my career towards AI, and at work I took on more ML tasks. Those were good moves.
+
+That year my friend Aditya Prasad and I gave a talk at IIT Madras. Hardly anyone cared back then; a handful of people came. It's strange to have been early and then watch everything change so fast.
+
+## 2023: ChatGPT
+
+ChatGPT came out, and AI safety stopped being a niche topic. That year I gave a talk at IIIT Hyderabad, and my slides from it show where I stood then.
+
+## 2024: a pause
+
+Not much happened for me in 2024. I knew AI was progressing, and we made predictions. That progress was the main reason for the first [Epistemic Experiments alignment retreat](https://www.epistemic-experiments.org/).
+
+## 2025: the turning point
+
+2025 changed how I saw things.
+
+- **Gradual disempowerment.** The [gradual disempowerment](https://gradual-disempowerment.ai/) argument changed my view of the risk. It isn't only a takeover. People could slowly lose their say as AI takes over the economy and the state.
+- **A flurry of work.** I started [Superposition](/projects/superposition/), on power and the economy after AGI. I took a [d/acc](https://vitalik.eth.link/general/2025/01/05/dacc2.html) stance. I built [Simulacra](/projects/simulacra/) and talked about it at EAGx Delhi, where I saw how many people wanted to do this work.
+- **It felt obvious.** Announcements kept coming, and models won gold at the IMO and the IOI. It was obvious where this was going.
+- **It cost me.** I was more worried than ever. It hurt my health and my outlook on life.
+- **Distance from EA.** I grew skeptical of EA as a movement and of how it reasons. It's not the people. EA was becoming big EA, a lot of money was pouring in, and I felt the money was changing how people thought. So I kept my distance. More on this in [EA, rats, and AI safety](/writing/ea-rats-and-ai-safety/).
+
+## 2026: questioning the framing
+
+In 2026 I went to the AI Impact Summit in Delhi. Things looked bleak. The officials there didn't seem to know what was coming, and nobody had a clear answer.
+
+Then I realised the framing itself might be wrong. Working in AI safety only makes sense if something bad is going to happen. So you're stuck in a loop: something bad is coming, so I have to act.
+
+I need to read more before I can make this argument properly. But part of it is funding, and we need more sources of it. Nobody stops you from thinking what you like, but money shapes how you think. You keep asking yourself how your prospects will be affected, and whether you're taking the accepted positions.
+
+### Start with power, not risk
+
+I don't want to split the world into safe and unsafe. There are catastrophic risks. But first we should ask what we gain, what we want, and who holds the power.
+
+Seen that way, the picture is clear. The labs are racing. AI is now a geopolitical issue, and chips are a matter of national security, because these models will matter in every kind of knowledge work. They are far more capable than before. They have started taking on problems like the Riemann hypothesis and the Millennium Prize problems. Robotics is moving fast too.
+
+### The race runs on anxiety
+
+EAs are still confused. They have also become prominent: Trump tweets about them, they lobby, and they are moving up in politics. They are not bystanders. Many of Anthropic's leaders are EAs, and so are many of its employees.
+
+Underneath it all is unease and a lack of trust. Nobody wants to be left behind, so everyone races. Nobody wants to end up powerless, but nobody knows what they'd do with the power. People say they're doing it to cure cancer, and that is a big part of it. But part of it is anxiety.
+
+### My objections to mechanistic interpretability
+
+I've also turned against most technical agendas. Since 2025 I've felt most of them don't help much. Mechanistic interpretability says: we have a black box, so let's probe the weights, understand what's happening, and use that. There is real work here, like sparse autoencoders. But I have three objections.
+
+1. **It's dual-use.** Nobody can make sure understanding is used only for safety. Nuclear physics gave us both reactors and bombs. I can live with this one, though, because most of these discoveries would happen anyway, with or without safety researchers.
+2. **It draws attention from neglected work.** My objection isn't to the field itself. It's to how much attention it gets compared with other ways of making things go well.
+3. **It assumes we build it.** The plan quietly assumes we want powerful AI and only need to make it go well. It never asks whether we should build it at all if it's likely to go badly. If it is, safety work might do more harm than good, because it speeds up deployment. Making AI "safe" isn't the same as getting where we want to go.
+
+The longer argument is in [My current understanding of the "AI safety" landscape](/writing/current-ai-safety-landscape/).
+
+### Follow the money
+
+I distrust any ideology that hands you a clear path: here are the good guys, do this. Follow the money, the intentions and the conflicts of interest. Most people don't lie, but they don't tell the whole truth either.
+
+Now that the field is mainstream, many people treat it as just another job. But the stakes are high.
+
+Evals are an example. Organisations like METR do good technical work to track progress, and that informs policy. As it was explained to me, evals don't decide whether a model is good or bad. They give a lower bound on what models can do, because labs don't release their internal models. The idea is that this information helps people see what is going wrong and hold labs to account. But the information is incomplete. And there are conflicts of interest: people hold equity, have to follow the labs' rules, and have little power.
+
+### Staying out has its own traps
+
+I've watched this field and talked to people in it for years, but I never wanted to work in it directly. I was afraid it would change how I think and how freely I could speak.
+
+I've seen what happens to people inside. You start to believe you're the safety side and the accelerationists are the bad people, so you stop talking to them. That clouds your judgment too.
+
+Recent conversations with friends showed me the other side. Staying out let me watch and criticise. But what I did instead, working at a for-profit and on capabilities, has its own side effects. I avoided one set of problems and took on another. I tried to stand in both camps and ended up doing neither well.
+
+None of this is clear-cut. People have competing incentives. Some hedge, like Jaan Tallinn funding both capabilities and safety, while pause advocacy and political work stay neglected. These are moral mazes, and getting out of one doesn't mean you're out of the others. I couldn't see mine. Looking back, it's obvious. That's why retrospectives like this one are worth doing: without them you get lost in the details.
+
+## What now
+
+I need to decide and commit. First, I want to talk to people and see how the field works now that it has matured.
+
+Maybe I'm being too hard on safety work. Maybe I'm reacting to people who never voice these doubts and paint a rosy picture: we're the good guys, we'll save the world. Things aren't black and white. That's probably obvious to many people. But I had put this field on a pedestal, and only now do I see how grey it is.
