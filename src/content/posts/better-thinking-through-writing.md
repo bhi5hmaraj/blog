@@ -55,3 +55,16 @@ draft: false
     - the more I think about it, I feel convinced that wielding llms would require ICs to develop some managerial/executive thinking
         - as much as I abhor the M word, we can study an activity without falling for the ugh field beliefs that we have associated to it based on our experience.
         - how do small group of humans run large corps, governments, armies, etc. where they dont have the full context of everything that's happening?
+
+## Update, December 2026: Scott Adams on simple writing
+
+Scott Adams's short post [The Day You Became a Better Writer](https://www.goodreads.com/author_blog_posts/8931381-the-day-you-became-a-better-writer-2nd-look) (2007) says he learned most of what matters in a one-day business writing course. His rules, as I read them:
+
+- **Simple persuades.** A good argument in five sentences beats a brilliant one in a hundred.
+- **Cut extra words.** Words like "very" feel like they add something. They don't.
+- **Open with a hook.** The first sentence has to make the reader curious, so rewrite it until it does.
+- **Write short sentences.** Put one thought in each.
+- **Put the actor before the action.** "The boy hit the ball" reads faster than "the ball was hit by the boy", because readers picture the subject first.
+- **For humour, pick vivid words.** The structure stays simple; the word choice does the work.
+
+These are rules for writing for others, not writing for thinking. But they fit the last step of my algorithm: once the thinking is done, prune.

@@ -1,0 +1,16 @@
+---
+import AboutLayout from "../../layouts/AboutLayout.astro";
+const sheet = "https://docs.google.com/spreadsheets/d/1FHx13HKJvHFiJ3PNvAlcI-k4LyjSsp7M_6CaW7-e3g8/edit";
+---
+
+<AboutLayout frontmatter={{ title: "Uber links", description: "Every link Bhishma Raj has saved, in one sheet." }}>
+  <h1>Uber links</h1>
+  <p>Everything I save ends up in one sheet: articles, papers, talks, threads and tools.</p>
+
+  <ul>
+    <li><a href={`${sheet}?gid=0#gid=0`}>Links sheet</a>: what I'm reading now, ranked by pairwise comparison.</li>
+    <li><a href={`${sheet}?gid=2050623372#gid=2050623372`}>Old links</a>: about 1,200 links I saved to Telegram from April 2025 to October 2026.</li>
+  </ul>
+
+  <p>The AI ones are summarised on the <a href="/ai-progress-tracker/">AI progress tracker</a>.</p>
+</AboutLayout>
