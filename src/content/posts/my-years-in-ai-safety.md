@@ -135,6 +135,17 @@ Now that the field is mainstream, many people treat it as just another job. But 
 
 Evals are an example. Organisations like METR do good technical work to track progress, and that informs policy. As it was explained to me, evals don't decide whether a model is good or bad. They give a lower bound on what models can do, because labs don't release their internal models. The idea is that this information helps people see what is going wrong and hold labs to account. But the information is incomplete. And there are conflicts of interest: people hold equity, have to follow the labs' rules, and have little power.
 
+### Don't default to a nonprofit
+
+The funding picture pushed me towards a view I'd been circling for a while: if you want to help AI go well, a for-profit is often a better vehicle than a nonprofit. Manifund puts the case well in [Don't default to nonprofit](https://manifund.substack.com/p/dont-default-to-nonprofit) (July 2026), and it matches what I'd come to think:
+
+- **Feedback from reality.** A nonprofit hears from its donors every few months, through a long chain of reasoning about what would be good for others. A company hears from its users every day, through what they will actually pay for.
+- **No grantmaker bottleneck.** A field that leans on a handful of trusted funders can only grow as fast as they can make decisions. Markets let good work grow without asking permission.
+- **Room to grow.** Equity and revenue let a company compound, hire well and reach a scale that donations rarely fund.
+- **Money that funds the next round.** Today's safety money exists because people like Moskovitz built companies.
+
+Neither structure is pure. Both drift towards whatever pays the bills, and making money doesn't prove you're doing good: a company can profit from harm, addiction or capture. So the better question isn't "do good or make money?" but "what value am I trying to create, and which source of money tracks it best?" For a lot of what I care about, tools that serve their users, I think the answer is a company.
+
 ### Staying out has its own traps
 
 I've watched this field and talked to people in it for years, but I never wanted to work in it directly. I was afraid it would change how I think and how freely I could speak.
