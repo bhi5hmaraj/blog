@@ -10,7 +10,9 @@ interface Props {
 }
 
 const { post, basePath = "writing" } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const outline = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const showOutline = outline.filter((h) => h.depth === 2).length >= 3 || outline.length >= 5;
 const date = post.data.date.toLocaleDateString("en-GB", {
   day: "numeric",
   month: "long",
@@ -30,9 +32,36 @@ const date = post.data.date.toLocaleDateString("en-GB", {
         {post.data.tags.map((tag) => <span><a class:list={{ "ai-badge": tag === "ai-assisted", "hand-badge": tag === "handwritten", "quick-take-badge": tag === "quick-takes" }} href={`/${basePath}/?tag=${encodeURIComponent(tag)}`}>{tag}</a></span>)}
       </div>
     </header>
+    {showOutline && (
+      <aside class="outline" aria-label="Outline">
+        <details class="outline-box" open>
+          <summary>Outline</summary>
+          <ol>
+            {outline.map((h) => <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+          </ol>
+        </details>
+      </aside>
+    )}
     <div class="article-body">
       <Content />
     </div>
     <HypothesisComments />
   </article>
+  {showOutline && (
+    <script is:inline>
+      (() => {
+        const links = [...document.querySelectorAll(".outline a")];
+        const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+        const box = document.querySelector(".outline-box");
+        if (box && !matchMedia("(min-width: 1440px)").matches) box.open = false;
+        const mark = () => {
+          let current = targets[0];
+          for (const t of targets) if (t.getBoundingClientRect().top < 140) current = t;
+          links.forEach((a) => a.classList.toggle("active", current && a.hash === "#" + current.id));
+        };
+        addEventListener("scroll", mark, { passive: true });
+        mark();
+      })();
+    </script>
+  )}
 </BaseLayout>

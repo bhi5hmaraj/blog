@@ -74,6 +74,17 @@ I've also turned against most technical agendas. Since 2025 I've felt most of th
 
 The longer argument is in [My current understanding of the "AI safety" landscape](/writing/current-ai-safety-landscape/).
 
+### Technical safety alone isn't enough
+
+In April 2025 I wrote down why technical safety work, however good, can't carry the load on its own. The full version is in [Superposition](/projects/superposition/#why-technical-ai-safety-alone-may-not-be-enough-the-case-for-governance). In short:
+
+1. **Interpretability won't reliably catch deception.** The tools are young and face deep problems, superposition among them. Even good tools can't prove a negative: not finding deception doesn't mean it isn't there, especially in a system smart enough to hide it. [Neel Nanda makes this case](https://www.lesswrong.com/posts/PwnadG4BFjaER3MGf/interpretability-will-not-reliably-find-deceptive-ai) and treats interpretability as one layer of defence, not a silver bullet.
+2. **The people who build safety tools don't decide how AI is used.** A system we can "read" can still be deployed to concentrate control or manipulate people. Understanding the engine says nothing about the driver.
+3. **Alignment doesn't answer who the operator is.** Technical alignment makes an AI do what its operator wants. An AI perfectly aligned to a small, unaccountable group could still disempower everyone else.
+4. **So we need governance too.** The [MIRI Technical Governance Team](https://techgov.intelligence.org/research/ai-governance-to-avoid-extinction) lists what that takes: ways to monitor AI development and govern compute, including an off switch; institutions that can oversee AI; and international agreements that can be verified.
+
+None of this means stopping technical work. It means that for the risks of the next few years, above all power concentration, we need work on the politics and economics in parallel.
+
 ### Follow the money
 
 I distrust any ideology that hands you a clear path: here are the good guys, do this. Follow the money, the intentions and the conflicts of interest. Most people don't lie, but they don't tell the whole truth either.

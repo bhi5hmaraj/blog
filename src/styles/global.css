@@ -1,27 +1,3 @@
-@font-face {
-  font-family: "ET Book";
-  src: url("/fonts/et-book/et-book-roman.woff") format("woff");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "ET Book";
-  src: url("/fonts/et-book/et-book-italic.woff") format("woff");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "ET Book";
-  src: url("/fonts/et-book/et-book-bold.woff") format("woff");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   --paper: #f5f0e4;
   --paper-soft: #ebe4d2;
@@ -35,7 +11,6 @@
   --sun-bounce: #e9c77e;
   --display: "Oswald Variable", "Arial Narrow", Impact, sans-serif;
   --sans: "Jost Variable", Jost, ui-sans-serif, system-ui, sans-serif;
-  --serif: "ET Book", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
   --theme-ease: cubic-bezier(.455, .19, 0, .985);
 }
@@ -44,7 +19,7 @@
 
 html {
   color-scheme: light;
-  font-size: 18px;
+  font-size: 19px;
 }
 
 body {
@@ -467,7 +442,7 @@ html.theme-transition body { transition: background-color 1.4s var(--theme-ease)
 }
 
 @media (max-width: 600px) {
-  html { font-size: 17px; }
+  html { font-size: 18px; }
   .site-header { align-items: flex-start; flex-wrap: wrap; }
   .site-header nav { flex-wrap: wrap; }
   .site-footer { flex-direction: column; }
@@ -612,11 +587,10 @@ a:hover { color: var(--accent); }
 .post-list > li > a:hover { color: var(--accent); }
 .post-list p { font-size: .98rem; }
 .article-header h1 { margin-bottom: .8rem; }
-.article-body { font-family: var(--serif); font-size: 1.3rem; line-height: 1.6; }
+.article-body { font-size: 1.12rem; line-height: 1.72; }
 .article-body :is(h2, h3) { font-family: var(--display); }
 .article-body a { color: var(--ink); text-decoration-color: var(--accent); }
 .article-body a:hover { color: var(--accent); }
-.article-body :is(.funding-chart, .overlap-table, figcaption, table, pre) { font-family: var(--sans); }
 blockquote { border-left-color: var(--accent); font-style: italic; }
 .new-badge { color: var(--paper); }
 
@@ -629,7 +603,7 @@ blockquote { border-left-color: var(--accent); font-style: italic; }
 }
 @media (max-width: 600px) {
   .card-grid, .project-grid { grid-template-columns: 1fr; }
-  .article-body { font-size: 1.2rem; }
+  .article-body { font-size: 1.06rem; }
   .site-header nav { gap: .8rem 1rem; }
 }
 body.home .site-name { display: none; }
@@ -780,3 +754,21 @@ html[data-theme="dark"] .falling-leaves i { animation-name: leaf-fall-dark; }
 @keyframes leaf-fall-dark { 0% { opacity: 0; transform: translate(0,0) rotate(0deg); } 8% { opacity: .35; } 25% { transform: translate(-6vw,28vh) rotate(70deg); } 50% { transform: translate(3vw,55vh) rotate(150deg); } 75% { transform: translate(-4vw,82vh) rotate(250deg); } 90% { opacity: .3; } 100% { opacity: 0; transform: translate(2vw,115vh) rotate(330deg); } }
 @media (prefers-reduced-motion: reduce) { .falling-leaves { display: none; } }
 .hero, .band { position: relative; z-index: 1; }
+
+/* Post outline: sticky in the left margin on wide screens, a collapsible box above the text otherwise */
+article { position: relative; }
+.outline { margin: 0 0 2.5rem; }
+.outline-box summary { cursor: pointer; color: var(--accent); font-size: .68rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.outline ol { margin: .7rem 0 0; padding: 0; list-style: none; border-left: 1px solid var(--line); }
+.outline li { margin: 0; }
+.outline li.d3 { padding-left: .8rem; }
+.outline a { display: block; padding: .22rem 0 .22rem .8rem; margin-left: -1px; border-left: 2px solid transparent; color: var(--ink-soft); font-size: .8rem; line-height: 1.35; text-decoration: none; }
+.outline li.d3 a { font-size: .76rem; color: var(--muted); }
+.outline a:hover { color: var(--accent); }
+.outline a.active { border-left-color: var(--accent); color: var(--ink); font-weight: 500; }
+@media (min-width: 1440px) {
+  .outline { position: absolute; top: 0; bottom: 0; right: calc(100% + 2rem); width: 11rem; margin: 0; }
+  .outline-box { position: sticky; top: 2rem; max-height: calc(100vh - 4rem); overflow-y: auto; }
+  .outline-box summary { list-style: none; pointer-events: none; }
+  .outline-box summary::-webkit-details-marker { display: none; }
+}
