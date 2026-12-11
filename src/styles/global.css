@@ -584,3 +584,26 @@ html.theme-transition body { transition: background-color 1.4s var(--theme-ease)
 .pipeline .pgroup { fill: none; stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 5 4; }
 .pipeline .pzone { fill: var(--paper-soft); stroke: none; }
 .automaton svg, .meta svg { min-width: 36rem; }
+
+/* Derived bar chart in posts (e.g. AI safety funding) */
+.funding-chart { margin: 2rem 0; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper-soft); }
+.funding-chart figcaption { margin: 0 0 1rem; font-size: .95rem; line-height: 1.45; color: var(--ink-soft); }
+.funding-chart figcaption strong { color: var(--ink); }
+.fbars { display: grid; gap: .45rem; }
+.fbar { display: grid; grid-template-columns: minmax(9rem, 15rem) 1fr 8.5rem; align-items: center; gap: .75rem; font-size: .85rem; }
+.fname { line-height: 1.25; }
+.ftrack { height: .8rem; border-radius: 2px; background: color-mix(in srgb, var(--line) 45%, transparent); }
+.ffill { display: block; height: 100%; border-radius: 2px; background: var(--muted); }
+.fbar.top .ffill { background: var(--accent); }
+.fbar.top .fname, .fbar.top .fval { font-weight: 600; color: var(--ink); }
+.fval { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .75rem; color: var(--ink-soft); white-space: nowrap; }
+.fsource { margin: 1rem 0 0; font-size: .78rem; color: var(--muted); }
+@media (max-width: 600px) {
+  .fbar { grid-template-columns: 1fr auto; }
+  .ftrack { grid-column: 1 / -1; grid-row: 2; }
+}
+.overlap-table { overflow-x: auto; margin: 1.5rem 0; }
+.overlap-table table { width: 100%; border-collapse: collapse; font-size: .88rem; line-height: 1.45; }
+.overlap-table th { text-align: left; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .72rem; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding: .4rem .6rem .4rem 0; }
+.overlap-table td { vertical-align: top; border-bottom: 1px solid var(--line); padding: .55rem .6rem .55rem 0; }
+.overlap-table td:nth-child(2) { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .78rem; min-width: 8rem; }

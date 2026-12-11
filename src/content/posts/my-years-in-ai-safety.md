@@ -78,6 +78,38 @@ The longer argument is in [My current understanding of the "AI safety" landscape
 
 I distrust any ideology that hands you a clear path: here are the good guys, do this. Follow the money, the intentions and the conflicts of interest. Most people don't lie, but they don't tell the whole truth either.
 
+The money is also concentrated. [AISafety.fund](https://aisafety.fund/flows?k-gov=0&k-labs=0&t-gov=0&labcap=0&k-race=0&showintermediaries) tracks \$3.88B of philanthropic grants to AI safety. One funder, Coefficient Giving, decided where 57% of it went. When one funder sets most of the agenda, it shapes what the field thinks is worth doing.
+
+<figure class="funding-chart">
+  <figcaption><strong>Who decides where AI safety philanthropy goes</strong><br>Grants by the funder that chose them, 2007–2026. Total: $3.88B.</figcaption>
+  <div class="fbars">
+    <div class="fbar top"><span class="fname">Coefficient Giving (formerly Open Philanthropy)</span><span class="ftrack"><span class="ffill" style="width:100.0%"></span></span><span class="fval">$2.21B · 57%</span></div>
+    <div class="fbar"><span class="fname">Future of Life Institute</span><span class="ftrack"><span class="ffill" style="width:23.1%"></span></span><span class="fval">$511M · 13%</span></div>
+    <div class="fbar"><span class="fname">Longview Philanthropy</span><span class="ftrack"><span class="ffill" style="width:15.4%"></span></span><span class="fval">~$341M · 9%</span></div>
+    <div class="fbar"><span class="fname">Survival and Flourishing Fund</span><span class="ftrack"><span class="ffill" style="width:8.4%"></span></span><span class="fval">$185M · 5%</span></div>
+    <div class="fbar"><span class="fname">Schmidt Sciences</span><span class="ftrack"><span class="ffill" style="width:6.3%"></span></span><span class="fval">$140M · 4%</span></div>
+    <div class="fbar"><span class="fname">OpenAI</span><span class="ftrack"><span class="ffill" style="width:4.6%"></span></span><span class="fval">$102M · 3%</span></div>
+    <div class="fbar"><span class="fname">Everyone else</span><span class="ftrack"><span class="ffill" style="width:17.7%"></span></span><span class="fval">~$391M · 10%</span></div>
+  </div>
+  <p class="fsource">Source: <a href="https://aisafety.fund/flows?k-gov=0&k-labs=0&t-gov=0&labcap=0&k-race=0&showintermediaries">AISafety.fund money flows</a>, philanthropy only, read on 11 December 2026. Most of Coefficient Giving's money comes from one donor, Dustin Moskovitz ($2.33B).</p>
+</figure>
+
+The same people often fund both sides. Several of the largest safety donors also put money into the labs building the systems:
+
+<div class="overlap-table">
+
+| Funder | Safety money (AISafety.fund) | Capabilities stake |
+| --- | --- | --- |
+| [Dustin Moskovitz](https://aisafety.fund/dustin-moskovitz) | \$2.33B (via Coefficient Giving) | Invested in [Anthropic's Series A](https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems) (2021). Open Philanthropy's [\$30M grant to OpenAI](https://www.openphilanthropy.org/grants/openai-general-support) (2017) came with a board seat. |
+| [Jaan Tallinn](https://aisafety.fund/jaan-tallinn) | ~\$196M | Early investor in DeepMind. Led [Anthropic's \$124M Series A](https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems) (2021). |
+| [Eric Schmidt](https://aisafety.fund/eric-and-wendy-schmidt) | \$140M (via Schmidt Sciences) | Invested in [Anthropic's Series A](https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems) (2021). |
+| [Sam Bankman-Fried / FTX](https://aisafety.fund/ftx-future-fund) | ~\$60M | Led [Anthropic's \$580M Series B](https://www.anthropic.com/news/anthropic-raises-series-b-to-build-safe-reliable-ai) (2022), putting in about \$500M. |
+| [Elon Musk](https://aisafety.fund/elon-musk) | ~\$55M | Co-founded OpenAI, then founded xAI. |
+
+</div>
+
+Some of them say their returns will go back into philanthropy. That may be true, and the problem remains: the people deciding what counts as safety work also own part of the race.
+
 Now that the field is mainstream, many people treat it as just another job. But the stakes are high.
 
 Evals are an example. Organisations like METR do good technical work to track progress, and that informs policy. As it was explained to me, evals don't decide whether a model is good or bad. They give a lower bound on what models can do, because labs don't release their internal models. The idea is that this information helps people see what is going wrong and hold labs to account. But the information is incomplete. And there are conflicts of interest: people hold equity, have to follow the labs' rules, and have little power.
