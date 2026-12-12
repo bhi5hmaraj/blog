@@ -20,7 +20,7 @@
       void document.documentElement.offsetWidth;
       document.documentElement.classList.add("theme-transition");
       document.documentElement.dataset.theme = dark ? "dark" : "light";
-      try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+      try { localStorage.setItem("site-theme", dark ? "dark" : "light"); } catch {}
       update();
       window.setTimeout(() => document.documentElement.classList.remove("theme-transition"), 1800);
     });
