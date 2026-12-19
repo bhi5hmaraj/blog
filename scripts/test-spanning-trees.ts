@@ -69,6 +69,18 @@ for (const sampler of Object.values(samplers)) {
     else console.log(`     ${sampler.name} on ${graphName} (not claimed uniform): ${summary}`);
   }
 }
+// On a 4 × 4 grid (100,352 trees), recursion several levels deep: edge frequencies still match resistances
+{
+  const grid = Graph.grid(4, 4);
+  const resistances = effectiveResistances(grid);
+  for (const sampler of Object.values(samplers).filter(({ isUniform }) => isUniform)) {
+    const random = seededRandom(13), timesEachEdge = new Map<string, number>(), sampleCount = 40000;
+    for (let sample = 0; sample < sampleCount; sample++)
+      for (const edge of sampleSpanningTree(grid, sampler, random)) timesEachEdge.set(edgeKey(edge), (timesEachEdge.get(edgeKey(edge)) ?? 0) + 1);
+    const worstGap = Math.max(...resistances.map(({ edge, resistance }) => Math.abs((timesEachEdge.get(edgeKey(edge)) ?? 0) / sampleCount - resistance)));
+    check(worstGap < 0.015, `${sampler.name} on a 4 × 4 grid: edge frequencies match resistances (worst gap ${worstGap.toFixed(4)})`);
+  }
+}
 {
   const kruskal = frequencies(house, samplers.kruskal, 200000, 11);
   check(kruskal.lowest < 0.9, `random-order Kruskal is biased on the house: least likely tree at ${kruskal.lowest.toFixed(2)} × uniform`);

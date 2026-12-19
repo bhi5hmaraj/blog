@@ -1,6 +1,7 @@
 // Spanning tree samplers, one strategy per algorithm. Each runs step by step,
 // so a figure can animate it, and returns the finished tree.
 import { UnionFind, type Edge, type Graph, type SpanningTree, type Vertex } from "./graph.ts";
+import { HarveyXuSampler } from "./harvey-xu.ts";
 import { mathRandom, randomElement, randomInteger, shuffledRange, type RandomSource } from "./random.ts";
 
 // #region strategy
@@ -21,6 +22,8 @@ export interface SpanningTreeSampler {
   readonly name: string;
   /** Whether every spanning tree is equally likely. */
   readonly isUniform: boolean;
+  /** Whether `start` matters: a walk's first vertex or a root. Edge-by-edge samplers ignore it. */
+  readonly usesStartVertex: boolean;
   /** Run from `start`, yielding each step and returning the tree. */
   run(graph: Graph, start: Vertex, random: RandomSource): SamplerRun;
 }
@@ -30,6 +33,7 @@ export interface SpanningTreeSampler {
 /** Aldous–Broder: walk at random, keeping the edge by which each vertex is first entered. */
 export class AldousBroderSampler implements SpanningTreeSampler {
   readonly name = "Aldous–Broder";
+  readonly usesStartVertex = true;
   readonly isUniform = true;
 
   *run(graph: Graph, start: Vertex, random: RandomSource): SamplerRun {
@@ -57,6 +61,7 @@ export class AldousBroderSampler implements SpanningTreeSampler {
 /** Wilson: grow the tree from a root with loop-erased random walks that stop when they hit it. */
 export class WilsonSampler implements SpanningTreeSampler {
   readonly name = "Wilson";
+  readonly usesStartVertex = true;
   readonly isUniform = true;
 
   *run(graph: Graph, root: Vertex, random: RandomSource): SamplerRun {
@@ -98,6 +103,7 @@ export function loopErasedPath(lastExit: readonly Vertex[], walkStart: Vertex, p
 /** Depth-first search with random choices: a classic maze generator, but not uniform. */
 export class RandomDepthFirstSampler implements SpanningTreeSampler {
   readonly name = "Depth-first search";
+  readonly usesStartVertex = true;
   readonly isUniform = false;
 
   *run(graph: Graph, start: Vertex, random: RandomSource): SamplerRun {
@@ -128,6 +134,7 @@ export class RandomDepthFirstSampler implements SpanningTreeSampler {
 /** Kruskal's algorithm on a random order of edges: tempting, but not uniform. */
 export class RandomKruskalSampler implements SpanningTreeSampler {
   readonly name = "Random-order Kruskal";
+  readonly usesStartVertex = false;
   readonly isUniform = false;
 
   *run(graph: Graph, _start: Vertex, random: RandomSource): SamplerRun {
@@ -148,6 +155,7 @@ export const samplers = {
   wilson: new WilsonSampler(),
   "aldous-broder": new AldousBroderSampler(),
   "depth-first": new RandomDepthFirstSampler(),
+  "harvey-xu": new HarveyXuSampler(),
   kruskal: new RandomKruskalSampler(),
 } as const satisfies Record<string, SpanningTreeSampler>;
 

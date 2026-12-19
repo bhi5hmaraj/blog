@@ -5,8 +5,8 @@ import { mathRandom, randomInteger } from "../random.ts";
 import { isSamplerId, samplers, type SamplerId, type SamplerRun, type SamplerStep } from "../samplers.ts";
 import { button, htmlElement, onThemeChange, themeColour } from "./dom.ts";
 
-/** The samplers a reader can pick for a maze; Kruskal is left out because it has no walk to watch. */
-const MAZE_SAMPLERS: readonly SamplerId[] = ["wilson", "aldous-broder", "depth-first"];
+/** The samplers a reader can pick for a maze. Kruskal is left out: the post covers it on a small graph instead. */
+const MAZE_SAMPLERS: readonly SamplerId[] = ["wilson", "aldous-broder", "harvey-xu", "depth-first"];
 const STEPS_PER_FRAME_WHEN_FINISHING = 5000;
 
 export class MazeFigure {
@@ -83,10 +83,11 @@ export class MazeFigure {
     this.#highlightedPath = [];
     this.#finished = false;
     this.#finishImmediately = false;
+    const sampler = samplers[this.#samplerId];
     const start = randomInteger(mathRandom, cellCount);
-    this.#reachedCells[start] = 1; // Wilson's root, or where the walk begins
-    this.#position = this.#samplerId === "wilson" ? null : start;
-    this.#run = samplers[this.#samplerId].run(this.#grid, start, mathRandom);
+    if (sampler.usesStartVertex) this.#reachedCells[start] = 1; // Wilson's root, or where the walk begins
+    this.#position = sampler.usesStartVertex && this.#samplerId !== "wilson" ? start : null;
+    this.#run = sampler.run(this.#grid, start, mathRandom);
     this.#draw();
     this.#animate();
   }

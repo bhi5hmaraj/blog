@@ -21,10 +21,10 @@ So what is a *random* maze? The natural answer is one chosen uniformly from all 
 
 <figure class="rst-figure">
   <div class="rst-maze" data-sampler="wilson" data-columns="28" data-rows="16"></div>
-  <figcaption>A maze grown one passage at a time. Switch the algorithm to compare. Depth-first search makes long winding corridors with few dead ends; the two uniform samplers make mazes with many short branches, about 29% dead ends on a large grid.</figcaption>
+  <figcaption>A maze grown one passage at a time. Switch the algorithm to compare; Harvey–Xu, from the matrix approach below, decides edges block by block instead of walking. Depth-first search makes long winding corridors with few dead ends; the uniform samplers make mazes with many short branches, about 29% dead ends on a large grid.</figcaption>
 </figure>
 
-Depth-first search, the classic maze algorithm, is easy to spot: long corridors, few dead ends. Its bias is easy to see on a small graph too. On $K_4$, four vertices all joined to each other, depth-first search always produces a path, so it never makes the four star-shaped trees at all. The other two produce mazes that look different from it but alike to each other, because both sample from exactly the same distribution, the **uniform spanning tree**. The rest of this post is about why that distribution is so special and how those two algorithms manage to hit it exactly.
+Depth-first search, the classic maze algorithm, is easy to spot: long corridors, few dead ends. Its bias is easy to see on a small graph too. On $K_4$, four vertices all joined to each other, depth-first search always produces a path, so it never makes the four star-shaped trees at all. The uniform samplers produce mazes that look different from it but alike to each other, because they all sample from exactly the same distribution, the **uniform spanning tree**. The rest of this post is about why that distribution is so special and how three very different algorithms manage to hit it exactly.
 
 ## Spanning trees
 
@@ -114,6 +114,11 @@ My thesis looked closely at [Harvey and Xu (2016)](https://doi.org/10.1007/978-3
 - **Update lazily with Sherman–Morrison–Woodbury.** Deleting or contracting edges is a low-rank change to $L$, and the Sherman–Morrison–Woodbury identity updates an inverse under low-rank changes. Harvey and Xu adapt it so that only a submatrix is updated.
 - **Divide and conquer.** Split the vertices in half, recursively decide the edges inside each half, then the edges crossing between them, updating only the part of the matrix each subproblem touches.
 - **Contraction as a limit.** Contracting an edge would shrink the matrix. Instead, give the edge infinite conductance: a short circuit. In the limit the formulas match contraction, and the matrix keeps its size.
+
+Harvey–Xu is one of the strategies in the library behind this post. Pick it in the [first maze](#a-fair-maze) to watch the recursion: passages appear block by block, as each half of the grid is settled before the edges between the halves. The code below keeps their structure (the recursion, the four-entry lookups, the lazy catch-up and contraction as a short circuit) but applies each block's changes one edge at a time. That is simpler to read, but slower: about $O(mn^2)$ rather than $O(n^\omega)$.
+
+```ts file=src/lib/spanning-trees/harvey-xu.ts region=harvey-xu
+```
 
 ### 2. The random walk approach
 
