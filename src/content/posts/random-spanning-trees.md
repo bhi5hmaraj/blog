@@ -20,11 +20,11 @@ Take a grid of cells and knock down walls until every cell can reach every other
 So what is a *random* maze? The natural answer is one chosen uniformly from all possible mazes on the grid. That is harder than it sounds. A 10 × 10 grid has about $5.7 \times 10^{42}$ of them, so you can't list them and pick one. And most simple ways of carving a maze are quietly biased.
 
 <figure class="rst-figure">
-  <div class="rst-maze" data-algo="wilson" data-cols="28" data-rows="16"></div>
+  <div class="rst-maze" data-sampler="wilson" data-columns="28" data-rows="16"></div>
   <figcaption>A maze grown one passage at a time. Switch the algorithm to compare. Depth-first search makes long winding corridors with few dead ends; the two uniform samplers make mazes with many short branches, about 29% dead ends on a large grid.</figcaption>
 </figure>
 
-Depth-first search, the classic maze algorithm, is easy to spot: long corridors, few dead ends. The other two produce mazes that look different from it but alike to each other, because both sample from exactly the same distribution, the **uniform spanning tree**. The rest of this post is about why that distribution is so special and how those two algorithms manage to hit it exactly.
+Depth-first search, the classic maze algorithm, is easy to spot: long corridors, few dead ends. Its bias is easy to see on a small graph too. On $K_4$, four vertices all joined to each other, depth-first search always produces a path, so it never makes the four star-shaped trees at all. The other two produce mazes that look different from it but alike to each other, because both sample from exactly the same distribution, the **uniform spanning tree**. The rest of this post is about why that distribution is so special and how those two algorithms manage to hit it exactly.
 
 ## Spanning trees
 
@@ -52,7 +52,7 @@ Every row of $L$ sums to zero, so $L$ is singular. But delete any one row and th
 Try it on a small graph. Click any edge, solid or dashed, to add or remove it.
 
 <figure class="rst-figure">
-  <div class="rst-graph" data-mode="count"></div>
+  <div class="rst-graph" data-show="tree-count"></div>
   <figcaption>The "house": a square with a triangular roof. Its Laplacian, with row 1 and column 1 struck out, has determinant 11, and there are exactly 11 spanning trees. Add every dashed edge to get the complete graph on five vertices, with 125.</figcaption>
 </figure>
 
@@ -90,7 +90,7 @@ The intuition: if there are many other short routes between $u$ and $v$, current
 In the house, edge 1–2 has three parallel routes: itself ($1\,\Omega$), over the roof ($2\,\Omega$) and around the square ($3\,\Omega$). In parallel that is $1 / (1 + \tfrac12 + \tfrac13) = 6/11$, so 6 of the 11 trees use it. Sample some trees and watch the frequencies settle.
 
 <figure class="rst-figure">
-  <div class="rst-graph" data-mode="resistance"></div>
+  <div class="rst-graph" data-show="edge-probabilities"></div>
   <figcaption>Each edge is labelled with the fraction of spanning trees that contain it, which equals its effective resistance. Sampling uniform trees with Wilson's algorithm (below) recovers the same numbers. The resistances always sum to n − 1 = 4.</figcaption>
 </figure>
 
@@ -126,7 +126,7 @@ My thesis looked closely at [Harvey and Xu (2016)](https://doi.org/10.1007/978-3
 The kept edges form a uniform spanning tree. The proof runs the walk backwards in time and uses the Markov chain tree theorem; the uniform spanning tree chapter of [Lyons and Peres](https://rdlyons.pages.iu.edu/prbtree/) has a clean version.
 
 <figure class="rst-figure">
-  <div class="rst-maze" data-algo="aldous-broder" data-cols="20" data-rows="12" data-speed="20"></div>
+  <div class="rst-maze" data-sampler="aldous-broder" data-columns="20" data-rows="12" data-speed="20"></div>
   <figcaption>Aldous–Broder. The walker (the dot) carves a passage only when it steps into a cell it has never visited. It races through the first half of the grid, then wanders for a long time looking for the last few unvisited cells.</figcaption>
 </figure>
 
@@ -141,15 +141,15 @@ The cost is the **cover time**, the expected time for a random walk to visit eve
 5. Repeat until every vertex is in the tree.
 
 <figure class="rst-figure">
-  <div class="rst-maze" data-algo="wilson" data-cols="20" data-rows="12" data-speed="25"></div>
+  <div class="rst-maze" data-sampler="wilson" data-columns="20" data-rows="12" data-speed="25"></div>
   <figcaption>Wilson's algorithm. The highlighted path is the current loop-erased walk; watch loops vanish as the walk crosses itself. The first walk takes a long time to find the lone root cell; once the tree is large, walks hit it quickly.</figcaption>
 </figure>
 
 Wilson showed the expected running time is the **mean hitting time** of the graph, which is never more than the cover time and often much less. His proof is one of the prettiest in the area, "cycle popping": imagine every vertex holds an infinite stack of random arrows, each pointing to a random neighbour. The top arrows form a graph. If it has a cycle, pop that cycle's arrows to reveal the next ones, and repeat. The order in which you pop cycles turns out not to matter, and what is left when no cycles remain is a uniform spanning tree. Wilson's algorithm is just one particular order of popping.
 
-The implementation is short, because the loop erasure comes for free: remember only the *last* exit from each vertex. This is the code that runs the mazes in this post; the `yield` lines hand each step to the animation.
+The implementation is short, because the loop erasure comes for free: remember only the *last* exit from each vertex. This is the code that runs the mazes in this post; each `yield` hands one step to the animation.
 
-```ts file=src/lib/spanning-trees/algorithms.ts region=wilson
+```ts file=src/lib/spanning-trees/samplers.ts region=wilson
 ```
 
 A warning about a tempting shortcut: giving edges random weights and taking the minimum spanning tree (Kruskal's algorithm in random order) is *not* uniform. On the house, I sampled 200,000 trees this way and two of the 11 trees came up about 18% less often than they should.
@@ -199,20 +199,25 @@ Beyond mazes, random spanning trees turn up in surprising places:
 
 ## Code
 
-All the code in this post is TypeScript, in one file that both the text and the figures use: [algorithms.ts](https://github.com/bhi5hmaraj/blog/blob/main/src/lib/spanning-trees/algorithms.ts). The Laplacian, the tree count and effective resistances:
+All the code in this post is TypeScript, in [one small library](https://github.com/bhi5hmaraj/blog/tree/main/src/lib/spanning-trees) that both the text and the figures use. Each sampling algorithm is a strategy behind one interface, so the mazes can swap between them, and each takes its source of randomness as an argument, so tests can replay a run exactly:
 
-```ts file=src/lib/spanning-trees/algorithms.ts region=laplacian
+```ts file=src/lib/spanning-trees/samplers.ts region=strategy
 ```
 
-```ts file=src/lib/spanning-trees/algorithms.ts region=count
+The Laplacian, the tree count and effective resistances:
+
+```ts file=src/lib/spanning-trees/laplacian.ts region=laplacian
 ```
 
-```ts file=src/lib/spanning-trees/algorithms.ts region=resistance
+```ts file=src/lib/spanning-trees/laplacian.ts region=count
+```
+
+```ts file=src/lib/spanning-trees/laplacian.ts region=resistance
 ```
 
 And Aldous–Broder, to go with Wilson's algorithm above:
 
-```ts file=src/lib/spanning-trees/algorithms.ts region=aldous-broder
+```ts file=src/lib/spanning-trees/samplers.ts region=aldous-broder
 ```
 
 A [test script](https://github.com/bhi5hmaraj/blog/blob/main/scripts/test-spanning-trees.ts) checks them against each other: tree counts match Cayley's formula and brute-force enumeration, both samplers hit every spanning tree of the house and of $K_4$ equally often over 60,000 samples, and every edge appears with frequency within 0.01 of its effective resistance.

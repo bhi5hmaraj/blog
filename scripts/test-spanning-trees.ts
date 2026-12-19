@@ -1,60 +1,109 @@
-// Checks the spanning tree algorithms the post "Random spanning trees" shows and runs.
+// Checks the spanning tree library behind the post "Random spanning trees".
 // Run with: npm run test:spanning-trees
-import {
-  countSpanningTrees, effectiveResistances, allSpanningTrees, graphFrom, gridGraph,
-  aldousBroder, wilson, randomDfs, sample, randomKruskal, type Edge,
-} from "../src/lib/spanning-trees/algorithms.ts";
+import { Graph, edgeKey, isAcyclic, type SpanningTree } from "../src/lib/spanning-trees/graph.ts";
+import { countSpanningTrees, effectiveResistances, enumerateSpanningTrees } from "../src/lib/spanning-trees/laplacian.ts";
+import { seededRandom } from "../src/lib/spanning-trees/random.ts";
+import { loopErasedPath, sampleSpanningTree, samplers, type SpanningTreeSampler } from "../src/lib/spanning-trees/samplers.ts";
 
-const assert = (c: boolean, m: string) => { if (!c) throw new Error("FAIL: " + m); };
-const K4: Edge[] = [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
-const house: Edge[] = [[0,1],[1,2],[2,3],[0,3],[0,4],[1,4]];
+let failures = 0;
+function check(condition: boolean, description: string): void {
+  if (!condition) failures++;
+  console.log(`${condition ? "ok  " : "FAIL"} ${description}`);
+}
 
-assert(countSpanningTrees(4, K4) === 16, "K4");
+const house = new Graph(5, [[0, 1], [1, 2], [2, 3], [0, 3], [0, 4], [1, 4]]);
+const treeKey = (tree: SpanningTree) => tree.map(edgeKey).sort().join(",");
+const isSpanningTreeOf = (graph: Graph, tree: SpanningTree) =>
+  tree.length === graph.vertexCount - 1 &&
+  tree.every(([first, second]) => graph.hasEdge(first, second)) &&
+  isAcyclic(graph.vertexCount, tree);
+
+// Counting
 for (let n = 2; n <= 7; n++) {
-  const Kn: Edge[] = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) Kn.push([i, j]);
-  assert(countSpanningTrees(n, Kn) === n ** (n - 2), "Cayley " + n);
-  assert(allSpanningTrees(n, Kn).length === n ** (n - 2), "enum Cayley " + n);
+  const complete = Graph.complete(n);
+  check(countSpanningTrees(complete) === n ** (n - 2) && enumerateSpanningTrees(complete).length === n ** (n - 2),
+    `K${n} has ${n}^${n - 2} spanning trees (Cayley), by determinant and by enumeration`);
 }
-assert(countSpanningTrees(5, house) === 11 && allSpanningTrees(5, house).length === 11, "house 11");
-const R = effectiveResistances(5, house);
-console.log("Reff house", R.map((x) => (x * 11).toFixed(3) + "/11").join(" "), "sum", R.reduce((a, b) => a + b).toFixed(6));
-// disconnected graph has 0 trees
-assert(countSpanningTrees(5, [[0,1],[2,3],[3,4]]) === 0, "disconnected");
+check(countSpanningTrees(house) === 11 && enumerateSpanningTrees(house).length === 11, "the house has 11 spanning trees");
+check(countSpanningTrees(Graph.grid(3, 3)) === 192, "the 3 × 3 grid has 192 spanning trees");
+check(countSpanningTrees(new Graph(5, [[0, 1], [2, 3], [3, 4]])) === 0, "a disconnected graph has none");
 
-const key = (t: Edge[]) => t.map(([u, v]) => (u < v ? `${u}-${v}` : `${v}-${u}`)).sort().join(",");
-for (const [name, f] of [["wilson", (g: number[][]) => sample(wilson(g))], ["aldous-broder", (g: number[][]) => sample(aldousBroder(g))]] as const) {
-  for (const [gname, n, E] of [["K4", 4, K4], ["house", 5, house]] as const) {
-    const g = graphFrom(n, E as Edge[]); const N = 60000; const c = new Map<string, number>();
-    for (let i = 0; i < N; i++) { const t = f(g); assert(t.length === n - 1, "size"); c.set(key(t), (c.get(key(t)) ?? 0) + 1); }
-    const total = countSpanningTrees(n, E as Edge[]);
-    assert(c.size === total, `${name} ${gname} hits all trees`);
-    const fr = [...c.values()].map((v) => (v / N) * total);
-    const R = effectiveResistances(n, E as Edge[]);
-    let worst = 0;
-    (E as Edge[]).forEach((e, i) => { let k = 0; for (const [t, v] of c) if (t.split(",").includes(key([e]))) k += v; worst = Math.max(worst, Math.abs(k / N - R[i])); });
-    console.log(name, gname, "freq x total in", Math.min(...fr).toFixed(3), Math.max(...fr).toFixed(3), " max |P(e)-Reff|", worst.toFixed(4));
-    assert(Math.min(...fr) > 0.93 && Math.max(...fr) < 1.07 && worst < 0.01, "uniform");
+// Effective resistance equals the fraction of trees using each edge, and sums to n − 1 (Foster)
+{
+  const trees = enumerateSpanningTrees(house);
+  const resistances = effectiveResistances(house);
+  const worstGap = Math.max(...resistances.map(({ edge, resistance }) =>
+    Math.abs(trees.filter((tree) => tree.some((treeEdge) => edgeKey(treeEdge) === edgeKey(edge))).length / trees.length - resistance)));
+  check(worstGap < 1e-9, "on the house, each edge's resistance equals the fraction of trees containing it");
+  const total = resistances.reduce((sum, { resistance }) => sum + resistance, 0);
+  check(Math.abs(total - 4) < 1e-9, "the house's resistances sum to n − 1 = 4");
+}
+
+// Uniformity: every tree equally often, and edge frequencies match resistances
+function frequencies(graph: Graph, sampler: SpanningTreeSampler, sampleCount: number, seed: number) {
+  const random = seededRandom(seed);
+  const timesEachTree = new Map<string, number>();
+  const timesEachEdge = new Map<string, number>();
+  let allValid = true;
+  for (let sample = 0; sample < sampleCount; sample++) {
+    const tree = sampleSpanningTree(graph, sampler, random);
+    allValid &&= isSpanningTreeOf(graph, tree);
+    timesEachTree.set(treeKey(tree), (timesEachTree.get(treeKey(tree)) ?? 0) + 1);
+    for (const edge of tree) timesEachEdge.set(edgeKey(edge), (timesEachEdge.get(edgeKey(edge)) ?? 0) + 1);
+  }
+  const treeCount = countSpanningTrees(graph);
+  const relative = [...timesEachTree.values()].map((times) => (times / sampleCount) * treeCount);
+  const worstEdgeGap = Math.max(...effectiveResistances(graph).map(({ edge, resistance }) =>
+    Math.abs((timesEachEdge.get(edgeKey(edge)) ?? 0) / sampleCount - resistance)));
+  return { allValid, distinctTrees: timesEachTree.size, treeCount, lowest: Math.min(...relative), highest: Math.max(...relative), worstEdgeGap };
+}
+
+const SAMPLES = 60000;
+for (const sampler of Object.values(samplers)) {
+  for (const [graphName, graph] of [["K4", Graph.complete(4)], ["the house", house]] as const) {
+    const result = frequencies(graph, sampler, SAMPLES, 7);
+    check(result.allValid, `${sampler.name} on ${graphName}: every sample is a spanning tree`);
+    const uniformLooking = result.distinctTrees === result.treeCount && result.lowest > 0.93 && result.highest < 1.07 && result.worstEdgeGap < 0.01;
+    const summary = `trees seen ${result.distinctTrees}/${result.treeCount}, frequency × count in [${result.lowest.toFixed(2)}, ${result.highest.toFixed(2)}], worst edge gap ${result.worstEdgeGap.toFixed(4)}`;
+    if (sampler.isUniform) check(uniformLooking, `${sampler.name} on ${graphName} is uniform: ${summary}`);
+    else console.log(`     ${sampler.name} on ${graphName} (not claimed uniform): ${summary}`);
   }
 }
-// grid: trees are spanning trees; DFS too
-const G = gridGraph(30, 20);
-for (const f of [wilson, aldousBroder, randomDfs]) {
-  const t = sample(f(G)); assert(t.length === 599, "grid size");
-  const ok = t.every(([u, v]) => G[u].includes(v)); assert(ok, "grid edges");
-}
-// Wilson trail is a simple path ending at the walker
 {
-  const g = gridGraph(12, 8); const it = wilson(g, 0); let checked = 0;
-  for (let r = it.next(); !r.done; r = it.next()) {
-    if (r.value.trail) { const p = r.value.trail(); assert(p[p.length - 1] === r.value.at, "trail ends at walker"); assert(new Set(p).size === p.length, "trail simple"); for (let i = 0; i + 1 < p.length; i++) assert(g[p[i]].includes(p[i + 1]), "trail adjacent"); checked++; }
+  const kruskal = frequencies(house, samplers.kruskal, 200000, 11);
+  check(kruskal.lowest < 0.9, `random-order Kruskal is biased on the house: least likely tree at ${kruskal.lowest.toFixed(2)} × uniform`);
+}
+
+// Seeded runs are repeatable
+{
+  const grid = Graph.grid(10, 10);
+  const first = sampleSpanningTree(grid, samplers.wilson, seededRandom(42), 0);
+  const second = sampleSpanningTree(grid, samplers.wilson, seededRandom(42), 0);
+  check(treeKey(first) === treeKey(second), "the same seed gives the same tree");
+}
+
+// Mazes: every sampler gives a spanning tree of a grid
+{
+  const grid = Graph.grid(30, 20);
+  for (const sampler of Object.values(samplers))
+    check(isSpanningTreeOf(grid, sampleSpanningTree(grid, sampler, seededRandom(3))), `${sampler.name} gives a spanning tree of a 30 × 20 grid`);
+}
+
+// Wilson's highlighted path is always a simple path along edges, ending where the walk is
+{
+  const grid = Graph.grid(12, 8);
+  const run = samplers.wilson.run(grid, 0, seededRandom(5));
+  let pathsChecked = 0, allSound = true;
+  for (let step = run.next(); !step.done; step = run.next()) {
+    if (!step.value.highlightedPath) continue;
+    const path = step.value.highlightedPath();
+    allSound &&= path[path.length - 1] === step.value.position && new Set(path).size === path.length &&
+      path.every((vertex, index) => index === 0 || grid.hasEdge(path[index - 1], vertex));
+    pathsChecked++;
   }
-  console.log("wilson trails checked", checked);
+  check(allSound && pathsChecked > 0, `Wilson's loop-erased path is sound at all ${pathsChecked} steps checked`);
+  check(loopErasedPath([1, 2, 0], 0, 2).join() === "0,1,2", "loopErasedPath follows last exits");
 }
-// Kruskal bias on the house
-{
-  const g = 200000, c = new Map<string, number>();
-  for (let i = 0; i < g; i++) { const k = key(randomKruskal(5, house)); c.set(k, (c.get(k) ?? 0) + 1); }
-  const fr = [...c.values()].map((v) => (v / g) * 11).sort();
-  console.log("kruskal house freq x 11:", fr.map((x) => x.toFixed(2)).join(" "));
-}
-console.log("ALL OK");
+
+if (failures > 0) throw new Error(`${failures} check(s) failed`);
+console.log("All checks passed.");
