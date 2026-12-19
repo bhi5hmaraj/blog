@@ -190,7 +190,37 @@ Beyond mazes, random spanning trees turn up in surprising places:
 - **Sparsification.** Effective resistance tells you how important an edge is. [Spielman and Srivastava](https://arxiv.org/abs/0803.0929) showed that sampling edges in proportion to it gives a sparse graph that behaves almost exactly like the original.
 - **Expanders.** [Goyal, Rademacher and Vempala](https://arxiv.org/abs/0807.1496) used random spanning trees to build sparse, well-connected graphs.
 - **Network reliability.** If every link fails independently, the chance a network stays connected is a polynomial whose coefficients count spanning subgraphs, and computing it builds on tree counting.
-- **Physics.** On a fine grid, the branches of a uniform spanning tree and loop-erased random walks have random fractal scaling limits. [Lawler, Schramm and Werner](https://arxiv.org/abs/math/0112234) proved they are conformally invariant, part of the work for which Werner received the Fields Medal.
+- **Fair districts.** Random spanning trees are the standard tool for drawing random electoral maps, which are used to test whether a real map was gerrymandered. This one gets [its own section](#drawing-districts-with-random-trees) below.
+- **Physics.** Zoom out on a uniform spanning tree of a very fine grid and its branches stop looking like grid paths and become random fractal curves. [Schramm](https://arxiv.org/abs/math/9904022) invented a family of random curves, now called SLE, to describe such limits, and [Lawler, Schramm and Werner](https://arxiv.org/abs/math/0112234) proved that loop-erased random walks and the tree's outline converge to them. The limits are conformally invariant: bend the region with any angle-preserving map and the picture, in distribution, comes along unchanged. Werner's 2006 Fields Medal cited his part in developing SLE.
+
+## Drawing districts with random trees
+
+Every ten years, American states redraw their electoral districts, and the party in charge can draw them to its own advantage. Pack the other side's voters into a few districts they win by huge margins, spread the rest thin, and the same votes win you more seats. That is gerrymandering. The hard part is proving it. Any map has some partisan lean, so the question a court has to answer is: is this map's lean unusual compared with the other maps that could have been drawn under the same rules?
+
+Answering that needs a baseline: a large random sample of legal maps, with districts that are connected, close to equal in population, and reasonably compact. There are far too many maps to list, so you sample. Then you run the actual votes through every sampled map, and see where the enacted map falls. If it gives one party more seats than 99.9% of the sample, it is hard to blame the geography.
+
+Spanning trees are what makes the sampling work. Turn the state into a graph, with a vertex for each precinct and an edge between precincts that share a border. Now take any spanning tree of it and cut one edge. A tree with an edge cut falls into exactly two pieces, and each piece is connected. So cutting a random tree is a cheap way to split a region into two connected parts, and choosing which edge to cut controls how big each part is.
+
+The **recombination** chain of [DeFord, Duchin and Solomon](https://arxiv.org/abs/1911.05725), called ReCom, repeats one move:
+
+1. Pick two neighbouring districts and merge them.
+2. Draw a uniform spanning tree of the merged region, with Wilson's algorithm.
+3. Find the tree edges whose removal leaves two parts of nearly equal population, and cut one of them at random. If there are none, draw another tree.
+
+Each step throws away the border between two districts and draws a new one, so the chain moves across the space of maps far faster than the older approach of moving one precinct at a time. It also favours compact districts for free. Merging and splitting by a uniform tree makes a split roughly likelier the more spanning trees its two halves have, and a compact blob has many more spanning trees than a long tentacle with the same number of cells. [Cannon, Duchin, Randall and Rule](https://arxiv.org/abs/2210.01401) made this exact. They proposed the *spanning tree distribution*, where a map's probability is proportional to the product of the numbers of spanning trees in its districts, which is Kirchhoff's determinant again, and a reversible version of ReCom that samples it. As they note, computational ensembles like these are now accepted as evidence in American courts.
+
+<figure class="rst-figure">
+  <div class="rst-districts" data-columns="16" data-rows="10" data-districts="4"></div>
+  <figcaption>ReCom on a 16 × 10 grid. It starts from four vertical strips of 40 cells. Each step merges two neighbouring districts (shown brighter) and splits them again by cutting a random spanning tree; every district stays connected and between 38 and 42 cells. Watch the straight strips turn into blobs.</figcaption>
+</figure>
+
+In this toy every cell counts the same, so "equal population" just means equal size. Real precincts have different populations, so the balanced-cut check sums populations instead of counting cells, and real tools like [GerryChain](https://github.com/mggg/GerryChain) add constraints such as keeping counties whole. The split itself is all spanning tree:
+
+```ts file=src/lib/spanning-trees/redistricting.ts region=split
+```
+
+```ts file=src/lib/spanning-trees/redistricting.ts region=recombination
+```
 
 ## Extensions
 
@@ -233,5 +263,6 @@ A [test script](https://github.com/bhi5hmaraj/blog/blob/main/scripts/test-spanni
 - Russell Lyons and Yuval Peres, [*Probability on Trees and Networks*](https://rdlyons.pages.iu.edu/prbtree/), the definitive reference, free online.
 - Peter Doyle and Laurie Snell, [*Random Walks and Electric Networks*](https://arxiv.org/abs/math/0001057), the gentlest introduction to the electrical side.
 - Nisheeth Vishnoi, [*Lx = b*](https://theory.epfl.ch/vishnoi/Lxb-Web.pdf), on Laplacian solvers and the algorithms built on them.
+- The [MGGG Redistricting Lab](https://mggg.org/)'s papers and tools, for the redistricting side.
 - Mike Bostock, [Visualizing Algorithms](https://bost.ocks.org/mike/algorithms/), which has beautiful animations of maze generation, including Wilson's algorithm.
 

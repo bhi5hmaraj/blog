@@ -3,6 +3,7 @@
 import { Graph, edgeKey, isAcyclic, type SpanningTree } from "../src/lib/spanning-trees/graph.ts";
 import { countSpanningTrees, effectiveResistances, enumerateSpanningTrees } from "../src/lib/spanning-trees/laplacian.ts";
 import { seededRandom } from "../src/lib/spanning-trees/random.ts";
+import { isValidPlan, recombinationStep, splitWithRandomTree, stripPlan, type DistrictPlan } from "../src/lib/spanning-trees/redistricting.ts";
 import { loopErasedPath, sampleSpanningTree, samplers, type SpanningTreeSampler } from "../src/lib/spanning-trees/samplers.ts";
 
 let failures = 0;
@@ -115,6 +116,29 @@ for (const sampler of Object.values(samplers)) {
   }
   check(allSound && pathsChecked > 0, `Wilson's loop-erased path is sound at all ${pathsChecked} steps checked`);
   check(loopErasedPath([1, 2, 0], 0, 2).join() === "0,1,2", "loopErasedPath follows last exits");
+}
+
+// Redistricting: ReCom keeps every district connected and balanced, and actually moves
+{
+  const columns = 16, rows = 10, districtCount = 4;
+  const grid = Graph.grid(columns, rows);
+  const balance = { districtSize: 40, tolerance: 2 };
+  const random = seededRandom(21);
+  let plan: DistrictPlan = stripPlan(columns, rows, districtCount);
+  check(isValidPlan(grid, plan, districtCount, balance), "the starting strips are a valid plan");
+  let allValid = true, accepted = 0;
+  for (let step = 0; step < 300; step++) {
+    const result = recombinationStep(grid, plan, balance, random);
+    if (!result) continue;
+    plan = result.plan;
+    accepted++;
+    allValid &&= isValidPlan(grid, plan, districtCount, balance);
+  }
+  const changed = plan.filter((district, cell) => district !== stripPlan(columns, rows, districtCount)[cell]).length;
+  check(allValid, `ReCom: all ${accepted} accepted steps leave connected districts of 40 ± 2 cells`);
+  check(changed > 20, `ReCom moves away from the starting plan (${changed} cells changed district)`);
+  const split = splitWithRandomTree(Graph.grid(10, 8), Array.from({ length: 80 }, (_, cell) => cell), balance, seededRandom(4));
+  check(split !== null && Math.abs(split[0].length - 40) <= 2 && split[0].length + split[1].length === 80, "a random tree splits a 10 × 8 grid into two balanced halves");
 }
 
 if (failures > 0) throw new Error(`${failures} check(s) failed`);
