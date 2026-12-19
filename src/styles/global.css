@@ -772,3 +772,33 @@ article { position: relative; }
   .outline-box summary { list-style: none; pointer-events: none; }
   .outline-box summary::-webkit-details-marker { display: none; }
 }
+
+/* Random spanning trees: interactive figures */
+.rst-figure { margin: 2rem 0; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper-soft); }
+.rst-figure figcaption { margin: .8rem 0 0; font-size: .92rem; line-height: 1.45; color: var(--ink-soft); }
+.rst-canvas { display: block; max-width: 100%; border-radius: 4px; }
+.rst-controls { display: flex; flex-wrap: wrap; gap: .5rem .8rem; align-items: center; margin-top: .7rem; font-size: .85rem; }
+.rst-controls select { font: inherit; padding: .15rem .3rem; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 3px; }
+.rst-controls label { display: inline-flex; align-items: center; gap: .4rem; color: var(--ink-soft); }
+.rst-controls input[type="range"] { accent-color: var(--accent); width: 7rem; }
+.rst-controls button { cursor: pointer; background: transparent; font-family: inherit; }
+.btn.ghost { border-color: var(--line); color: var(--ink-soft); }
+.rst-status { margin: .5rem 0 0; font-size: .82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rst-row { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: center; }
+.rst-board { width: 240px; max-width: 100%; height: auto; flex: none; }
+.rst-hit { cursor: pointer; }
+.rst-vlabel { font: 600 13px var(--sans); pointer-events: none; }
+.rst-elabel { font: 600 11px var(--mono); pointer-events: none; }
+.rst-side { flex: 1 1 14rem; min-width: 0; }
+.rst-side p { margin: .3rem 0; }
+.rst-caption { font-size: .85rem; color: var(--ink-soft); }
+.rst-big { font: 600 1.4rem var(--display); color: var(--accent); }
+.rst-matrix { border-collapse: collapse; font: .85rem var(--mono); font-variant-numeric: tabular-nums; }
+.rst-matrix td { width: 2.1rem; padding: .15rem .3rem; text-align: right; }
+.rst-matrix td.struck { color: var(--muted); opacity: .45; text-decoration: line-through; }
+.rst-table { border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.rst-table th, .rst-table td { padding: .2rem .7rem .2rem 0; text-align: left; border-bottom: 1px solid var(--line); }
+.rst-table tr.sum td { font-weight: 600; border-bottom: 0; }
+.rst-below { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+.rst-below:empty { display: none; }
+.rst-thumb { width: 44px; height: 58px; padding: 3px; background: var(--paper); border-radius: 4px; }

@@ -8,6 +8,8 @@ const schema = z.object({
   date: z.coerce.date(),
   tags: z.array(z.string()).default([]),
   draft: z.boolean().default(true),
+  // Interactive figures the page loads, e.g. "spanning-trees".
+  widgets: z.string().optional(),
 });
 
 const posts = defineCollection({

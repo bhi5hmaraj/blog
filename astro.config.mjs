@@ -2,6 +2,7 @@ import { defineConfig } from "astro/config";
 import { unified } from "@astrojs/markdown-remark";
 import rehypeKatex from "rehype-katex";
 import remarkMath from "remark-math";
+import remarkIncludeCode from "./src/lib/remark-include-code.mjs";
 
 export default defineConfig({
   redirects: {
@@ -17,7 +18,7 @@ export default defineConfig({
       defaultColor: "light",
     },
     processor: unified({
-      remarkPlugins: [remarkMath],
+      remarkPlugins: [remarkMath, remarkIncludeCode],
       rehypePlugins: [rehypeKatex],
     }),
   },

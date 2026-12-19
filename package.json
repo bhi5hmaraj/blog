@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test:spanning-trees": "node --experimental-strip-types --no-warnings scripts/test-spanning-trees.ts"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.2.2",

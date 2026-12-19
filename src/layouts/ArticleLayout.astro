@@ -3,6 +3,7 @@ import NewBadge from "../components/NewBadge.astro";
 import { render, type CollectionEntry } from "astro:content";
 import BaseLayout from "./BaseLayout.astro";
 import HypothesisComments from "../components/HypothesisComments.astro";
+import SpanningTreeFigures from "../components/SpanningTreeFigures.astro";
 
 interface Props {
   post: CollectionEntry<"posts"> | CollectionEntry<"projects">;
@@ -44,6 +45,7 @@ const date = post.data.date.toLocaleDateString("en-GB", {
     )}
     <div class="article-body">
       <Content />
+      {post.data.widgets === "spanning-trees" && <SpanningTreeFigures />}
     </div>
     <HypothesisComments />
   </article>
