@@ -1,30 +1,34 @@
 ---
-title: "Random spanning trees: mazes, determinants and electrical networks"
-description: "A 10 × 10 grid has more than 10⁴² possible mazes. How do you pick one fairly without listing them? Strangely, an aimless random walk can do it, and a circuit of resistors knows the odds of every passage."
+title: "One maze out of 10⁴²: random spanning trees"
+description: "An aimless random walk draws a perfectly fair maze, and a circuit of resistors knows the odds of every passage."
 date: 2026-12-21
 tags: [algorithms, theoretical-cs, graphs, ai-assisted]
 draft: false
 widgets: spanning-trees
 ---
 
-**TL;DR:** A uniform spanning tree is a tree picked fairly from all the spanning trees of a graph. Two facts explain it: a determinant counts the trees, and electrical resistance gives each edge's chance of being in the tree. Three families of algorithms sample it, and the simplest is a random walk. Each part below has a figure to play with.
+A maze is a grid with walls knocked down until there is exactly one route between any two cells. A 10 × 10 grid has about $5.7 \times 10^{42}$ of them. How do you pick one fairly, so that every maze is equally likely?
+
+You can't list them and choose. And the obvious algorithms cheat: depth-first search, the classic way to carve a maze, strongly prefers long corridors.
+
+<figure class="rst-figure" id="first-maze">
+  <div class="rst-maze" data-sampler="wilson" data-columns="28" data-rows="16"></div>
+  <figcaption>Switch the algorithm to compare. Depth-first search makes long corridors with about 11% dead ends. The three marked uniform make about 29% dead ends.</figcaption>
+</figure>
+
+The three algorithms marked uniform in that menu are exactly fair. The simplest sounds like it can't work: wander the grid at random, and keep the passage by which you first entered each cell. The reason it works is stranger still. Replace every possible passage with a resistor, and the resistance across each one is exactly the chance that a fair maze opens it.
+
+**TL;DR:** A fair maze is a *uniform spanning tree*: a tree picked fairly from all the spanning trees of a graph. Two facts explain it: a determinant counts the trees, and electrical resistance gives each edge's chance of being in the tree. Three families of algorithms sample it, and the simplest is a random walk. Each part below has a figure to play with.
 
 This grew out of my master's thesis at [Chennai Mathematical Institute](https://www.cmi.ac.in/), [Random Spanning Trees](https://github.com/bhi5hmaraj/masters-thesis) (2020), supervised by [Samir Datta](https://www.cmi.ac.in/~sdatta/).
 
-## The problem: a fair maze
+## The problem: uniform spanning trees
 
-Knock down walls in a grid until there is exactly one route between any two cells. That is a perfect maze, and it is a **spanning tree** of the grid: cells are vertices, passages are edges.
-
-A fair maze is one picked uniformly from all of them. Two things make that hard. A 10 × 10 grid has about $5.7 \times 10^{42}$ mazes, so you can't list them and pick one. And the obvious algorithms are biased.
-
-<figure class="rst-figure">
-  <div class="rst-maze" data-sampler="wilson" data-columns="28" data-rows="16"></div>
-  <figcaption>Switch the algorithm to compare. Depth-first search, the classic maze algorithm, makes long corridors with about 11% dead ends. The three uniform samplers make about 29% dead ends.</figcaption>
-</figure>
-
-The three uniform samplers work in very different ways, but their mazes look alike because they draw from the same distribution:
+In graph terms, a maze is a **spanning tree** of the grid: cells are vertices, passages are edges, and the tree connects every vertex with no cycles. Picking a fair one is this problem:
 
 > **Uniform spanning tree.** Given a connected graph $G$ with $n$ vertices and $m$ edges, output each of its $\tau(G)$ spanning trees with probability $1 / \tau(G)$.
+
+The three fair algorithms work in very different ways, but their mazes look alike, because they draw from the same distribution.
 
 ## Fact 1: A determinant counts the trees
 
@@ -69,7 +73,7 @@ The cost is in keeping the resistances up to date. Recomputing them at every ste
 - **Divide and conquer.** Split the vertices in half, decide the edges inside each half, then the edges between the halves.
 - **Contract by short circuit.** Give a kept edge infinite conductance instead of merging its ends, so the matrix never changes size.
 
-Pick Harvey–Xu in the [first maze](#the-problem-a-fair-maze) to watch it settle the grid block by block. [My version](https://github.com/bhi5hmaraj/blog/blob/main/src/lib/spanning-trees/harvey-xu.ts) keeps this structure but updates one edge at a time, which is simpler to read and slower.
+Pick Harvey–Xu in the [first maze](#first-maze) to watch it settle the grid block by block. [My version](https://github.com/bhi5hmaraj/blog/blob/main/src/lib/spanning-trees/harvey-xu.ts) keeps this structure but updates one edge at a time, which is simpler to read and slower.
 
 ### 2. Walk at random
 
