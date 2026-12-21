@@ -802,3 +802,26 @@ article { position: relative; }
 .rst-below { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
 .rst-below:empty { display: none; }
 .rst-thumb { width: 44px; height: 58px; padding: 3px; background: var(--paper); border-radius: 4px; }
+/* How often each sampler produces each tree: one bar chart per sampler, on a shared scale. */
+.rst-figure { --rst-bar: #a06e16; }
+html[data-theme="dark"] .rst-figure { --rst-bar: #c2923a; }
+.rst-dist-trees, .rst-dist-bars { display: grid; grid-template-columns: repeat(var(--tree-count), minmax(0, 1fr)); gap: 2px; }
+.rst-dist-key { display: flex; align-items: center; gap: .5rem; margin: 0 0 .6rem; font-size: .82rem; color: var(--ink-soft); }
+.rst-dist-key-line { width: 1.6rem; border-top: 1px solid var(--muted); }
+.rst-dist-tree { display: block; width: 100%; max-width: 40px; height: auto; margin: 0 auto; border-radius: 3px; }
+.rst-dist-tree line.in-tree { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+.rst-dist-tree line.not-in-tree { stroke: var(--line); stroke-width: 1.5; }
+.rst-dist-tree circle { fill: var(--ink); }
+.rst-dist-tree.is-highlighted { background: var(--paper); outline: 1px solid var(--muted); }
+.rst-dist-panel { margin-top: .9rem; }
+.rst-dist-label { margin: 0 0 .3rem; font-size: .82rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.rst-dist-label strong { color: var(--ink); }
+.rst-dist-bars { position: relative; height: 60px; border-bottom: 1px solid var(--line); }
+.rst-dist-even { position: absolute; left: 0; right: 0; bottom: 66.667%; border-top: 1px solid var(--muted); pointer-events: none; z-index: 1; }
+.rst-dist-column { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 100%; cursor: default; }
+.rst-dist-column.is-highlighted { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.rst-dist-bar { width: 100%; max-width: 24px; background: var(--rst-bar); border-radius: 4px 4px 0 0; }
+.rst-dist-never { position: absolute; bottom: 2px; font: 600 .72rem var(--mono); color: var(--ink); }
+.rst-dist-numbers { margin-top: .6rem; font-size: .85rem; color: var(--ink-soft); }
+.rst-dist-numbers summary { cursor: pointer; }
+.rst-dist-scroll { overflow-x: auto; margin-top: .5rem; }

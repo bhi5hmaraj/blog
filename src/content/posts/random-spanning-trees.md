@@ -28,7 +28,14 @@ In graph terms, a maze is a **spanning tree** of the grid: cells are vertices, p
 
 > **Uniform spanning tree.** Given a connected graph $G$ with $n$ vertices and $m$ edges, output each of its $\tau(G)$ spanning trees with probability $1 / \tau(G)$.
 
-The three fair algorithms work in very different ways, but their mazes look alike, because they draw from the same distribution.
+On a graph small enough to list every tree, you can see who is fair. Draw many trees with each algorithm and count how often each tree comes up:
+
+<figure class="rst-figure">
+  <div class="rst-distribution" data-graph="k4"></div>
+  <figcaption>Each bar is one spanning tree, and its height is how often a sampler produced it. A fair sampler has every bar on the line. Depth-first search never makes the four stars. Kruskal's algorithm on a random order of edges, a tempting shortcut, makes them too often. Switch to the house to see both skew differently. The small wobble in the uniform ones is sampling noise, and shrinks as you sample more; the skew doesn't.</figcaption>
+</figure>
+
+The three uniform samplers work in very different ways, but their bars match and their mazes look alike, because they draw from the same distribution.
 
 ## Fact 1: A determinant counts the trees
 
