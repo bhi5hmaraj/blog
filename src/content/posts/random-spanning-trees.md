@@ -1,13 +1,11 @@
 ---
 title: "Random spanning trees: mazes, determinants and electrical networks"
 description: "Uniform random spanning trees in two facts and three algorithms, with interactive figures: a determinant counts the trees, electrical resistance gives each edge's probability, and a random walk draws one."
-date: 2026-12-20
+date: 2026-12-21
 tags: [algorithms, theoretical-cs, graphs, ai-assisted]
-draft: true
+draft: false
 widgets: spanning-trees
 ---
-
-> **TODO:** A line or two in your own voice on why this topic stuck with you.
 
 **TL;DR:** A uniform spanning tree is a tree picked fairly from all the spanning trees of a graph. Two facts explain it: a determinant counts the trees, and electrical resistance gives each edge's chance of being in the tree. Three families of algorithms sample it, and the simplest is a random walk. Each part below has a figure to play with.
 
@@ -147,8 +145,6 @@ The strips turn into blobs because a compact district has many more spanning tre
 ## An open question: graphs that change
 
 If an edge is added or removed, can you update a random tree without starting over? This was the question my thesis set out with. The Sherman–Morrison–Woodbury identity that Harvey and Xu use had recently been used to [maintain reachability under changes](https://arxiv.org/abs/2004.12739), which suggested a route. Formulating the problem properly turned out to be subtle, and it remains open as far as I know.
-
-> **TODO:** Check the claim that the dynamic version is still open, and add anything you tried.
 
 ## Takeaways
 
