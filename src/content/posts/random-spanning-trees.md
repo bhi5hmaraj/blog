@@ -1,6 +1,6 @@
 ---
 title: "Random spanning trees: mazes, determinants and electrical networks"
-description: "Uniform random spanning trees in two facts and three algorithms, with interactive figures: a determinant counts the trees, electrical resistance gives each edge's probability, and a random walk draws one."
+description: "A 10 × 10 grid has more than 10⁴² possible mazes. How do you pick one fairly without listing them? Strangely, an aimless random walk can do it, and a circuit of resistors knows the odds of every passage."
 date: 2026-12-21
 tags: [algorithms, theoretical-cs, graphs, ai-assisted]
 draft: false
