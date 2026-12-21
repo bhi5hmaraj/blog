@@ -27,6 +27,9 @@ type SmallGraphId = keyof typeof SMALL_GRAPHS;
 const isSmallGraphId = (value: string | undefined): value is SmallGraphId => value !== undefined && value in SMALL_GRAPHS;
 
 const SAMPLES_PER_ROUND = 20_000;
+/** On arrival the figure keeps sampling until each sampler has drawn this many trees, so the noise settles. */
+const SAMPLES_TO_SETTLE = 200_000;
+const MILLISECONDS_BETWEEN_ROUNDS = 150;
 /** The top of every chart, as a multiple of an even share. */
 const AXIS_MAXIMUM = 1.5;
 
@@ -64,7 +67,8 @@ export class DistributionFigure {
   /** timesSeen.get(sampler)[tree index]: how often that sampler produced that tree. */
   #timesSeen = new Map<SpanningTreeSampler, number[]>();
   #samplesPerSampler = 0;
-  #hasSampled = false;
+  #onScreen = false;
+  #settleTimer = 0;
 
   constructor(container: HTMLElement) {
     this.#graphId = isSmallGraphId(container.dataset.graph) ? container.dataset.graph : "k4";
@@ -73,7 +77,7 @@ export class DistributionFigure {
     graphPicker.value = this.#graphId;
     graphPicker.addEventListener("change", () => {
       if (isSmallGraphId(graphPicker.value)) this.#showGraph(graphPicker.value);
-      this.#sample();
+      this.#settle();
     });
     container.append(
       this.#charts,
@@ -86,12 +90,19 @@ export class DistributionFigure {
     );
     this.#charts.addEventListener("pointerleave", () => this.#highlight(null, this.#defaultStatus()));
     this.#showGraph(this.#graphId);
-    // Sampling 100,000 trees takes a moment, so wait until the reader scrolls here.
-    new IntersectionObserver(([entry], observer) => {
-      if (!entry.isIntersecting || this.#hasSampled) return;
-      observer.disconnect();
-      this.#sample();
+    // Sampling takes a moment, so only do it while the reader can see the figure.
+    new IntersectionObserver(([entry]) => {
+      this.#onScreen = entry.isIntersecting;
+      this.#settle();
     }).observe(container);
+  }
+
+  /** Sample round after round until the bars have settled, pausing while off screen. */
+  #settle(): void {
+    window.clearTimeout(this.#settleTimer);
+    if (!this.#onScreen || this.#samplesPerSampler >= SAMPLES_TO_SETTLE) return;
+    this.#sample();
+    this.#settleTimer = window.setTimeout(() => this.#settle(), MILLISECONDS_BETWEEN_ROUNDS);
   }
 
   #showGraph(graphId: SmallGraphId): void {
@@ -108,7 +119,6 @@ export class DistributionFigure {
   }
 
   #sample(): void {
-    this.#hasSampled = true;
     const { graph } = SMALL_GRAPHS[this.#graphId];
     const indexOfTree = new Map(this.#trees.map((tree, index) => [treeKey(tree), index]));
     for (const [sampler, timesSeen] of this.#timesSeen)

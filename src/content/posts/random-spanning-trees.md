@@ -32,7 +32,7 @@ On a graph small enough to list every tree, you can see who is fair. Draw many t
 
 <figure class="rst-figure">
   <div class="rst-distribution" data-graph="k4"></div>
-  <figcaption>Each bar is one spanning tree, and its height is how often a sampler produced it. A fair sampler has every bar on the line. Depth-first search never makes the four stars. Kruskal's algorithm on a random order of edges, a tempting shortcut, makes them too often. Switch to the house to see both skew differently. The small wobble in the uniform ones is sampling noise, and shrinks as you sample more; the skew doesn't.</figcaption>
+  <figcaption>Each bar is one spanning tree, and its height is how often a sampler produced it. A fair sampler has every bar on the line. Depth-first search never makes the four stars. Kruskal's algorithm on a random order of edges, a tempting shortcut, makes them too often. Switch to the house to see both skew differently. The wobble in the uniform ones at the start is sampling noise, and shrinks as the samples pile up; the skew doesn't.</figcaption>
 </figure>
 
 The three uniform samplers work in very different ways, but their bars match and their mazes look alike, because they draw from the same distribution.
