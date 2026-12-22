@@ -1,6 +1,8 @@
 ---
 import NewBadge from "../components/NewBadge.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import TalkCard from "../components/TalkCard.astro";
+import { talks } from "../data/talks";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getPublishedPosts } from "../lib/posts";
 import { getPublishedProjects } from "../lib/projects";
@@ -16,7 +18,7 @@ const agiPosts = posts.filter((p) => hasAny(p.data.tags, aiTags));
 const agiProjects = projects.filter((p) => hasAny(p.data.tags, aiProjectTags));
 const agiResources = [
   { href: "/ai-progress-tracker/", title: "AI progress tracker" },
-  { href: "https://www.youtube.com/playlist?list=PLL3piKwLOMhpiFuOxO9Qqnoj0SU0gIJQy", title: "My AI safety talks (YouTube)" },
+  { href: "/talks/", title: "My AI safety talks" },
   { href: "https://t.me/+KiXmPID4DFVhOGNl", title: "AGI posts on Telegram" },
   { href: "/resources/uber-links/", title: "Uber links" },
 ];
@@ -50,7 +52,7 @@ const formatDate = (date: Date) =>
         <a class="btn" href="/about/">About</a>
       </nav>
       <nav class="hero-links small" aria-label="More">
-        <a class="btn sm" href="/shower-thoughts/">Shower thoughts</a>
+        <a class="btn sm" href="/talks/">Talks</a>
         <a class="btn sm" href="/resources/">Resources</a>
         <a class="btn sm" href="/contact/">Contact</a>
         <a class="btn sm" href="/resume.pdf">Resume</a>
@@ -69,6 +71,14 @@ const formatDate = (date: Date) =>
     <ol class="card-grid" role="list">
       {highlights.map((project) => <li><ProjectCard project={project} /></li>)}
     </ol>
+  </section>
+
+  <section class="band" aria-labelledby="talks-heading">
+    <div class="band-head">
+      <h2 id="talks-heading">Talks</h2>
+      <a class="band-more" href="/talks/">All talks</a>
+    </div>
+    <div class="talk-grid three">{talks.slice(0, 3).map((talk) => <TalkCard talk={talk} brief />)}</div>
   </section>
 
   <section class="band agi" aria-labelledby="agi-heading">

@@ -8,7 +8,7 @@ draft: false
 
 **TL;DR:** I came in through the classic arguments. After EAG in 2022 I moved my career towards AI. In 2025 I worked on it harder than ever, and in 2026 I started to doubt the framing itself. I stayed out of the field to keep my thinking clear, and only recently saw that staying out has its own traps. My views on the technical work are in a separate post, [My current understanding of the "AI safety" landscape](/writing/current-ai-safety-landscape/).
 
-This is a brainstorm, not an essay. I've thought about AI safety since around 2020, and most of what I wrote about it was never public. My talks were, and you can watch them [at the end of this post](#talks).
+This is a brainstorm, not an essay. I've thought about AI safety since around 2020, and most of what I wrote about it was never public. My talks were, and you can watch them on the [talks page](/talks/).
 
 ## 2020: the classic arguments
 
@@ -43,7 +43,7 @@ Not much happened for me in 2024. I knew AI was progressing, and we made predict
 - **Gradual disempowerment.** The [gradual disempowerment](https://gradual-disempowerment.ai/) argument changed my view of the risk. It isn't only a takeover. People could slowly lose their say as AI takes over the economy and the state. If the people at the top no longer need our work or our votes, nothing forces them to listen.
 - **My answer: tools for both sides.** I [proposed](/writing/a-potential-framework-for-navigating-concentration-of-power/) an open ecosystem of AI applications with two parts. Sensemaker would work from the bottom up, giving individuals, small businesses and NGOs the analysis tools that only big companies can afford. Dialectic would work from the top down, helping policy researchers keep up with AI.
 - **The second Ooty retreat.** In June, Aditya and I ran a [week-long retreat](https://www.lesswrong.com/posts/KerjdwMehqrHDHEhJ/reflections-from-ooty-retreat-2-0) on AI and post-rationality. We had 25 applications and picked 15 people. In the prediction markets session we saw the IMO gold coming.
-- **A flurry of work.** I started [Superposition](/projects/superposition/), on power and the economy after AGI. I took a [d/acc](https://vitalik.eth.link/general/2025/01/05/dacc2.html) stance. I built [Simulacra](/projects/simulacra/), a crisis game that began at the Ooty retreat, with help from policy researchers, designers and biologists. I gave [two talks](#talks) at EAGx Delhi, where I saw how many people wanted to do this work.
+- **A flurry of work.** I started [Superposition](/projects/superposition/), on power and the economy after AGI. I took a [d/acc](https://vitalik.eth.link/general/2025/01/05/dacc2.html) stance. I built [Simulacra](/projects/simulacra/), a crisis game that began at the Ooty retreat, with help from policy researchers, designers and biologists. I gave [two talks](/talks/) at EAGx Delhi, where I saw how many people wanted to do this work.
 - **It felt obvious.** Announcements kept coming, and models won gold at the IMO and the IOI. It was obvious where this was going.
 - **It cost me.** I was more worried than ever. It hurt my health and my outlook on life.
 - **Distance from EA.** I grew skeptical of EA as a movement and of how it reasons. It's not the people. EA was becoming big EA, a lot of money was pouring in, and I felt the money was changing how people thought. So I kept my distance. More on this in [EA, rats, and AI safety](/writing/ea-rats-and-ai-safety/).
@@ -175,47 +175,3 @@ None of this is clear-cut. People have competing incentives. Some hedge, like Ja
 I need to decide and commit. First, I want to talk to people and see how the field works now that it has matured.
 
 Maybe I'm being too hard on safety work. Maybe I'm reacting to people who never voice these doubts and paint a rosy picture: we're the good guys, we'll save the world. Things aren't black and white. That's probably obvious to many people. But I had put this field on a pedestal, and only now do I see how grey it is.
-
-## Talks
-
-<div class="talks">
-  <figure>
-    <iframe src="https://www.youtube-nocookie.com/embed/rglc4gOcAJc" title="Inside the event horizon" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    <figcaption><a href="https://www.youtube.com/watch?v=rglc4gOcAJc">Inside the event horizon</a><small>EAGx Delhi, December 2025 · with Aditya Prasad · 53 min</small>How we make sense of fast AI progress without falling for the hype. We start with signals anyone can check, like the money, the energy use and how long a task AI can finish. Then we use a simple loop (observe, orient, decide, act) to work out what to do about it.</figcaption>
-  </figure>
-  <figure>
-    <iframe src="https://www.youtube-nocookie.com/embed/AeFOU_YVX5U" title="Intro to tabletop exercises and Simulacra demo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    <figcaption><a href="https://www.youtube.com/watch?v=AeFOU_YVX5U">Intro to tabletop exercises and Simulacra demo</a><small>EAGx Delhi, December 2025 · with Alisha · 57 min</small>A crisis has many players, each with their own goals. Alisha explains how tabletop exercises let you practise one, using that week's IndiGo flight chaos. Then we play Simulacra live, on an AI sabotage crisis and on Delhi's air pollution. The picture is poor, so try 1080p.</figcaption>
-  </figure>
-  <figure>
-    <iframe src="https://www.youtube-nocookie.com/embed/ne6FnYpkWNY" title="Intro to post-AGI economics" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    <figcaption><a href="https://www.youtube.com/watch?v=ne6FnYpkWNY">Intro to post-AGI economics</a><small>Electric Sheep · posted January 2026 · 39 min</small>What happens to wages when AI can do the work? It depends on whether AI replaces labour or still needs it. I explain why with a lemonade stand and a barber shop, then get to Baumol, Jevons and Piketty. I'm not an economist, just curious. There's also an <a href="https://post-agi-econ.netlify.app/">interactive explainer</a>.</figcaption>
-  </figure>
-  <figure>
-    <iframe src="https://www.youtube-nocookie.com/embed/pK3CBL6VQNs" title="AGI: What, When, and Why It Matters" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    <figcaption><a href="https://www.youtube.com/watch?v=pK3CBL6VQNs">AGI: What, When, and Why It Matters</a><small>Pint Sized Insights at Portal, Bangalore · April 2025 · 72 min</small>An introduction for people new to AI. What do we mean by AGI, what can today's models and robots do, what might go wrong, and how do you judge the claims people make about it? <a href="https://docs.google.com/presentation/d/1tCL6Mff5pDfCwcwsie6C8PtecvkE7rdlenrKippIwIA/edit?usp=sharing">Slides</a>.</figcaption>
-  </figure>
-</div>
-
-I don't have videos of two earlier talks, both with Aditya: IIT Madras in 2022, and IIIT Hyderabad in November 2023 ([slides](https://docs.google.com/presentation/d/1DIoOq8sYGDpu_oW16N7BcGTjfPyn6rOPXlOD6t-VvrU/edit?usp=sharing)).
-
-### Explainers from 2025
-
-I made these while working out my ideas on gradual disempowerment. I still think the direction is right, but I probably exaggerated the urgency.
-
-<div class="talks">
-  <figure>
-    <iframe src="https://www.youtube-nocookie.com/embed/xuv7hjPmrB4" title="Gradual disempowerment and an open application ecosystem" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    <figcaption><a href="https://www.youtube.com/watch?v=xuv7hjPmrB4">Gradual disempowerment and an open application ecosystem</a><small>Group discussion · May 2025 · 85 min</small>I walk through how AI could make elites self-sufficient, and the group pushes back: won't cheap AI empower people instead? Then I make the case for open AI applications that work together, the way Nextcloud is an open alternative to Google Drive.</figcaption>
-  </figure>
-  <figure>
-    <iframe src="https://www.youtube-nocookie.com/embed/tqDbmdiOmnA" title="Gradual disempowerment recap and Sensemaker intro" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    <figcaption><a href="https://www.youtube.com/watch?v=tqDbmdiOmnA">Gradual disempowerment recap and Sensemaker intro</a><small>July 2025 · 15 min</small>Part one of two, drawn by hand. A short recap of the risk, then the idea of squeezing it from both sides: empower people from the bottom, improve governance from the top.</figcaption>
-  </figure>
-  <figure>
-    <iframe src="https://www.youtube-nocookie.com/embed/4xf7KiWRDg0" title="Sensemaker and Dialectic" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    <figcaption><a href="https://www.youtube.com/watch?v=4xf7KiWRDg0">Sensemaker and Dialectic</a><small>July 2025 · 13 min</small>Part two. How Sensemaker would help people, small businesses and NGOs make sense of their own data, and how Dialectic would build on it as a laboratory for policymakers.</figcaption>
-  </figure>
-</div>
-
-Most of these are also in [this YouTube playlist](https://www.youtube.com/playlist?list=PLL3piKwLOMhpiFuOxO9Qqnoj0SU0gIJQy).

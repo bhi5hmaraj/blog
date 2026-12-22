@@ -1,0 +1,37 @@
+---
+import type { Talk } from "../data/talks";
+
+interface Props { talk: Talk; brief?: boolean; heading?: "h2" | "h3" }
+// `brief` leaves out the blurb, for the home page.
+const { talk, brief = false, heading: Heading = "h3" } = Astro.props;
+const watchUrl = `https://www.youtube.com/watch?v=${talk.id}`;
+---
+
+<article class="talk" id={brief ? undefined : talk.id}>
+  <a class="talk-video" href={watchUrl} data-video={talk.id} data-title={talk.title} aria-label={`Play: ${talk.title}`}>
+    <img src={`https://i.ytimg.com/vi/${talk.id}/hq720.jpg`} alt="" width="1280" height="720" loading="lazy" />
+    <span class="talk-play" aria-hidden="true"></span>
+  </a>
+  <Heading class="card-title"><a href={brief ? `/talks/#${talk.id}` : watchUrl}>{talk.title}</a></Heading>
+  <p class="talk-details">{talk.details}</p>
+  {!brief && <p class="card-text" set:html={talk.blurb} />}
+</article>
+
+<script>
+  // Load YouTube's player only when someone presses play; without scripts the link opens YouTube.
+  document.querySelectorAll<HTMLAnchorElement>("a.talk-video").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      const player = document.createElement("iframe");
+      player.className = "talk-video";
+      player.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1`;
+      player.title = link.dataset.title ?? "";
+      player.referrerPolicy = "strict-origin-when-cross-origin";
+      player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      player.allowFullscreen = true;
+      link.replaceWith(player);
+      player.focus();
+    });
+  });
+</script>

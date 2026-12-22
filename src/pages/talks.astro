@@ -1,0 +1,19 @@
+---
+import TalkCard from "../components/TalkCard.astro";
+import { explainers, talks } from "../data/talks";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Talks" description="Talks and explainers by Bhishma Raj on AI, economics and power.">
+  <section class="page listing talks-page">
+    <h1>Talks</h1>
+    <p class="page-intro">On where AI is going, and what it does to work and power.</p>
+    <div class="talk-grid">{talks.map((talk) => <TalkCard talk={talk} heading="h2" />)}</div>
+    <p>I don’t have videos of two earlier talks, both with Aditya: IIT Madras in 2022, and IIIT Hyderabad in November 2023 (<a href="https://docs.google.com/presentation/d/1DIoOq8sYGDpu_oW16N7BcGTjfPyn6rOPXlOD6t-VvrU/edit?usp=sharing">slides</a>).</p>
+
+    <h2 id="explainers">Explainers from 2025</h2>
+    <p>I made these while working out my ideas on <a href="https://gradual-disempowerment.ai/">gradual disempowerment</a>. I still think the direction is right, but I probably exaggerated the urgency.</p>
+    <div class="talk-grid">{explainers.map((talk) => <TalkCard talk={talk} />)}</div>
+    <p>How these ideas came about is in <a href="/writing/my-years-in-ai-safety/">My years in AI safety</a>. Most of the videos are also in <a href="https://www.youtube.com/playlist?list=PLL3piKwLOMhpiFuOxO9Qqnoj0SU0gIJQy">this YouTube playlist</a>.</p>
+  </section>
+</BaseLayout>

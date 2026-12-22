@@ -6,6 +6,8 @@ import remarkIncludeCode from "./src/lib/remark-include-code.mjs";
 
 export default defineConfig({
   redirects: {
+    "/shower-thoughts": "/writing/?tag=shower-thoughts",
+    "/writing/every-app-becomes-an-os": "/writing/every-harness-becomes-an-os/",
     "/writing/the-machinery-beneath-ordinary-life": "/writing/health-is-infrastructure-for-agency/",
   },
   image: {

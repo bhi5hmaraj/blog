@@ -24,6 +24,6 @@ Gritty is also where I try out ideas about agent harnesses: the loop, tools, mem
 - **[Compos](https://github.com/svs/compos), by svs.** A harness built like Emacs: everything is a buffer, keys and agents call the same commands, agents write small Scheme programs instead of chains of tool calls, and the system can be redefined while it runs.
 - **[Groundless](https://groundless.pages.dev/).** An approach to alignment that doesn't rest on fixed foundations.
 
-The direction this points to is in [Every app becomes an OS](/writing/every-app-becomes-an-os/): build a small kernel, let the agent build the rest, and keep one state that both the agent and the user can read and change.
+The direction this points to is in [Every harness becomes an OS](/writing/every-harness-becomes-an-os/): build a small kernel, let the agent build the rest, and keep one state that both the agent and the user can read and change.
 
 It is the agent engine of [Tensegritty Labs](https://www.tensegritty.com/), which builds tools for keeping people in charge as AI gets more capable. [Talkito](/projects/talkito/) runs on it too.

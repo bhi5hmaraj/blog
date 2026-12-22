@@ -374,14 +374,6 @@ figure img { display: block; max-width: 100%; height: auto; }
 .project-embed figcaption { margin-top: .5rem; color: var(--muted); font-size: .92rem; line-height: 1.4; }
 .project-embed { margin: 1.5rem 0; }
 .project-embed iframe { display: block; width: 100%; height: 44rem; border: 1px solid var(--line); background: #111318; }
-/* Embedded talks: a video with its title, details and blurb. */
-.talks { display: grid; grid-template-columns: 1fr; gap: 2rem 1.5rem; margin: 1.5rem 0; }
-@media (min-width: 48rem) { .talks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.talks figure { margin: 0; }
-.talks iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); background: #111318; }
-.talks figcaption { margin-top: .6rem; color: var(--ink-soft); font-size: .95rem; line-height: 1.5; }
-.talks figcaption > a:first-child { display: block; font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
-.talks figcaption small { display: block; margin: .2rem 0 .4rem; color: var(--muted); font-size: .84rem; }
 [data-entry="superposition"] .article-body img { display: block; width: min(100%, 40rem); margin-inline: auto; }
 figcaption { margin-top: .5rem; color: var(--muted); font-size: .84rem; line-height: 1.4; }
 .figure-wide,
@@ -559,6 +551,19 @@ a:hover { color: var(--accent); }
 .band h2 { margin: 0; }
 .band-more { font-size: .9rem; font-weight: 500; }
 .card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; margin: 0; padding: 0; list-style: none; }
+
+/* Talks (home + talks page): a thumbnail that becomes the player when pressed */
+.talk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem 1.6rem; margin: 1.6rem 0 2rem; }
+.talk-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; margin: 0; }
+@media (max-width: 700px) { .talk-grid, .talk-grid.three { grid-template-columns: 1fr; } }
+.talk { width: auto; margin: 0; padding: 0; scroll-margin-top: 1.5rem; }
+.talk-video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; margin-bottom: .9rem; overflow: hidden; border: 1px solid var(--line); background: #111318; }
+.talk-video img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.talk-play { position: absolute; inset: 0; margin: auto; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: rgb(17 19 24 / .78); transition: background .15s; }
+.talk-play::after { content: ""; position: absolute; top: 50%; left: 54%; translate: -50% -50%; border-block: .65rem solid transparent; border-left: 1.05rem solid #fff; }
+.talk-video:hover .talk-play, .talk-video:focus-visible .talk-play { background: var(--accent); }
+.talk .card-title { margin: 0 0 .3rem; font-size: 1.35rem; }
+.talk-details { margin: 0 0 .5rem; color: var(--muted); font-size: .84rem; }
 
 /* Project cards (home + projects page) */
 .project-card { display: flex; flex-direction: column; height: 100%; padding: 0; border: 0; background: none; }
