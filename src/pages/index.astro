@@ -5,7 +5,7 @@ import TalkCard from "../components/TalkCard.astro";
 import { talks } from "../data/talks";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getPublishedPosts } from "../lib/posts";
-import { getPublishedProjects } from "../lib/projects";
+import { getPublishedProjects, topProjects } from "../lib/projects";
 import { coverOf } from "../lib/cover";
 
 const posts = (await getPublishedPosts()).filter((post) => !post.data.draft);
@@ -22,9 +22,10 @@ const agiResources = [
   { href: "https://t.me/+KiXmPID4DFVhOGNl", title: "AGI posts on Telegram" },
   { href: "/resources/uber-links/", title: "Uber links" },
 ];
-// Highlights: newest projects that have a screenshot.
-const byDate = [...projects].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const highlights = [...byDate.filter((p) => coverOf(p)), ...byDate.filter((p) => !coverOf(p))].slice(0, 6);
+// Highlights: the top projects, then the newest that have a screenshot.
+const top = topProjects.flatMap((id) => projects.filter((p) => p.id === id));
+const byDate = projects.filter((p) => !topProjects.includes(p.id));
+const highlights = [...top, ...byDate.filter((p) => coverOf(p)), ...byDate.filter((p) => !coverOf(p))].slice(0, 6);
 const formatDate = (date: Date) =>
   date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 ---
