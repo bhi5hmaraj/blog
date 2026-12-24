@@ -1,7 +1,7 @@
 Bhishmaraj Selvamani
-Resume, plain text version (PDF: https://www.bhishmaraj.org/resume.pdf)
+Resume, plain text version (PDF: https://bhishmaraj.com/resume.pdf)
 Email: matib275@gmail.com | linkedin.com/in/bhishmaraj-s-ab022a23
-github.com/bhi5hmaraj | bhishmaraj.org | Bangalore, India
+github.com/bhi5hmaraj | bhishmaraj.com | Bangalore, India
 
 SUMMARY
 Senior software engineer who builds infrastructure for LLM agents. At Littlebird AI I build the messaging channels, durable workflows and always-on runtime of the company's agents. Before that I spent 5.5 years at Google on Gemini in Google Docs, building LLM data pipelines, fine-tuning (PEFT) infrastructure and evaluation. I also build AI products end to end: Talkito (voice feedback and documents), Gritty (an AI chief of staff on WhatsApp) and Simulacra (a tabletop exercise for AI risk).
@@ -62,7 +62,7 @@ COMMUNITY AND TALKS
 - Started the Ooty retreats on AI and alignment (June 2024 and June 2025; 18 participants over 7 days in 2025); Simulacra began there.
 - Co-organised Epistemic Experiments sessions, including EE Alignment Retreat 3.0, a four-day unconference on AI alignment in Ooty (2026).
 - Completed the TARA AI safety programme in Bangalore.
-- Gave talks on Simulacra at EAGx Delhi 2025; spoke at IIIT Hyderabad; wrote essays on AI safety, systems and institutions at bhishmaraj.org.
+- Gave talks on Simulacra at EAGx Delhi 2025; spoke at IIIT Hyderabad; wrote essays on AI safety, systems and institutions at bhishmaraj.com.
 - Joined the PIBBSS Key Phenomena in AI Risk reading group (2023); attended FSTTCS 2023.
 
 EDUCATION
