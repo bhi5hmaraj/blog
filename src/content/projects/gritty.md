@@ -4,6 +4,7 @@ description: "A chief of staff that lives in your WhatsApp and works only for yo
 demo: https://www.tensegritty.com/
 date: 2026-12-10
 tags: [ai-agents, whatsapp, llms]
+cover: /media/gritty/cover.jpg
 draft: false
 ---
 
