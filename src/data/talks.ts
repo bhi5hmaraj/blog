@@ -3,8 +3,6 @@ export interface Talk {
   /** YouTube video id. */
   id: string;
   title: string;
-  /** A short hook, shown large in place of the title, which then moves to the details line. */
-  headline?: string;
   /** Where, when, with whom and how long. */
   details: string;
   /** May contain links, as HTML. */
@@ -15,7 +13,6 @@ export const talks: Talk[] = [
   {
     id: "rglc4gOcAJc",
     title: "Inside the event horizon",
-    headline: "AI hype or the real thing? How to check for yourself",
     details: "EAGx Delhi, December 2025 · with Aditya Prasad · 53 min",
     blurb:
       "How we make sense of fast AI progress without falling for the hype. We start with signals anyone can check, like the money, the energy use and how long a task AI can finish. Then we use a simple loop (observe, orient, decide, act) to work out what to do about it.",
@@ -23,7 +20,6 @@ export const talks: Talk[] = [
   {
     id: "AeFOU_YVX5U",
     title: "Intro to tabletop exercises and Simulacra demo",
-    headline: "Practise the crisis before it happens",
     details: "EAGx Delhi, December 2025 · with Alisha · 57 min",
     blurb:
       'A crisis has many players, each with their own goals. Alisha explains how tabletop exercises let you practise one, using that week\'s IndiGo flight chaos. Then we play <a href="/projects/simulacra/">Simulacra</a> live, on an AI sabotage crisis and on Delhi\'s air pollution. The picture is poor, so try 1080p.',
@@ -31,7 +27,6 @@ export const talks: Talk[] = [
   {
     id: "ne6FnYpkWNY",
     title: "Intro to post-AGI economics",
-    headline: "Your wages after AGI, explained with a lemonade stand",
     details: "Electric Sheep · posted January 2026 · 39 min",
     blurb:
       'What happens to wages when AI can do the work? It depends on whether AI replaces labour or still needs it. I explain why with a lemonade stand and a barber shop, then get to Baumol, Jevons and Piketty. I\'m not an economist, just curious. There\'s also an <a href="https://post-agi-econ.netlify.app/">interactive explainer</a>.',
