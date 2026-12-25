@@ -7,18 +7,22 @@ draft: false
 widgets: spanning-trees
 ---
 
-A maze is a grid with walls knocked down until there is exactly one route between any two cells. A 10 × 10 grid has about $5.7 \times 10^{42}$ of them. How do you pick one fairly, so that every maze is equally likely?
+In 2018, Pennsylvania's Supreme Court threw out the state's congressional map. It had given Republicans 13 of the 18 seats. The challengers' expert had a computer draw [1,000 other maps](https://www.brennancenter.org/sites/default/files/legal-work/LWV_v_PA_Expert_Report_JoweiChen_11.27.17.pdf) by the usual rules, without looking at how people vote. Not one of them gave Republicans 13.
 
-You can't list them and choose. And the obvious algorithms cheat: depth-first search, the classic way to carve a maze, strongly prefers long corridors.
+It's a strong argument, but only if the random maps are drawn fairly. If the program quietly prefers some kinds of map, the comparison is rigged too. And there are far too many possible maps to list them all and pick.
+
+Today's [leading methods](https://arxiv.org/abs/2210.01401) get around this with a trick: connect all the places in a region into a random network with no loops, then cut one link, and the region falls into two districts. A network like that is really a maze, with exactly one route between any two places. So before you can draw random maps this way, you need to answer a question that sounds like a toy: **how do you pick a maze fairly, so that every maze is equally likely?**
+
+It's harder than it sounds. A 10 × 10 grid already has about $5.7 \times 10^{42}$ mazes. And the classic way to carve one, depth-first search, cheats: it strongly prefers long corridors.
 
 <figure class="rst-figure" id="first-maze">
   <div class="rst-maze" data-sampler="wilson" data-columns="28" data-rows="16"></div>
   <figcaption>Switch the algorithm to compare. Depth-first search makes long corridors with about 11% dead ends. The three marked uniform make about 29% dead ends.</figcaption>
 </figure>
 
-The three algorithms marked uniform in that menu are exactly fair. The simplest sounds like it can't work: wander the grid at random, and keep the passage by which you first entered each cell. The reason it works is stranger still. Replace every possible passage with a resistor, and the resistance across each one is exactly the chance that a fair maze opens it.
+The three algorithms marked uniform in that menu are exactly fair. The simplest sounds like it can't work: wander the grid at random, and keep the passage by which you first entered each cell. Stranger still, electricity knows the odds. Replace every possible passage with a resistor, and the resistance across each one is exactly the chance that a fair maze opens it.
 
-**TL;DR:** A fair maze is a *uniform spanning tree*: a tree picked fairly from all the spanning trees of a graph. Two facts explain it: a determinant counts the trees, and electrical resistance gives each edge's chance of being in the tree. Three families of algorithms sample it, and the simplest is a random walk. Each part below has a figure to play with.
+I'll start with why that is, then show how the fair algorithms work, and end [back at the maps](#back-to-the-maps).
 
 This grew out of my master's thesis at [Chennai Mathematical Institute](https://www.cmi.ac.in/), [Random Spanning Trees](https://github.com/bhi5hmaraj/masters-thesis) (2020), supervised by [Samir Datta](https://www.cmi.ac.in/~sdatta/).
 
@@ -128,9 +132,9 @@ Fast **Laplacian solvers** solve $L\mathbf{x} = \mathbf{b}$ in nearly linear tim
 | [Kelner and Mądry (2009)](https://arxiv.org/abs/0908.1448) | Random walk with solvers | $\tilde O(m\sqrt{n})$ |
 | [Schild (2018)](https://arxiv.org/abs/1711.06455) | Random walk with solvers | $m^{1+o(1)}$ |
 
-## One use: testing maps for gerrymandering
+## Back to the maps
 
-Every electoral map leans towards some party. To show that a map was gerrymandered, you have to show that its lean is unusual among the legal maps that could have been drawn. That needs a large random sample of maps whose districts are connected and equal in population.
+Every electoral map leans towards some party. To show that one was rigged, you have to show that its lean is unusual among the legal maps that could have been drawn, as in Pennsylvania. That needs a large random sample of maps whose districts are connected and equal in population.
 
 Spanning trees make the sampling work. Cut one edge of a spanning tree and it falls into exactly two connected pieces. So cutting a random tree splits a region into two connected districts, and choosing which edge to cut controls their sizes.
 
@@ -145,7 +149,7 @@ The **ReCom** chain of [DeFord, Duchin and Solomon](https://arxiv.org/abs/1911.0
   <figcaption>ReCom on a grid, starting from four strips of 40 cells. Each step redraws the border between two districts (shown brighter). Every district stays connected and between 38 and 42 cells.</figcaption>
 </figure>
 
-The strips turn into blobs because a compact district has many more spanning trees than a stretched one, so the chain favours it. [Cannon, Duchin, Randall and Rule](https://arxiv.org/abs/2210.01401) made this exact, and note that samples like these are now accepted as evidence in American courts. [GerryChain](https://github.com/mggg/GerryChain) is the tool used on real maps.
+The strips turn into blobs because a compact district has many more spanning trees than a stretched one, so the chain favours it. [Cannon, Duchin, Randall and Rule](https://arxiv.org/abs/2210.01401) made this exact, and count at least 11 states where samples like these have been used in court since 2020. [GerryChain](https://github.com/mggg/GerryChain) is the tool used on real maps.
 
 ## Other uses
 
