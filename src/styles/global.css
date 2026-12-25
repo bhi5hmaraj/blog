@@ -563,7 +563,7 @@ a:hover { color: var(--accent); }
 .talk-play::after { content: ""; position: absolute; top: 50%; left: 54%; translate: -50% -50%; border-block: .65rem solid transparent; border-left: 1.05rem solid #fff; }
 .talk-video:hover .talk-play, .talk-video:focus-visible .talk-play { background: var(--accent); }
 .talk .card-title { margin: 0 0 .3rem; font-size: 1.35rem; }
-.talk-subtitle { margin: 0 0 .3rem; color: var(--ink-soft); font-size: 1rem; line-height: 1.4; }
+.talk-subtitle { margin: 0 0 .3rem; color: var(--ink-soft); font-size: 1rem; line-height: 1.4; text-wrap: balance; }
 .talk-details { margin: 0 0 .5rem; color: var(--muted); font-size: .84rem; }
 
 /* Project cards (home + projects page) */
