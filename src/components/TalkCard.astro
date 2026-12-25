@@ -12,8 +12,8 @@ const watchUrl = `https://www.youtube.com/watch?v=${talk.id}`;
     <img src={`https://i.ytimg.com/vi/${talk.id}/hq720.jpg`} alt="" width="1280" height="720" loading="lazy" />
     <span class="talk-play" aria-hidden="true"></span>
   </a>
-  <Heading class="card-title"><a href={brief ? `/talks/#${talk.id}` : watchUrl}>{talk.title}</a></Heading>
-  <p class="talk-details">{talk.details}</p>
+  <Heading class="card-title"><a href={brief ? `/talks/#${talk.id}` : watchUrl}>{talk.headline ?? talk.title}</a></Heading>
+  <p class="talk-details">{talk.headline && <><em>{talk.title}</em> · </>}{talk.details}</p>
   {!brief && <p class="card-text" set:html={talk.blurb} />}
 </article>
 
