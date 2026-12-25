@@ -2,7 +2,7 @@
 import type { Talk } from "../data/talks";
 
 interface Props { talk: Talk; brief?: boolean; heading?: "h2" | "h3" }
-// `brief` leaves out the blurb, for the home page.
+// `brief` is for the home page: the subtitle instead of the blurb.
 const { talk, brief = false, heading: Heading = "h3" } = Astro.props;
 const watchUrl = `https://www.youtube.com/watch?v=${talk.id}`;
 ---
@@ -13,6 +13,7 @@ const watchUrl = `https://www.youtube.com/watch?v=${talk.id}`;
     <span class="talk-play" aria-hidden="true"></span>
   </a>
   <Heading class="card-title"><a href={brief ? `/talks/#${talk.id}` : watchUrl}>{talk.title}</a></Heading>
+  {brief && talk.subtitle && <p class="talk-subtitle">{talk.subtitle}</p>}
   <p class="talk-details">{talk.details}</p>
   {!brief && <p class="card-text" set:html={talk.blurb} />}
 </article>
