@@ -9,7 +9,9 @@ draft: false
 
 <p class="project-links"><strong>Try it:</strong> <a href="https://www.babelback.com/">babelback.com</a> · <strong>This song:</strong> <a href="https://www.babelback.com/s/kMJfYckNJZ4">listen</a> or <a href="https://www.babelback.com/s/kMJfYckNJZ4/karaoke">sing</a> · <strong>Code:</strong> private repo</p>
 
-BabelBack helps you follow songs in languages you don't speak. As each word is sung, the English words that carry its meaning light up. Then you can sing the song yourself, and BabelBack grades each syllable.
+A lot of my friends were sharing songs in languages I didn't understand. I wanted to know what the songs were saying, and the lyrics apps I tried were bad at that, so I built BabelBack. That's why it has a story mode, which explains what each verse means. I built the rest on top of that, based on feedback from the people using it.
+
+As each word is sung, the English words that carry its meaning light up. You can also sing the song yourself, and BabelBack grades each syllable.
 
 <div class="project-shots wide">
   <figure>
